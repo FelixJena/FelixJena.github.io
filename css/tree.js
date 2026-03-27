@@ -4,7 +4,10 @@ OrgChart.templates.ana.field_2 = '<text class="field_2"  style="font-size: 14px;
 OrgChart.templates.ana.field_3 = '<text class="field_3"  style="font-size: 14px;" fill="#ffffff" x="125" y="90" text-anchor="middle">{val}</text>';
 
 var chart = new OrgChart(document.getElementById("orgchart"), {
-    layout: OrgChart.mixed,
+    template: "ana",
+    communication: false, 
+    disableRemoteLogging: true,
+
     nodeBinding: {
         field_0: "name",
         field_1: "voornaam",
