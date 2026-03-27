@@ -2,6 +2,12 @@ body {
     background-color: #585e53;
 }
 
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 header {
     color: rgb(224, 20, 20);
     background-color: #c1c1da;
@@ -36,6 +42,11 @@ img{
     padding-top: 1rem;
     width: 75%;
     height: auto;
+    max-width: 100%;
+}
+
+iframe {
+    max-width: 100%;
 }
 
 a{

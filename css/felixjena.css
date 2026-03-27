@@ -1,0 +1,144 @@
+body.page-felixjena,
+body.page-modern {
+    background: #0f172a;
+    color: #0f172a;
+}
+
+body.page-tree {
+    overflow: hidden;
+}
+
+body.page-felixjena .fj-content,
+body.page-modern main {
+    max-width: 980px;
+    margin: 2.5rem auto;
+    padding: 2.25rem;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(6px);
+    box-sizing: border-box;
+}
+
+body.page-modern main {
+    background-color: rgba(255, 255, 255, 0.92);
+    border-color: rgba(15, 23, 42, 0.12);
+}
+
+body.page-modern main[style*="display: flex"] {
+    flex-wrap: wrap;
+    gap: 1.25rem;
+}
+
+body.page-tree main {
+    max-width: none;
+    margin: 0 0 0 5rem;
+    width: calc(100vw - 5rem);
+    height: 100vh;
+    padding: 0;
+    border-radius: 0;
+}
+
+body.page-tree #orgchart {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body.page-felixjena p,
+body.page-modern p {
+    margin: 0.85rem 0;
+    line-height: 1.7;
+    font-size: 1.02rem;
+}
+
+body.page-felixjena h3,
+body.page-modern h3 {
+    margin: 0.25rem 0 1.25rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: rgba(15, 23, 42, 0.8);
+}
+
+body.page-felixjena .fj-block {
+    padding: 1rem 1.1rem;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.04);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+body.page-felixjena .fj-media {
+    margin: 1.25rem 0;
+}
+
+body.page-felixjena b,
+body.page-modern b {
+    font-weight: 700;
+}
+
+body.page-felixjena i,
+body.page-modern i {
+    color: rgba(15, 23, 42, 0.78);
+}
+
+body.page-felixjena h1,
+body.page-felixjena H1,
+body.page-modern h1,
+body.page-modern H1 {
+    margin: 1.25rem 0 0.75rem;
+    line-height: 1.25;
+    font-size: 1.6rem;
+    letter-spacing: 0.02em;
+}
+
+body.page-felixjena img,
+body.page-modern img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    width: auto;
+    margin: 1.25rem auto;
+    padding: 0;
+    border-radius: 12px;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+body.page-modern img {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+body.page-felixjena iframe,
+body.page-modern iframe {
+    width: 100%;
+    border: 1px solid rgba(15, 23, 42, 0.14);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+}
+
+@media (max-width: 600px) {
+    body.page-felixjena .fj-content,
+    body.page-modern main {
+        margin: 0;
+        max-width: none;
+        border-radius: 0;
+        padding: 1.25rem;
+    }
+
+    body.page-tree main {
+        margin: 0 0 5rem 0;
+        width: 100vw;
+        height: calc(100vh - 5rem);
+        padding: 0;
+    }
+
+    body.page-felixjena h1,
+    body.page-felixjena H1,
+    body.page-modern h1,
+    body.page-modern H1 {
+        font-size: 1.35rem;
+    }
+}

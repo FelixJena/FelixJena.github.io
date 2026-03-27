@@ -1,0 +1,69 @@
+#fj-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+}
+
+#fj-lightbox.is-open {
+    display: block;
+}
+
+#fj-lightbox .fj-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.85);
+}
+
+#fj-lightbox .fj-stage {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 3.5rem 1.25rem 1.25rem;
+}
+
+#fj-lightbox .fj-img {
+    max-width: 96vw;
+    max-height: 86vh;
+    transform-origin: 0 0;
+    will-change: transform;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+#fj-lightbox .fj-img.is-dragging {
+    cursor: grabbing;
+}
+
+#fj-lightbox .fj-close {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 26px;
+    line-height: 42px;
+    text-align: center;
+    cursor: pointer;
+}
+
+#fj-lightbox .fj-close:focus {
+    outline: 2px solid rgba(255, 255, 255, 0.35);
+    outline-offset: 2px;
+}
+
+body.fj-lightbox-open {
+    overflow: hidden !important;
+}
+
+img.fj-lightbox-target {
+    cursor: zoom-in;
+}

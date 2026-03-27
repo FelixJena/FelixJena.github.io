@@ -8,11 +8,16 @@
     --transition-speed: 600ms;
 }
 
+html {
+    overflow-x: hidden;
+}
+
 body {
     color: black;
     background-color: white;
     margin: 0 !important;
     padding: 0 !important;
+    overflow-x: hidden;
 }
 
 body::-webkit-scrollbar {

@@ -8,8 +8,9 @@
     <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,700&display=swap" rel="stylesheet"/>
     <link rel="stylesheet" href="css/navbar.css">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/felixjena.css">
 </head>
-<body>
+<body class="page-modern page-tree">
     <nav class="navbar">
         <ul class="navbar-nav">
             <li class="logo">
@@ -76,40 +77,10 @@
             </li>
         </ul>
     </nav>
-    
     <main>
-        <ul>
-            <li>
-                <a href="#" onclick="jenaoorsprong ()">Stamboom van de familie Jena oorsprong: Felix Jena, kinderen en kleinkinderen</a>
-            </li>
-            <li>
-                <a href="#" onclick="peeters()">Stamboom van de familie Peeters: een familietak van de kleindochter (Joanna Maria) van Felix</a>
-            </li>
-            <li>
-                <a href="#" onclick="michiels()">Stamboom van de familie Michiels: een familietak van de kleindochter (Maria Theresia) van Felix</a>
-            </li>
-            <li>
-                <a href="#" onclick="renders()">Stamboom van de familie Renders: een familietak van de kleindochter (Maria Louiza) van Felix</a>
-            </li>
-            <li>
-                <a href="#" onclick="demulder()">Stamboom van de familie De Mulder: een familietak van de kleindochter (Stephania) van Felix</a>
-            </li>
-            <li>
-                <a href="#" onclick="jena()">Stamboom van de familie Jena: een familietak van de kleinzoon (Emile) van Felix</a>
-            </li>
-            <p>
-                <b>TIK OP EEN BOVENSTAANDE LIJN OM NAAR DE JUISTE STAMBOOM TE GAAN.
-                <br>De rechtstreekse afstammelingen van Felix Jena worden met de kleur groen aangeduid. De aanverwanten van eenzelfde gezin krijgen een andere kleur.
-                <br>Door te scrollen, van links naar rechts met het handje kan er door de stamboom gegaan worden. 
-                <br>In het vakje <i>Search</i> kan een naam ingegeven worden, dan verhuis je dadelijk naar het desbetreffende vak.</b>
-            </p>
-        </ul>
+        <div style="width:100%; height:100%;" id="orgchart"></div>
     </main>
 
-    <main>
-        <div style="width:100%; height:800px;" id="orgchart"/>
-    </main>
-
-    <script src="https://balkan.app/js/orgchart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
     <script src="./css/tree.js"></script>
 </body>
