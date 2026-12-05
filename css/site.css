@@ -288,7 +288,7 @@ h1, h2, h3 {
     border-radius: var(--radius);
     scroll-margin-top: 6rem;
 }
-.archief-persoon--partner { margin-left: 1.5rem; background: #fbfaf6; }
+.archief-persoon--partner { background: #fbfaf6; }
 .archief-persoon__kop h3 { margin: 0; font-size: 1.35rem; }
 .archief-persoon__relatie { margin: 0.2rem 0 0.75rem !important; font-family: var(--font-ui); font-size: 0.88rem; color: var(--muted); }
 .archief-persoon__feiten {
@@ -327,7 +327,6 @@ h1, h2, h3 {
 .archief-bronnen li { margin-bottom: 0.25rem; }
 .archief-persoon__boom { font-family: var(--font-ui); font-size: 0.88rem; font-weight: 600; text-decoration: none; }
 @media (max-width: 600px) {
-    .archief-persoon--partner { margin-left: 0.75rem; }
     .archief-scan { width: calc(50% - 0.4rem); }
 }
 
