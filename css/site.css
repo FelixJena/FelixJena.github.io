@@ -202,6 +202,16 @@ h1, h2, h3 {
 }
 .toc a:hover { color: var(--ink); }
 .toc a.is-actief { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
+.toc__sub { display: none; margin: 0.1rem 0 0.4rem !important; border-left: 0 !important; }
+.toc li.is-open > .toc__sub { display: block; }
+.toc__sub a { padding: 0.22rem 0 0.22rem 1.9rem; font-size: 0.85rem; }
+.toc__sub a.is-actief { border-left-color: transparent; }
+.toc__sub a.is-actief::before { content: "• "; margin-left: -0.75rem; }
+@media (max-width: 960px) {
+    .toc__sub { display: block; }
+    .toc__sub a { padding-left: 0.9rem; }
+    .toc li { break-inside: avoid; }
+}
 
 @media (max-width: 960px) {
     .article-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; max-width: calc(var(--measure) + 3rem); }
