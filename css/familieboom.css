@@ -1,0 +1,626 @@
+/* Familieboom - focusweergave */
+/* Kleuren en lettertypes komen uit css/site.css */
+body.page-familie {
+    --fb-surface: var(--paper);
+    --fb-card: var(--card);
+    --fb-ink: var(--ink);
+    --fb-muted: var(--muted);
+    --fb-line: var(--line);
+    --fb-accent: var(--accent);
+    background: var(--fb-surface);
+    color: var(--fb-ink);
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+body.page-familie main.fb {
+    margin: 0;
+    padding: 2rem 2rem 4rem;
+    min-height: calc(100vh - 4rem);
+    background: var(--fb-surface);
+    border: 0;
+    box-sizing: border-box;
+}
+.fb-kop h1, .fb-detail__naam { font-family: var(--font-display); font-weight: 600; }
+.fb-card__voornaam { font-family: var(--font-display); font-weight: 600 !important; }
+
+[hidden] { display: none !important; }
+
+.fb-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ---------- kop ---------- */
+.fb-kop {
+    padding: 0;
+    color: var(--fb-ink);
+    background: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    max-width: 1240px;
+    margin: 0 auto 1rem;
+}
+.fb-kop h1 {
+    margin: 0;
+    padding: 0;
+    font-size: 2rem;
+    letter-spacing: 0.02em;
+}
+.fb-kop__sub {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--fb-muted);
+    letter-spacing: 0;
+}
+
+.fb-zoek {
+    position: relative;
+    flex: 1 1 280px;
+    max-width: 440px;
+    margin-left: auto;
+}
+.fb-zoek input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.7rem 1rem 0.7rem 2.5rem;
+    font: inherit;
+    font-size: 1rem;
+    border: 1px solid var(--fb-line);
+    border-radius: 999px;
+    background: var(--fb-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f6675' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 0.9rem center / 1.1rem;
+}
+.fb-zoek input:focus {
+    outline: 2px solid var(--fb-accent);
+    outline-offset: 1px;
+}
+.fb-zoek__lijst {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    max-height: 22rem;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0.3rem;
+    list-style: none;
+    background: var(--fb-card);
+    border: 1px solid var(--fb-line);
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+}
+.fb-zoek__item {
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.fb-zoek__item[aria-selected="true"],
+.fb-zoek__item:hover { background: #f1ece2; }
+.fb-zoek__naam { font-weight: 600; }
+.fb-zoek__meta { font-size: 0.8rem; color: var(--fb-muted); }
+.fb-zoek__leeg { padding: 0.6rem 0.75rem; color: var(--fb-muted); }
+
+.fb-modus {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 999px;
+    background: #e8e3d8;
+}
+.fb-modus button {
+    padding: 0.45rem 0.9rem;
+    font: inherit;
+    font-size: 0.9rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--fb-muted);
+    cursor: pointer;
+}
+.fb-modus button[aria-pressed="true"] {
+    background: var(--fb-card);
+    color: var(--fb-ink);
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+/* ---------- takken ---------- */
+.fb-takken {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    max-width: 1240px;
+    margin: 0 auto 1.25rem;
+    align-items: center;
+}
+.fb-takken__label {
+    font-size: 0.85rem;
+    color: var(--fb-muted);
+    margin-right: 0.25rem;
+}
+.fb-tak {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.85rem;
+    font: inherit;
+    font-size: 0.9rem;
+    border: 1px solid var(--fb-line);
+    border-radius: 999px;
+    background: var(--fb-card);
+    color: var(--fb-ink);
+    cursor: pointer;
+}
+.fb-tak::before {
+    content: "";
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--tak);
+}
+.fb-tak[aria-pressed="true"] {
+    border-color: var(--tak);
+    box-shadow: inset 0 0 0 1px var(--tak);
+    font-weight: 600;
+}
+
+/* ---------- hoofdlayout ---------- */
+.fb-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 1.5rem;
+    max-width: 1240px;
+    margin: 0 auto;
+    align-items: start;
+}
+
+.fb-stage {
+    background: var(--fb-card);
+    border: 1px solid var(--fb-line);
+    border-radius: 16px;
+    padding: 1.25rem 1.5rem 2rem;
+    min-width: 0;
+}
+.fb-anim .fb-sectie { animation: fb-in 260ms ease-out both; }
+.fb-anim .fb-sectie:nth-of-type(3) { animation-delay: 40ms; }
+.fb-anim .fb-sectie:nth-of-type(4) { animation-delay: 80ms; }
+@keyframes fb-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .fb-anim .fb-sectie { animation: none; }
+}
+
+/* kruimelpad */
+.fb-kruimel {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid #eee9de;
+    font-size: 0.88rem;
+    scrollbar-width: thin;
+}
+.fb-kruimel__link {
+    padding: 0.15rem 0.35rem;
+    font: inherit;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--fb-muted);
+    cursor: pointer;
+}
+.fb-kruimel__link:hover { background: #f1ece2; color: var(--fb-ink); }
+.fb-kruimel__sep { color: #b9b2a3; }
+.fb-kruimel__huidig { font-weight: 700; padding: 0.15rem 0.35rem; }
+
+/* secties met verbindingslijn */
+.fb-sectie {
+    position: relative;
+    text-align: center;
+}
+.fb-sectie + .fb-sectie { padding-top: 2.25rem; }
+.fb-sectie + .fb-sectie::before {
+    content: "";
+    position: absolute;
+    top: 0.35rem;
+    left: 50%;
+    height: 1.5rem;
+    border-left: 2px solid var(--fb-line);
+}
+.fb-sectie__titel {
+    margin: 0 0 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--fb-muted);
+}
+
+.fb-rij {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.fb-gezin + .fb-gezin { margin-top: 1.25rem; }
+.fb-gezin__titel {
+    margin: 0 0 0.5rem;
+    font-size: 0.85rem;
+    color: var(--fb-muted);
+}
+
+/* ---------- kaarten ---------- */
+.fb-card {
+    --tak: #2f7d32;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
+    width: 11rem;
+    padding: 0.7rem 0.75rem 0.65rem;
+    font: inherit;
+    text-align: center;
+    color: var(--fb-ink);
+    background: var(--fb-card);
+    border: 1px solid var(--fb-line);
+    border-top: 4px solid var(--tak);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.fb-card:hover,
+.fb-card:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+    outline: none;
+}
+.fb-card:focus-visible { box-shadow: 0 0 0 3px var(--fb-accent); }
+.fb-card__voornaam { font-weight: 700; font-size: 0.98rem; line-height: 1.25; }
+.fb-card__naam { font-size: 0.9rem; color: var(--fb-muted); }
+.fb-card__jaren { margin-top: 0.2rem; font-size: 0.78rem; color: var(--fb-muted); font-variant-numeric: tabular-nums; }
+.fb-card__badge {
+    margin-top: 0.4rem;
+    padding: 0.1rem 0.55rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    border-radius: 999px;
+    background: #f1ece2;
+    color: var(--fb-ink);
+}
+
+.fb-card--aangetrouwd {
+    border-top-style: dashed;
+    background: #fbfaf7;
+}
+
+.fb-card--focus {
+    width: 15rem;
+    padding: 1.1rem 1rem;
+    cursor: default;
+    color: #fff;
+    background: var(--tak);
+    border-color: var(--tak);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.2);
+}
+.fb-card--focus:hover { transform: none; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.2); }
+.fb-card--focus .fb-card__voornaam { font-size: 1.2rem; }
+.fb-card--focus .fb-card__naam,
+.fb-card--focus .fb-card__jaren { color: rgba(255, 255, 255, 0.88); }
+.fb-card--focus.fb-card--aangetrouwd { background: #6b5a4a; border-color: #6b5a4a; }
+
+.fb-huwelijk {
+    font-size: 1.3rem;
+    color: var(--fb-muted);
+}
+
+/* ---------- detailpaneel ---------- */
+.fb-detail {
+    position: sticky;
+    top: 5.5rem;
+    background: var(--fb-card);
+    border: 1px solid var(--fb-line);
+    border-radius: 16px;
+    padding: 1.25rem 1.35rem;
+}
+.fb-detail__tak {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0 0 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--fb-muted);
+}
+.fb-detail__tak::before {
+    content: "";
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--tak);
+}
+.fb-detail__naam {
+    margin: 0 0 0.75rem;
+    font-size: 1.3rem;
+    line-height: 1.25;
+}
+.fb-detail__besch {
+    margin: 0 0 1rem;
+    padding: 0.6rem 0.75rem;
+    border-left: 3px solid var(--fb-accent);
+    background: #fbf3f7;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.92rem;
+}
+.fb-feiten {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.5rem 1rem;
+    margin: 0;
+    font-size: 0.92rem;
+}
+.fb-feiten dt { color: var(--fb-muted); }
+.fb-feiten dd { margin: 0; font-weight: 600; }
+.fb-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.fb-chip {
+    padding: 0.2rem 0.6rem;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 400;
+    border: 1px solid var(--fb-line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--fb-ink);
+    cursor: pointer;
+}
+.fb-chip:hover { border-color: var(--fb-ink); }
+.fb-bron {
+    display: inline-block;
+    margin-top: 1.1rem;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    background: var(--fb-ink);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+.fb-bron:hover { background: var(--fb-accent); }
+
+/* ---------- lijstweergave ---------- */
+.fb-lijstweergave {
+    max-width: 1240px;
+    margin: 0 auto;
+    background: var(--fb-card);
+    border: 1px solid var(--fb-line);
+    border-radius: 16px;
+    padding: 1rem 1.25rem 1.5rem;
+}
+.fb-lijstweergave__uitleg { margin: 0 0 0.75rem; font-size: 0.88rem; color: var(--fb-muted); }
+.fb-lijst,
+.fb-lijst ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.fb-lijst ul {
+    margin-left: 0.6rem;
+    padding-left: 1rem;
+    border-left: 1px solid var(--fb-line);
+}
+.fb-lijst summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.2rem 0;
+    cursor: pointer;
+    list-style: none;
+}
+.fb-lijst summary::-webkit-details-marker { display: none; }
+.fb-lijst summary::before {
+    content: "▸";
+    width: 1rem;
+    color: var(--fb-muted);
+    transition: transform 120ms;
+}
+.fb-lijst details[open] > summary::before { transform: rotate(90deg); }
+.fb-lijst__blad { padding: 0.2rem 0 0.2rem 1.5rem; }
+.fb-lijst li { scroll-margin-top: 6rem; }
+.fb-lijst__regel.is-gekozen {
+    padding: 0.1rem 0.4rem;
+    margin-left: -0.4rem;
+    border-radius: 6px;
+    background: #f6e6d9;
+}
+.fb-lijst__regel {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.6rem;
+}
+.fb-lijst__naam {
+    padding: 0;
+    font: inherit;
+    font-weight: 600;
+    border: 0;
+    background: none;
+    color: var(--fb-ink);
+    cursor: pointer;
+    border-bottom: 2px solid var(--tak);
+}
+.fb-lijst__naam:hover { color: var(--tak); }
+.fb-lijst__jaren { font-size: 0.82rem; color: var(--fb-muted); }
+.fb-lijst__partner { font-size: 0.85rem; color: var(--fb-muted); font-style: italic; }
+.fb-lijst__aantal {
+    padding: 0 0.45rem;
+    font-size: 0.72rem;
+    border-radius: 999px;
+    background: #f1ece2;
+    color: var(--fb-muted);
+}
+
+/* ---------- verwantschap ---------- */
+.fb-verwant {
+    max-width: 1240px;
+    margin: 0 auto;
+    background: var(--fb-card);
+    border: 1px solid var(--fb-line);
+    border-radius: 16px;
+    padding: 1rem 1.5rem 1.75rem;
+}
+.fb-verwant__kies {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: end;
+    margin-bottom: 1.5rem;
+}
+.fb-verwant__veld { position: relative; }
+.fb-verwant__veld label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--fb-muted);
+}
+.fb-verwant__veld input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.65rem 0.9rem;
+    font: inherit;
+    border: 1px solid var(--fb-line);
+    border-radius: 10px;
+    background: #fff;
+}
+.fb-verwant__veld input:focus { outline: 2px solid var(--fb-accent); outline-offset: 1px; }
+.fb-verwant__wissel {
+    width: 2.6rem;
+    height: 2.6rem;
+    font-size: 1.2rem;
+    border: 1px solid var(--fb-line);
+    border-radius: 50%;
+    background: var(--fb-surface);
+    cursor: pointer;
+}
+.fb-verwant__wissel:hover { border-color: var(--fb-ink); }
+.fb-verwant__samenvatting {
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    border-radius: 12px;
+    background: var(--fb-surface);
+}
+.fb-verwant__zin {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-body, Georgia, serif);
+    font-size: 1.15rem;
+    line-height: 1.5;
+}
+.fb-verwant__zin:first-child { font-size: 1.3rem; }
+.fb-verwant__meta { margin: 0.5rem 0 0; font-size: 0.88rem; color: var(--fb-muted); }
+.fb-verwant__hint { color: var(--fb-muted); }
+
+.fb-pad {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+.fb-pad__persoon .fb-card { width: 10rem; }
+.fb-pad__stap {
+    padding: 0.2rem 0.55rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--fb-muted);
+    border: 1px dashed var(--fb-line);
+    border-radius: 999px;
+}
+.fb-card--eind { box-shadow: 0 0 0 3px var(--tak); }
+
+.fb-detail__kop {
+    margin: 1.1rem 0 0.35rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--fb-muted);
+}
+.fb-detail__bronnen {
+    margin: 0;
+    padding-left: 1.1rem;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--fb-muted);
+}
+.fb-detail__bronnen li { margin-bottom: 0.3rem; }
+.fb-detail__bronnen a { color: var(--fb-muted); overflow-wrap: anywhere; }
+.fb-detail__acties { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem; }
+.fb-detail__acties .fb-bron { margin-top: 0; }
+.fb-bron--licht {
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: 1px solid var(--fb-line);
+    background: var(--fb-card);
+    color: var(--fb-ink);
+    cursor: pointer;
+}
+.fb-bron--licht:hover { background: var(--fb-surface); }
+
+/* ---------- kleinere schermen ---------- */
+@media (max-width: 1000px) {
+    .fb-body { grid-template-columns: 1fr; }
+    .fb-detail { position: static; }
+}
+
+@media (max-width: 600px) {
+    body.page-familie main.fb {
+        margin: 0;
+        padding: 1rem 1rem 3rem;
+    }
+    .fb-kop h1 { font-size: 1.35rem; }
+    .fb-zoek { max-width: none; margin-left: 0; flex-basis: 100%; order: 3; }
+    .fb-takken { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.25rem; scrollbar-width: none; }
+    .fb-kruimel { scrollbar-width: none; }
+    .fb-tak { flex: 0 0 auto; }
+    .fb-takken__label { display: none; }
+    .fb-stage { padding: 1rem 0.75rem 1.5rem; }
+    .fb-card { width: calc(50% - 0.4rem); padding: 0.6rem 0.4rem; }
+    .fb-card--focus { width: 100%; }
+    .fb-huwelijk { width: 100%; line-height: 1; }
+    .fb-card--partner { width: 80%; }
+    .fb-verwant { padding: 1rem; }
+    .fb-verwant__kies { grid-template-columns: 1fr; }
+    .fb-verwant__wissel { justify-self: center; transform: rotate(90deg); }
+    .fb-pad { flex-direction: column; align-items: stretch; }
+    .fb-pad__persoon .fb-card { width: 100%; }
+    .fb-pad__stap { align-self: center; }
+}

@@ -1,0 +1,686 @@
+// Familieboom - focusweergave
+// Toont één persoon in het midden met ouders erboven, partners ernaast en kinderen eronder.
+// Gegevens komen uit js/familie-data.js (window.FAMILIE).
+(function () {
+    "use strict";
+
+    var STAMVADER = 1001;
+    var TAKKEN = [
+        { id: 1001, label: "Felix Jena", kleur: "#2f7d32" },
+        { id: 1011, label: "Peeters", kleur: "#b5543a" },
+        { id: 1012, label: "Michiels", kleur: "#2f6f9f" },
+        { id: 1013, label: "Renders", kleur: "#8a5fb0" },
+        { id: 1014, label: "De Mulder", kleur: "#c08a1e" },
+        { id: 1015, label: "Jena", kleur: "#1f8a83" }
+    ];
+
+    // ---------- gegevens indexeren ----------
+    var byId = new Map();
+    var kinderenVan = new Map();   // id -> [kind]
+    var partnersVan = new Map();   // id -> [partner]
+
+    function push(map, key, val) {
+        if (!map.has(key)) map.set(key, []);
+        map.get(key).push(val);
+    }
+
+    window.FAMILIE.forEach(function (p) { byId.set(p.id, p); });
+    window.FAMILIE.forEach(function (p) {
+        if (p.partnerVan != null) {
+            push(partnersVan, p.partnerVan, p);
+            push(partnersVan, p.id, byId.get(p.partnerVan));
+        }
+        (p.ouders || []).forEach(function (o) { push(kinderenVan, o, p); });
+    });
+
+    function isPartner(p) { return p.partnerVan != null; }
+    function volledigeNaam(p) { return (p.voornaam + " " + p.naam).trim(); }
+    function jaar(d) { var m = d && d.match(/(\d{4})$/); return m ? m[1] : ""; }
+    function levensjaren(p) {
+        var g = jaar(p.geboren), o = jaar(p.overleden);
+        if (g && o) return g + " – " + o;
+        if (g) return "° " + g;
+        if (o) return "† " + o;
+        return "";
+    }
+    function ouders(p) {
+        return (p.ouders || []).map(function (id) { return byId.get(id); }).filter(Boolean);
+    }
+    function kinderen(p) {
+        var lijst = (kinderenVan.get(p.id) || []).slice();
+        lijst.sort(function (a, b) { return (jaar(a.geboren) || "9999").localeCompare(jaar(b.geboren) || "9999"); });
+        return lijst;
+    }
+    function partners(p) { return partnersVan.get(p.id) || []; }
+
+    // Stamlijnouder: de eerste ouder; voor een partner: de echtgeno(o)t(e)
+    function stamOuder(p) {
+        if (isPartner(p)) return byId.get(p.partnerVan);
+        return p.ouders ? byId.get(p.ouders[0]) : null;
+    }
+    function voorouders(p) {
+        var lijn = [], cur = p, guard = 0;
+        while (cur && guard++ < 50) { lijn.unshift(cur); cur = stamOuder(cur); }
+        return lijn;
+    }
+    function tak(p) {
+        var lijn = voorouders(p);
+        var gevonden = TAKKEN[0];
+        lijn.forEach(function (x) {
+            TAKKEN.forEach(function (t) { if (t.id === x.id) gevonden = t; });
+        });
+        return gevonden;
+    }
+    function generatie(p) {
+        var lijn = voorouders(p).filter(function (x) { return !isPartner(x); });
+        return lijn.length;
+    }
+    function aantalNakomelingen(p) {
+        var gezien = new Set(), stack = kinderen(p).slice();
+        while (stack.length) {
+            var k = stack.pop();
+            if (gezien.has(k.id)) continue;
+            gezien.add(k.id);
+            stack.push.apply(stack, kinderen(k));
+        }
+        return gezien.size;
+    }
+    function broersZussen(p) {
+        if (isPartner(p) || !p.ouders) return [];
+        return kinderen(byId.get(p.ouders[0]) || {}).filter(function (k) { return k.id !== p.id; });
+    }
+
+    // Kinderen groeperen per andere ouder
+    function gezinnen(p) {
+        var ps = partners(p);
+        var groepen = new Map();
+        ps.forEach(function (pt) { groepen.set(pt.id, { partner: pt, kinderen: [] }); });
+        var onbekend = { partner: null, kinderen: [] };
+        kinderen(p).forEach(function (k) {
+            var ander = (k.ouders || []).filter(function (o) { return o !== p.id; })[0];
+            if (ander != null && groepen.has(ander)) groepen.get(ander).kinderen.push(k);
+            else if (ander == null && ps.length === 1) groepen.get(ps[0].id).kinderen.push(k);
+            else onbekend.kinderen.push(k);
+        });
+        var res = Array.from(groepen.values());
+        if (onbekend.kinderen.length) res.push(onbekend);
+        return res;
+    }
+
+    // ---------- DOM helpers ----------
+    function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+    }
+
+    function kaart(p, variant) {
+        var b = el("button", "fb-card" + (variant ? " fb-card--" + variant : ""));
+        b.type = "button";
+        if (isPartner(p)) b.classList.add("fb-card--aangetrouwd");
+        b.style.setProperty("--tak", tak(p).kleur);
+        b.appendChild(el("span", "fb-card__voornaam", p.voornaam));
+        b.appendChild(el("span", "fb-card__naam", p.naam));
+        var jr = levensjaren(p);
+        if (jr) b.appendChild(el("span", "fb-card__jaren", jr));
+        var n = kinderen(p).length;
+        if (n && variant !== "focus") b.appendChild(el("span", "fb-card__badge", n + (n === 1 ? " kind" : " kinderen")));
+        b.setAttribute("aria-label", volledigeNaam(p) + (jr ? ", " + jr : ""));
+        if (variant !== "focus") b.addEventListener("click", function () { ga(p.id); });
+        return b;
+    }
+
+    // ---------- weergave ----------
+    var huidig = null;
+    var $ = function (id) { return document.getElementById(id); };
+
+    function render(id) {
+        var p = byId.get(id) || byId.get(STAMVADER);
+        huidig = p;
+        document.title = volledigeNaam(p) + " · Familieboom · In het spoor van Jena";
+
+        // takknoppen
+        var actieveTak = tak(p).id;
+        Array.prototype.forEach.call(document.querySelectorAll(".fb-tak"), function (btn) {
+            btn.setAttribute("aria-pressed", String(Number(btn.dataset.id) === actieveTak));
+        });
+
+        // kruimelpad
+        var bc = $("fb-kruimel");
+        bc.innerHTML = "";
+        voorouders(p).forEach(function (x, i, arr) {
+            if (i) bc.appendChild(el("span", "fb-kruimel__sep", "›"));
+            if (i === arr.length - 1) {
+                bc.appendChild(el("span", "fb-kruimel__huidig", x.voornaam));
+            } else {
+                var a = el("button", "fb-kruimel__link", x.voornaam + (x.id === STAMVADER ? " " + x.naam : ""));
+                a.type = "button";
+                a.title = volledigeNaam(x);
+                a.addEventListener("click", function () { ga(x.id); });
+                bc.appendChild(a);
+            }
+        });
+        bc.scrollLeft = bc.scrollWidth;
+
+        // ouders
+        var rijOuders = $("fb-ouders");
+        rijOuders.innerHTML = "";
+        var os = isPartner(p) ? [] : ouders(p);
+        $("fb-sectie-ouders").hidden = !os.length;
+        os.forEach(function (o) { rijOuders.appendChild(kaart(o)); });
+
+        // focus + partners
+        var rijFocus = $("fb-focus");
+        rijFocus.innerHTML = "";
+        rijFocus.appendChild(kaart(p, "focus"));
+        partners(p).forEach(function (pt) {
+            rijFocus.appendChild(el("span", "fb-huwelijk", "⚭"));
+            rijFocus.appendChild(kaart(pt, "partner"));
+        });
+
+        // kinderen per gezin
+        var kids = $("fb-kinderen");
+        kids.innerHTML = "";
+        var gs = gezinnen(p).filter(function (g) { return g.kinderen.length; });
+        $("fb-sectie-kinderen").hidden = !gs.length;
+        gs.forEach(function (g) {
+            var groep = el("div", "fb-gezin");
+            var titel = g.partner ? "met " + volledigeNaam(g.partner) : (partners(p).length ? "andere ouder onbekend" : "");
+            if (gs.length > 1 || titel) groep.appendChild(el("p", "fb-gezin__titel", titel + " · " + g.kinderen.length));
+            var rij = el("div", "fb-rij");
+            g.kinderen.forEach(function (k) { rij.appendChild(kaart(k)); });
+            groep.appendChild(rij);
+            kids.appendChild(groep);
+        });
+
+        renderDetail(p);
+
+        var stage = $("fb-stage");
+        stage.classList.remove("fb-anim");
+        void stage.offsetWidth;
+        stage.classList.add("fb-anim");
+    }
+
+    function rij(dl, label, waarde) {
+        if (!waarde) return;
+        dl.appendChild(el("dt", null, label));
+        var dd = el("dd");
+        if (typeof waarde === "string") dd.textContent = waarde; else dd.appendChild(waarde);
+        dl.appendChild(dd);
+    }
+
+    function lijstVan(personen) {
+        if (!personen.length) return null;
+        var ul = el("ul", "fb-chips");
+        personen.forEach(function (x) {
+            var li = el("li");
+            var b = el("button", "fb-chip", x.voornaam + (x.naam !== huidig.naam ? " " + x.naam : ""));
+            b.type = "button";
+            b.addEventListener("click", function () { ga(x.id); });
+            li.appendChild(b);
+            ul.appendChild(li);
+        });
+        return ul;
+    }
+
+    function renderDetail(p) {
+        var d = $("fb-detail");
+        d.innerHTML = "";
+        var t = tak(p);
+        var label = el("p", "fb-detail__tak", isPartner(p) ? "Aangetrouwd · tak " + t.label : "Tak " + t.label);
+        label.style.setProperty("--tak", t.kleur);
+        d.appendChild(label);
+        d.appendChild(el("h2", "fb-detail__naam", volledigeNaam(p)));
+        if (p.beschrijving) d.appendChild(el("p", "fb-detail__besch", p.beschrijving));
+
+        var dl = el("dl", "fb-feiten");
+        rij(dl, "Geboren", p.geboren);
+        rij(dl, "Overleden", p.overleden);
+        if (!isPartner(p)) rij(dl, "Generatie", generatie(p) + (generatie(p) === 1 ? " (stamvader)" : " vanaf Felix"));
+        var nak = aantalNakomelingen(p);
+        if (nak) rij(dl, "Nakomelingen", String(nak));
+        rij(dl, "Partner", lijstVan(partners(p)));
+        rij(dl, "Broers en zussen", lijstVan(broersZussen(p)));
+        d.appendChild(dl);
+
+        if (p.bronnen && p.bronnen.length) {
+            d.appendChild(el("p", "fb-detail__kop", "Bronnen"));
+            var bl = el("ul", "fb-detail__bronnen");
+            p.bronnen.forEach(function (b) {
+                var li = el("li");
+                if (b.url) {
+                    var a2 = el("a", null, b.tekst);
+                    a2.href = b.url; a2.target = "_blank"; a2.rel = "noopener";
+                    li.appendChild(a2);
+                } else li.textContent = b.tekst;
+                bl.appendChild(li);
+            });
+            d.appendChild(bl);
+        }
+
+        var acties = el("div", "fb-detail__acties");
+        if ((p.bronnen && p.bronnen.length) || (p.scans && p.scans.length)) {
+            var ar = el("a", "fb-bron fb-bron--licht", "Akten in het archief");
+            ar.href = "archief.html#p" + p.id;
+            acties.appendChild(ar);
+        }
+        if (p.bron) {
+            var a = el("a", "fb-bron", "Documenten bekijken →");
+            a.href = p.bron;
+            acties.appendChild(a);
+        }
+        var vb = el("button", "fb-bron fb-bron--licht", "Verwantschap zoeken");
+        vb.type = "button";
+        vb.addEventListener("click", function () {
+            toonModus("verwant");
+            zetVerwant(p.id, verwantB && verwantB !== p.id ? verwantB : null);
+            $("fb-verwant-b").focus();
+        });
+        acties.appendChild(vb);
+        d.appendChild(acties);
+    }
+
+    // ---------- navigatie ----------
+    function ga(id) {
+        if (String(id) === location.hash.slice(1)) return render(id);
+        location.hash = id;
+    }
+    function vanHash() {
+        var h = location.hash.slice(1);
+        var v = h.match(/^v(\d+)-(\d+)$/);
+        if (v && byId.has(Number(v[1])) && byId.has(Number(v[2]))) {
+            if (!huidig) render(Number(v[1]));
+            toonModus("verwant");
+            zetVerwant(Number(v[1]), Number(v[2]));
+            return;
+        }
+        toonModus("focus");
+        var id = Number(h);
+        render(byId.has(id) ? id : STAMVADER);
+        if (document.activeElement && document.activeElement.closest && document.activeElement.closest("#fb-stage")) {
+            $("fb-focus").firstChild.focus({ preventScroll: true });
+        }
+    }
+
+    // ---------- zoeken ----------
+    function normaliseer(s) {
+        return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    }
+    var zoekIndex = window.FAMILIE.map(function (p) {
+        return { p: p, key: normaliseer(volledigeNaam(p) + " " + p.naam + " " + (p.geboren || "")) };
+    });
+
+    function initZoeken() {
+        var input = $("fb-zoek");
+        koppelZoekveld(input, $("fb-zoek-resultaten"), function (p) {
+            input.value = "";
+            var modus = huidigeModus();
+            if (modus === "lijst") toonInLijst(p.id);
+            else if (modus === "verwant") vulVerwant(p);
+            else ga(p.id);
+        });
+        document.addEventListener("keydown", function (e) {
+            var t = document.activeElement;
+            if (e.key === "/" && !(t && /^(INPUT|TEXTAREA)$/.test(t.tagName))) { e.preventDefault(); input.focus(); }
+        });
+    }
+
+    // Zoekveld met suggesties; onKies(persoon) wordt aangeroepen bij een keuze
+    function koppelZoekveld(input, lijst, onKies) {
+        var actief = -1, resultaten = [];
+
+        function sluit() { lijst.hidden = true; input.setAttribute("aria-expanded", "false"); actief = -1; }
+        function markeer() {
+            Array.prototype.forEach.call(lijst.children, function (li, i) {
+                li.setAttribute("aria-selected", String(i === actief));
+                if (i === actief) li.scrollIntoView({ block: "nearest" });
+            });
+        }
+        function kies(p) { sluit(); onKies(p); }
+
+        input.addEventListener("input", function () {
+            var woorden = normaliseer(input.value).split(/\s+/).filter(Boolean);
+            lijst.innerHTML = "";
+            if (!woorden.length) return sluit();
+            resultaten = zoekIndex.filter(function (z) {
+                return woorden.every(function (w) { return z.key.indexOf(w) !== -1; });
+            }).slice(0, 12).map(function (z) { return z.p; });
+            resultaten.forEach(function (p, i) {
+                var li = el("li", "fb-zoek__item");
+                li.setAttribute("role", "option");
+                li.appendChild(el("span", "fb-zoek__naam", volledigeNaam(p)));
+                li.appendChild(el("span", "fb-zoek__meta", [levensjaren(p), isPartner(p) ? "aangetrouwd" : "tak " + tak(p).label].filter(Boolean).join(" · ")));
+                li.addEventListener("mousedown", function (e) { e.preventDefault(); kies(p); });
+                lijst.appendChild(li);
+            });
+            if (!resultaten.length) lijst.appendChild(el("li", "fb-zoek__leeg", "Niemand gevonden"));
+            actief = resultaten.length ? 0 : -1;
+            markeer();
+            lijst.hidden = false;
+            input.setAttribute("aria-expanded", "true");
+        });
+        input.addEventListener("keydown", function (e) {
+            if (lijst.hidden) return;
+            if (e.key === "ArrowDown") { actief = Math.min(actief + 1, resultaten.length - 1); markeer(); e.preventDefault(); }
+            else if (e.key === "ArrowUp") { actief = Math.max(actief - 1, 0); markeer(); e.preventDefault(); }
+            else if (e.key === "Enter" && resultaten[actief]) { kies(resultaten[actief]); e.preventDefault(); }
+            else if (e.key === "Escape") { sluit(); }
+        });
+        input.addEventListener("blur", sluit);
+    }
+
+    // ---------- lijstweergave (volledige boom als uitklapbare lijst) ----------
+    function bouwLijst(p, diepte) {
+        var kids = kinderen(p);
+        var regel = el("span", "fb-lijst__regel");
+        var naam = el("button", "fb-lijst__naam", volledigeNaam(p));
+        naam.type = "button";
+        naam.style.setProperty("--tak", tak(p).kleur);
+        naam.addEventListener("click", function (e) { e.preventDefault(); toonModus("focus"); ga(p.id); });
+        regel.appendChild(naam);
+        var jr = levensjaren(p);
+        if (jr) regel.appendChild(el("span", "fb-lijst__jaren", jr));
+        partners(p).forEach(function (pt) { regel.appendChild(el("span", "fb-lijst__partner", "⚭ " + volledigeNaam(pt))); });
+
+        if (!kids.length) {
+            var li = el("li", "fb-lijst__blad");
+            li.dataset.id = p.id;
+            li.appendChild(regel);
+            return li;
+        }
+        var item = el("li");
+        item.dataset.id = p.id;
+        var det = el("details");
+        if (diepte < 2) det.open = true;
+        var sum = el("summary");
+        sum.appendChild(regel);
+        sum.appendChild(el("span", "fb-lijst__aantal", String(kids.length)));
+        det.appendChild(sum);
+        var ul = el("ul");
+        kids.forEach(function (k) { ul.appendChild(bouwLijst(k, diepte + 1)); });
+        det.appendChild(ul);
+        item.appendChild(det);
+        return item;
+    }
+
+    var lijstGebouwd = false;
+    var MODI = ["focus", "lijst", "verwant"];
+    function toonModus(modus) {
+        MODI.forEach(function (m) {
+            $("fb-weergave-" + m).hidden = m !== modus;
+            $("fb-modus-" + m).setAttribute("aria-pressed", String(m === modus));
+        });
+        if (modus === "lijst" && !lijstGebouwd) {
+            var ul = el("ul", "fb-lijst");
+            ul.appendChild(bouwLijst(byId.get(STAMVADER), 0));
+            $("fb-weergave-lijst").appendChild(ul);
+            lijstGebouwd = true;
+        }
+    }
+    function huidigeModus() {
+        for (var i = 0; i < MODI.length; i++) if (!$("fb-weergave-" + MODI[i]).hidden) return MODI[i];
+        return "focus";
+    }
+    function isLijstModus() { return huidigeModus() === "lijst"; }
+
+    // In de lijstweergave: klap de lijn naar deze persoon open en scrol ernaartoe.
+    // Aangetrouwde partners staan op de regel van hun echtgeno(o)t(e).
+    function toonInLijst(id) {
+        var p = byId.get(id);
+        if (p && isPartner(p)) id = p.partnerVan;
+        var li = document.querySelector('.fb-lijst li[data-id="' + id + '"]');
+        if (!li) return;
+        for (var n = li; n; n = n.parentElement) {
+            if (n.tagName === "DETAILS") n.open = true;
+            if (n.classList && n.classList.contains("fb-lijst")) break;
+        }
+        var eigen = li.querySelector(":scope > details");
+        if (eigen) eigen.open = true;
+        Array.prototype.forEach.call(document.querySelectorAll(".fb-lijst .is-gekozen"), function (x) { x.classList.remove("is-gekozen"); });
+        var regel = li.querySelector(".fb-lijst__regel");
+        if (regel) regel.classList.add("is-gekozen");
+        li.scrollIntoView({ block: "start", behavior: "smooth" });
+        var takId = tak(byId.get(id)).id;
+        Array.prototype.forEach.call(document.querySelectorAll(".fb-tak"), function (btn) {
+            btn.setAttribute("aria-pressed", String(Number(btn.dataset.id) === takId));
+        });
+    }
+
+    // ---------- verwantschap tussen twee personen ----------
+    // Alle voorouders (via beide ouders) met afstand en de weg terug naar de startpersoon.
+    function opwaarts(p) {
+        var m = new Map();
+        m.set(p.id, { d: 0, prev: null });
+        var q = [p];
+        while (q.length) {
+            var x = q.shift(), dx = m.get(x.id).d;
+            ouders(x).forEach(function (o) {
+                if (!m.has(o.id)) { m.set(o.id, { d: dx + 1, prev: x.id }); q.push(o); }
+            });
+        }
+        return m;
+    }
+
+    function bloedverwantschap(a, b) {
+        var ma = opwaarts(a), mb = opwaarts(b), best = null;
+        ma.forEach(function (va, id) {
+            if (!mb.has(id)) return;
+            var vb = mb.get(id), s = va.d + vb.d, mx = Math.max(va.d, vb.d);
+            if (!best || s < best.s || (s === best.s && mx < best.mx)) best = { s: s, mx: mx, id: id, da: va.d, db: vb.d };
+        });
+        if (!best) return null;
+        var gemeen = [];
+        ma.forEach(function (va, id) {
+            if (mb.has(id) && va.d === best.da && mb.get(id).d === best.db) gemeen.push(byId.get(id));
+        });
+        function keten(m, id) { var r = []; for (var c = id; c != null; c = m.get(c).prev) r.push(byId.get(c)); return r; }
+        var pad = keten(ma, best.id).reverse().concat(keten(mb, best.id).slice(1));
+        // halfbroer/-zus: beide ouders bekend maar slechts één gemeenschappelijk
+        var half = best.da === 1 && best.db === 1 && gemeen.length === 1 && ouders(a).length === 2 && ouders(b).length === 2;
+        return { da: best.da, db: best.db, gemeen: gemeen, pad: pad, half: half };
+    }
+
+    // Voorvoegsels per generatie: grootvader, overgrootmoeder, oudouder, ...
+    var VOOR_OP = ["", "", "groot", "overgroot", "betovergroot", "oud", "oudgroot", "oudovergroot", "oudbetovergroot"];
+    var VOOR_NEER = ["", "", "klein", "achterklein", "achter-achterklein"];
+    // Kies de vorm volgens geslacht: g = "m", "v" of onbekend
+    function gv(g, man, vrouw, neutraal) { return g === "m" ? man : g === "v" ? vrouw : neutraal; }
+
+    // Wat is Y voor X, als X x generaties en Y y generaties onder de gemeenschappelijke voorouder staat?
+    // g = geslacht van Y.
+    function benaming(x, y, half, g) {
+        if (x === 0 && y === 0) return "dezelfde persoon";
+        if (x === 0) {
+            if (y < VOOR_NEER.length) return VOOR_NEER[y] + gv(g, "zoon", "dochter", "kind");
+            return "nakomeling in de " + y + "de generatie";
+        }
+        if (y === 0) {
+            if (x < VOOR_OP.length) return VOOR_OP[x] + gv(g, "vader", "moeder", "ouder");
+            return "voorouder in de " + x + "de generatie";
+        }
+        if (x === 1 && y === 1) return (half ? "half" : "") + gv(g, "broer", "zus", half ? "broer of halfzus" : "broer of zus");
+        if (x === 1) return y === 2 ? gv(g, "neef", "nicht", "neef of nicht") + " (kind van een broer of zus)"
+            : y === 3 ? gv(g, "achterneef", "achternicht", "achterneef of achternicht") + " (kleinkind van een broer of zus)"
+            : "nakomeling van een broer of zus";
+        if (y === 1) return x === 2 ? gv(g, "oom", "tante", "oom of tante")
+            : x === 3 ? gv(g, "oudoom", "oudtante", "oudoom of oudtante")
+            : gv(g, "broer", "zus", "broer of zus") + " van een " + (x - 1 < VOOR_OP.length ? VOOR_OP[x - 1] + "ouder" : "voorouder");
+        var k = Math.min(x, y) - 1;
+        return k === 1 ? gv(g, "volle neef (kozijn)", "volle nicht (kozine)", "volle neef of nicht (kozijn)")
+            : k === 2 ? gv(g, "achterneef", "achternicht", "achterneef of achternicht") + " (kozijn in de tweede graad)"
+            : gv(g, "verre neef", "verre nicht", "verre neef of nicht") + " (kozijn in de " + k + "de graad)";
+    }
+    function rangtelwoord(n) { return n + (n === 1 || n === 8 || n >= 20 ? "ste" : "de"); }
+
+    // Kortste verbinding via ouders, kinderen en partners (ook zonder bloedband)
+    function kortstePad(a, b) {
+        var dist = new Map([[a.id, 0]]), prev = new Map(), open = [a];
+        while (open.length) {
+            open.sort(function (p, q) { return dist.get(p.id) - dist.get(q.id); });
+            var x = open.shift();
+            if (x.id === b.id) break;
+            var buren = ouders(x).map(function (o) { return [o, 1]; })
+                .concat(kinderen(x).map(function (k) { return [k, 1]; }))
+                .concat(partners(x).map(function (pt) { return [pt, 1.5]; }));
+            buren.forEach(function (nb) {
+                var nd = dist.get(x.id) + nb[1];
+                if (!dist.has(nb[0].id) || nd < dist.get(nb[0].id)) {
+                    dist.set(nb[0].id, nd); prev.set(nb[0].id, x); open.push(nb[0]);
+                }
+            });
+        }
+        if (!dist.has(b.id)) return null;
+        var pad = [b];
+        for (var c = b; prev.has(c.id); c = prev.get(c.id)) pad.unshift(prev.get(c.id));
+        return pad;
+    }
+
+    function verwantschap(A, B) {
+        var bl = bloedverwantschap(A, B);
+        if (bl) return { soort: "bloed", bl: bl, pad: bl.pad };
+        var best = null;
+        partners(A).forEach(function (pa) {
+            var r = bloedverwantschap(pa, B);
+            if (r && (!best || r.da + r.db < best.r.da + best.r.db)) best = { via: pa, kant: "A", r: r };
+        });
+        partners(B).forEach(function (pb) {
+            var r = bloedverwantschap(A, pb);
+            if (r && (!best || r.da + r.db < best.r.da + best.r.db)) best = { via: pb, kant: "B", r: r };
+        });
+        if (best) {
+            var pad = best.kant === "A" ? [A].concat(best.r.pad) : best.r.pad.concat([B]);
+            return { soort: "aangetrouwd", aang: best, pad: pad };
+        }
+        var kp = kortstePad(A, B);
+        return kp ? { soort: "verbonden", pad: kp } : { soort: "geen", pad: [] };
+    }
+
+    function stap(x, y) {
+        if (ouders(x).some(function (o) { return o.id === y.id; })) return "↑ ouder";
+        if (ouders(y).some(function (o) { return o.id === x.id; })) return "↓ kind";
+        return "⚭ partner";
+    }
+
+    var verwantA = null, verwantB = null;
+    function labelVan(p) { var j = levensjaren(p); return volledigeNaam(p) + (j ? " (" + j + ")" : ""); }
+
+    function zetVerwant(a, b) {
+        verwantA = a; verwantB = b;
+        $("fb-verwant-a").value = a ? labelVan(byId.get(a)) : "";
+        $("fb-verwant-b").value = b ? labelVan(byId.get(b)) : "";
+        berekenVerwant();
+    }
+    function vulVerwant(p) {
+        if (!verwantA) zetVerwant(p.id, verwantB);
+        else if (!verwantB) zetVerwant(verwantA, p.id);
+        else zetVerwant(verwantA, p.id);
+    }
+
+    function naam(p) { return el("strong", null, volledigeNaam(p)); }
+    function zin(delen) {
+        var pEl = el("p", "fb-verwant__zin");
+        delen.forEach(function (d) { pEl.appendChild(typeof d === "string" ? document.createTextNode(d) : d); });
+        return pEl;
+    }
+
+    function berekenVerwant() {
+        var out = $("fb-verwant-resultaat");
+        out.innerHTML = "";
+        if (!verwantA || !verwantB) {
+            out.appendChild(el("p", "fb-verwant__hint", "Kies hierboven twee personen."));
+            return;
+        }
+        history.replaceState(null, "", "#v" + verwantA + "-" + verwantB);
+        var A = byId.get(verwantA), B = byId.get(verwantB);
+        if (A.id === B.id) { out.appendChild(el("p", "fb-verwant__hint", "Je hebt twee keer dezelfde persoon gekozen.")); return; }
+        var r = verwantschap(A, B);
+        var kader = el("div", "fb-verwant__samenvatting");
+
+        if (r.soort === "bloed") {
+            var bl = r.bl;
+            kader.appendChild(zin([naam(B), " is een ", el("strong", null, benaming(bl.da, bl.db, bl.half, B.geslacht)), " van ", naam(A), "."]));
+            kader.appendChild(zin(["Omgekeerd is ", naam(A), " een ", benaming(bl.db, bl.da, bl.half, A.geslacht), " van ", naam(B), "."]));
+            var meta = [];
+            if (bl.da && bl.db) meta.push("Gemeenschappelijke voorouder" + (bl.gemeen.length > 1 ? "s: " : ": ") + bl.gemeen.map(volledigeNaam).join(" en "));
+            meta.push("Bloedverwanten in de " + rangtelwoord(bl.da + bl.db) + " graad");
+            if (bl.da >= 2 && bl.db >= 2 && bl.da !== bl.db) {
+                var verschil = Math.abs(bl.da - bl.db);
+                meta.push(volledigeNaam(bl.db > bl.da ? B : A) + " staat " + verschil + (verschil === 1 ? " generatie" : " generaties") + " lager in de stamboom");
+            }
+            kader.appendChild(el("p", "fb-verwant__meta", meta.join(" · ")));
+        } else if (r.soort === "aangetrouwd") {
+            var g = r.aang, rr = g.r;
+            if (g.kant === "A") {
+                kader.appendChild(zin([naam(B), " is een ", el("strong", null, benaming(rr.da, rr.db, rr.half, B.geslacht)), " van ", naam(g.via), ", de partner van ", naam(A), "."]));
+            } else {
+                kader.appendChild(zin([naam(B), " is de partner van ", naam(g.via), ", een ", el("strong", null, benaming(rr.da, rr.db, rr.half, g.via.geslacht)), " van ", naam(A), "."]));
+            }
+            kader.appendChild(el("p", "fb-verwant__meta", "Aangetrouwde familie: geen bloedverwantschap."));
+        } else if (r.soort === "verbonden") {
+            kader.appendChild(zin([naam(A), " en ", naam(B), " zijn geen bloedverwanten. Ze zijn wel verbonden via huwelijken in de familie."]));
+        } else {
+            kader.appendChild(zin(["Er is in deze stamboom geen verbinding gevonden tussen ", naam(A), " en ", naam(B), "."]));
+        }
+        out.appendChild(kader);
+
+        if (r.pad.length > 1) {
+            out.appendChild(el("p", "fb-sectie__titel", "De verbinding, stap voor stap"));
+            var ol = el("ol", "fb-pad");
+            r.pad.forEach(function (p, i) {
+                if (i) {
+                    var c = el("li", "fb-pad__stap", stap(r.pad[i - 1], p));
+                    c.setAttribute("aria-hidden", "true");
+                    ol.appendChild(c);
+                }
+                var li = el("li", "fb-pad__persoon");
+                li.appendChild(kaart(p, (p.id === A.id || p.id === B.id) ? "eind" : null));
+                ol.appendChild(li);
+            });
+            out.appendChild(ol);
+            out.appendChild(el("p", "fb-verwant__meta", "↑ ouder: de volgende persoon is een ouder van de vorige · ↓ kind: een kind van de vorige · ⚭ partner. Klik op een persoon om die in de boom te bekijken."));
+        }
+    }
+
+    function initVerwant() {
+        koppelZoekveld($("fb-verwant-a"), $("fb-verwant-a-res"), function (p) { zetVerwant(p.id, verwantB); });
+        koppelZoekveld($("fb-verwant-b"), $("fb-verwant-b-res"), function (p) { zetVerwant(verwantA, p.id); });
+        $("fb-verwant-wissel").addEventListener("click", function () { zetVerwant(verwantB, verwantA); });
+        berekenVerwant();
+    }
+
+    // ---------- start ----------
+    function init() {
+        var takken = $("fb-takken");
+        TAKKEN.forEach(function (t) {
+            var b = el("button", "fb-tak", t.label);
+            b.type = "button";
+            b.dataset.id = t.id;
+            b.style.setProperty("--tak", t.kleur);
+            b.addEventListener("click", function () {
+                if (isLijstModus()) toonInLijst(t.id);
+                else ga(t.id);
+            });
+            takken.appendChild(b);
+        });
+        $("fb-modus-focus").addEventListener("click", function () {
+            toonModus("focus");
+            render(huidig ? huidig.id : STAMVADER);
+            history.replaceState(null, "", "#" + (huidig ? huidig.id : STAMVADER));
+        });
+        $("fb-modus-lijst").addEventListener("click", function () { toonModus("lijst"); if (huidig) toonInLijst(huidig.id); });
+        $("fb-modus-verwant").addEventListener("click", function () {
+            toonModus("verwant");
+            if (!verwantA && huidig) zetVerwant(huidig.id, verwantB);
+            $(verwantA ? "fb-verwant-b" : "fb-verwant-a").focus();
+        });
+        $("fb-aantal").textContent = window.FAMILIE.length + " personen";
+        initZoeken();
+        initVerwant();
+        window.addEventListener("hashchange", vanHash);
+        vanHash();
+    }
+
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+    else init();
+})();
