@@ -45,7 +45,7 @@ body.page-familie main.fb {
     flex-wrap: wrap;
     align-items: center;
     gap: 1rem 1.5rem;
-    max-width: 1240px;
+    max-width: 1480px;
     margin: 0 auto 1rem;
 }
 .fb-kop h1 {
@@ -139,7 +139,7 @@ body.page-familie main.fb {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-    max-width: 1240px;
+    max-width: 1480px;
     margin: 0 auto 1.25rem;
     align-items: center;
 }
@@ -179,7 +179,7 @@ body.page-familie main.fb {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 500px;
     gap: 1.5rem;
-    max-width: 1240px;
+    max-width: 1480px;
     margin: 0 auto;
     align-items: start;
 }
@@ -412,7 +412,7 @@ body.page-familie main.fb {
 
 /* ---------- lijstweergave ---------- */
 .fb-lijstweergave {
-    max-width: 1240px;
+    max-width: 1480px;
     margin: 0 auto;
     background: var(--fb-card);
     border: 1px solid var(--fb-line);
@@ -484,7 +484,7 @@ body.page-familie main.fb {
 
 /* ---------- verwantschap ---------- */
 .fb-verwant {
-    max-width: 1240px;
+    max-width: 1480px;
     margin: 0 auto;
     background: var(--fb-card);
     border: 1px solid var(--fb-line);
