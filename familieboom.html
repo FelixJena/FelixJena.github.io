@@ -38,6 +38,7 @@
                 <button id="fb-modus-focus" type="button" aria-pressed="true">Boom</button>
                 <button id="fb-modus-lijst" type="button" aria-pressed="false">Lijst</button>
                 <button id="fb-modus-verwant" type="button" aria-pressed="false">Verwantschap</button>
+                <button id="fb-modus-overzicht" type="button" aria-pressed="false">Overzicht</button>
             </div>
         </header>
 
@@ -85,6 +86,26 @@
                 </div>
             </div>
             <div id="fb-verwant-resultaat" aria-live="polite"></div>
+        </section>
+
+        <section id="fb-weergave-overzicht" class="fb-overzicht" hidden>
+            <div class="fb-overzicht__balk">
+                <label for="fb-ov-wortel">Stamvader</label>
+                <select id="fb-ov-wortel"></select>
+                <span class="fb-overzicht__knoppen">
+                    <button id="fb-ov-min" type="button" aria-label="Uitzoomen">−</button>
+                    <button id="fb-ov-plus" type="button" aria-label="Inzoomen">+</button>
+                    <button id="fb-ov-passend" type="button">Alles tonen</button>
+                    <button id="fb-ov-volgscherm" type="button">Volledig scherm</button>
+                </span>
+                <span class="fb-overzicht__legende">
+                    <span><svg width="28" height="8" aria-hidden="true"><line x1="0" y1="4" x2="28" y2="4" class="fb-ov-lijn"/></svg> bewezen</span>
+                    <span><svg width="28" height="8" aria-hidden="true"><line x1="0" y1="4" x2="28" y2="4" class="fb-ov-lijn fb-ov-lijn--onzeker"/></svg> niet bewezen</span>
+                    <span><svg width="28" height="8" aria-hidden="true"><line x1="0" y1="4" x2="28" y2="4" class="fb-ov-lijn fb-ov-lijn--pad"/></svg> lijn naar gekozen persoon</span>
+                </span>
+            </div>
+            <p id="fb-ov-info" class="fb-lijstweergave__uitleg"></p>
+            <div id="fb-ov-doek" class="fb-overzicht__doek" tabindex="0" aria-label="Overzicht van de stamboom; sleep om te verschuiven, scrol om te zoomen"></div>
         </section>
     </main>
 

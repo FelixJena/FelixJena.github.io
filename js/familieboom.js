@@ -310,6 +310,9 @@
             $("fb-verwant-b").focus();
         });
         acties.appendChild(vb);
+        var ob = el("a", "fb-bron fb-bron--licht", "Toon in overzicht");
+        ob.href = "#o" + p.id;
+        acties.appendChild(ob);
         d.appendChild(acties);
     }
 
@@ -325,6 +328,14 @@
             if (!huidig) render(Number(v[1]));
             toonModus("verwant");
             zetVerwant(Number(v[1]), Number(v[2]));
+            return;
+        }
+        var o = h.match(/^o(\d+)$/);
+        if (o) {
+            var oid = byId.has(Number(o[1])) ? Number(o[1]) : STAMVADER;
+            if (!huidig) render(oid);
+            toonModus("overzicht");
+            toonOverzicht(oid);
             return;
         }
         toonModus("focus");
@@ -436,8 +447,270 @@
         return item;
     }
 
+    // ---------- overzicht: de volledige afstammingsboom, versleepbaar en zoombaar ----------
+    // Bewezen ouder-kindlijnen zijn doorlopend; onzekere (oudersOnzeker, onzekereVoorouder) gestreept.
+    var SVGNS = "http://www.w3.org/2000/svg";
+    var OV = { w: 196, h: 64, gx: 20, gy: 64 };
+    var ov = { wortel: null, doel: null, k: 1, x: 0, y: 0, breedte: 0, hoogte: 0, svg: null, g: null };
+    var onzekerVan = new Map();   // voorouder-id -> [persoon met onzekereVoorouder]
+    window.FAMILIE.forEach(function (p) { if (p.onzekereVoorouder != null) push(onzekerVan, p.onzekereVoorouder, p); });
+
+    function svg(tag, attrs, text) {
+        var e = document.createElementNS(SVGNS, tag);
+        Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+        if (text != null) e.textContent = text;
+        return e;
+    }
+    function kort(s, n) { return s.length > n ? s.slice(0, n - 1) + "…" : s; }
+
+    // Ouder in de afstammingsboom (eerste ouder, anders de onzekere voorouder)
+    function ovOuder(p) {
+        if (p.ouders && p.ouders.length) return byId.get(p.ouders[0]);
+        if (p.onzekereVoorouder != null) return byId.get(p.onzekereVoorouder);
+        return null;
+    }
+    function ovWortel(p) {
+        var cur = p, guard = 0;
+        if (isPartner(cur) && !cur.ouders && cur.onzekereVoorouder == null) cur = byId.get(cur.partnerVan);
+        while (cur && guard++ < 60) {
+            var o = ovOuder(cur);
+            if (!o) return cur;
+            cur = o;
+        }
+        return cur;
+    }
+    // Kinderen van p én van de partners die in p's kaartje staan
+    function ovKinderen(p) {
+        var m = new Map();
+        kinderen(p).forEach(function (k) { m.set(k.id, k); });
+        partners(p).forEach(function (pt) {
+            if (pt && pt.partnerVan === p.id) kinderen(pt).forEach(function (k) { m.set(k.id, k); });
+        });
+        return Array.from(m.values()).sort(function (a, b) {
+            return (jaar(a.geboren) || "9999").localeCompare(jaar(b.geboren) || "9999");
+        });
+    }
+    function ovBouw(wortel) {
+        var gezien = new Set(), teller = 0, perId = new Map();
+        function knoop(p, diepte, onzeker) {
+            gezien.add(p.id);
+            var n = { p: p, diepte: diepte, onzeker: onzeker, kids: [] };
+            perId.set(p.id, n);
+            ovKinderen(p).forEach(function (k) {
+                if (gezien.has(k.id)) return;
+                n.kids.push(knoop(k, diepte + 1, !!k.oudersOnzeker));
+            });
+            (onzekerVan.get(p.id) || []).forEach(function (k) {
+                if (gezien.has(k.id)) return;
+                // ontbrekende schakels tussen voorouder en persoon
+                var stappen = Math.max(1, k.onzekereGeneraties || 1), ouder = n;
+                for (var i = 1; i < stappen; i++) {
+                    var ph = { p: null, sleutel: "q" + (teller++), diepte: diepte + i, onzeker: true, kids: [] };
+                    ouder.kids.push(ph);
+                    ouder = ph;
+                }
+                ouder.kids.push(knoop(k, diepte + stappen, true));
+            });
+            return n;
+        }
+        var wortelKnoop = knoop(wortel, 0, false);
+        // indeling: bladeren naast elkaar, ouders gecentreerd boven hun kinderen
+        var volgende = 0, maxDiepte = 0;
+        (function plaats(n) {
+            maxDiepte = Math.max(maxDiepte, n.diepte);
+            if (!n.kids.length) { n.x = volgende; volgende += OV.w + OV.gx; }
+            else {
+                n.kids.forEach(plaats);
+                n.x = (n.kids[0].x + n.kids[n.kids.length - 1].x) / 2;
+            }
+            n.y = n.diepte * (OV.h + OV.gy);
+        })(wortelKnoop);
+        return { wortel: wortelKnoop, perId: perId, breedte: volgende - OV.gx, hoogte: (maxDiepte + 1) * (OV.h + OV.gy) - OV.gy, aantal: gezien.size };
+    }
+
+    function ovWortels() {
+        var tel = new Map();
+        window.FAMILIE.forEach(function (p) {
+            if (isPartner(p) && !p.ouders && p.onzekereVoorouder == null) return;
+            var w = ovWortel(p);
+            if (w) tel.set(w.id, (tel.get(w.id) || 0) + 1);
+        });
+        return Array.from(tel.keys()).filter(function (id) { return tel.get(id) >= 5; })
+            .map(function (id) { return byId.get(id); });
+    }
+
+    function toonOverzicht(id) {
+        var p = byId.get(id) || byId.get(STAMVADER);
+        var wortel = ovWortel(p) || byId.get(STAMVADER);
+        ov.doel = p;
+        var keuze = $("fb-ov-wortel");
+        if (!keuze.options.length) {
+            ovWortels().forEach(function (w) {
+                var o = el("option", null, volledigeNaam(w) + (levensjaren(w) ? " (" + levensjaren(w) + ")" : ""));
+                o.value = w.id;
+                keuze.appendChild(o);
+            });
+        }
+        keuze.value = String(wortel.id);
+        var boom = ovBouw(wortel);
+        ov.wortel = wortel;
+        ov.breedte = boom.breedte;
+        ov.hoogte = boom.hoogte;
+
+        // het pad van de wortel naar de gekozen persoon
+        var doelKnoop = boom.perId.get(p.id) || (isPartner(p) ? boom.perId.get(p.partnerVan) : null);
+        var pad = new Set();
+        (function zoek(n) {
+            if (n === doelKnoop) { pad.add(n); return true; }
+            for (var i = 0; i < n.kids.length; i++) if (zoek(n.kids[i])) { pad.add(n); return true; }
+            return false;
+        })(boom.wortel);
+
+        var doek = $("fb-ov-doek");
+        doek.textContent = "";
+        var s = svg("svg", { class: "fb-ov", role: "img", "aria-label": "Afstammingsboom vanaf " + volledigeNaam(wortel) });
+        var g = svg("g");
+        var lijnen = svg("g", { class: "fb-ov-lijnen" }), padLijnen = svg("g"), kaarten = svg("g");
+        g.appendChild(lijnen); g.appendChild(padLijnen); g.appendChild(kaarten);
+        s.appendChild(g);
+
+        (function teken(n) {
+            n.kids.forEach(function (k) {
+                var x1 = n.x + OV.w / 2, y1 = n.y + OV.h, x2 = k.x + OV.w / 2, y2 = k.y, ym = y1 + OV.gy / 2;
+                var cls = "fb-ov-lijn" + (k.onzeker ? " fb-ov-lijn--onzeker" : "") + (pad.has(k) ? " fb-ov-lijn--pad" : "");
+                (pad.has(k) ? padLijnen : lijnen).appendChild(svg("path", { d: "M" + x1 + " " + y1 + "V" + ym + "H" + x2 + "V" + y2, class: cls }));
+                teken(k);
+            });
+            kaarten.appendChild(ovKaart(n, pad.has(n), n === doelKnoop));
+        })(boom.wortel);
+
+        doek.appendChild(s);
+        ov.svg = s; ov.g = g;
+        $("fb-ov-info").textContent = boom.aantal + " personen afstammend van " + volledigeNaam(wortel) +
+            ". Sleep om te verschuiven, scrol of gebruik + en − om te zoomen; klik op een persoon om die in de boom te openen.";
+        // start: ingezoomd op de gekozen persoon, of alles tonen als de boom klein is
+        var past = ovPassendeZoom();
+        if (past >= 0.6 || !doelKnoop) ovPassend();
+        else ovCentreer(doelKnoop.x + OV.w / 2, doelKnoop.y + OV.h / 2, 0.9);
+    }
+
+    function ovKaart(n, opPad, isDoel) {
+        var g = svg("g", { class: "fb-ov-kaart" + (opPad ? " fb-ov-kaart--pad" : "") + (isDoel ? " fb-ov-kaart--doel" : "") + (n.p ? "" : " fb-ov-kaart--onbekend"), transform: "translate(" + n.x + "," + n.y + ")" });
+        g.appendChild(svg("rect", { class: "fb-ov-kaart__vlak", width: OV.w, height: OV.h, rx: 8 }));
+        if (!n.p) {
+            g.appendChild(svg("text", { x: OV.w / 2, y: 28, "text-anchor": "middle", class: "fb-ov-kaart__naam" }, "?"));
+            g.appendChild(svg("text", { x: OV.w / 2, y: 46, "text-anchor": "middle", class: "fb-ov-kaart__sub" }, "ontbrekende schakel"));
+            g.appendChild(svg("title", null, "Hier ontbreekt een generatie die (nog) niet in de akten is teruggevonden"));
+            return g;
+        }
+        var p = n.p;
+        g.setAttribute("data-id", p.id);
+        g.setAttribute("tabindex", "0");
+        g.setAttribute("role", "link");
+        g.appendChild(svg("rect", { class: "fb-ov-kaart__tak", width: 5, height: OV.h, rx: 2, fill: tak(p).kleur }));
+        g.appendChild(svg("text", { x: 14, y: 21, class: "fb-ov-kaart__naam" }, kort(volledigeNaam(p), 26)));
+        var jr = levensjaren(p);
+        g.appendChild(svg("text", { x: 14, y: 38, class: "fb-ov-kaart__sub" }, jr || " "));
+        var pts = partners(p).filter(Boolean);
+        if (pts.length) g.appendChild(svg("text", { x: 14, y: 55, class: "fb-ov-kaart__partner" }, kort("⚭ " + pts.map(volledigeNaam).join(" · "), 30)));
+        g.appendChild(svg("title", null, volledigeNaam(p) + (jr ? " (" + jr + ")" : "") +
+            (pts.length ? "\n⚭ " + pts.map(volledigeNaam).join(", ") : "") + (n.onzeker ? "\nAfstamming niet bewezen" : "")));
+        return g;
+    }
+
+    function ovToepassen() {
+        if (ov.g) ov.g.setAttribute("transform", "translate(" + ov.x + "," + ov.y + ") scale(" + ov.k + ")");
+    }
+    function ovPassendeZoom() {
+        var d = $("fb-ov-doek"), m = 40;
+        return Math.min((d.clientWidth - m) / ov.breedte, (d.clientHeight - m) / ov.hoogte, 1.2);
+    }
+    function ovPassend() {
+        var d = $("fb-ov-doek");
+        ov.k = Math.max(0.05, ovPassendeZoom());
+        ov.x = (d.clientWidth - ov.breedte * ov.k) / 2;
+        ov.y = (d.clientHeight - ov.hoogte * ov.k) / 2;
+        ovToepassen();
+    }
+    function ovCentreer(cx, cy, k) {
+        var d = $("fb-ov-doek");
+        ov.k = k;
+        ov.x = d.clientWidth / 2 - cx * k;
+        ov.y = d.clientHeight / 2 - cy * k;
+        ovToepassen();
+    }
+    function ovZoom(factor, px, py) {
+        var d = $("fb-ov-doek");
+        if (px == null) { px = d.clientWidth / 2; py = d.clientHeight / 2; }
+        var k = Math.min(2.5, Math.max(0.05, ov.k * factor));
+        ov.x = px - (px - ov.x) * (k / ov.k);
+        ov.y = py - (py - ov.y) * (k / ov.k);
+        ov.k = k;
+        ovToepassen();
+    }
+    function initOverzicht() {
+        var d = $("fb-ov-doek"), sleep = null;
+        d.addEventListener("pointerdown", function (e) {
+            if (e.button !== 0) return;
+            sleep = { x: e.clientX, y: e.clientY, ox: ov.x, oy: ov.y, bewogen: false, id: e.pointerId };
+        });
+        d.addEventListener("pointermove", function (e) {
+            if (!sleep) return;
+            var dx = e.clientX - sleep.x, dy = e.clientY - sleep.y;
+            if (!sleep.bewogen && Math.abs(dx) + Math.abs(dy) > 4) {
+                sleep.bewogen = true;
+                d.setPointerCapture(sleep.id);
+                d.classList.add("is-slepen");
+            }
+            if (sleep.bewogen) { ov.x = sleep.ox + dx; ov.y = sleep.oy + dy; ovToepassen(); }
+        });
+        function stop(e) {
+            if (!sleep) return;
+            var was = sleep;
+            sleep = null;
+            d.classList.remove("is-slepen");
+            if (!was.bewogen && e.type === "pointerup") {
+                var k = e.target.closest && e.target.closest(".fb-ov-kaart[data-id]");
+                if (k) ga(Number(k.getAttribute("data-id")));
+            }
+        }
+        d.addEventListener("pointerup", stop);
+        d.addEventListener("pointercancel", stop);
+        d.addEventListener("wheel", function (e) {
+            e.preventDefault();
+            var r = d.getBoundingClientRect();
+            ovZoom(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - r.left, e.clientY - r.top);
+        }, { passive: false });
+        d.addEventListener("keydown", function (e) {
+            var k = e.target.closest && e.target.closest(".fb-ov-kaart[data-id]");
+            if (k && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); ga(Number(k.getAttribute("data-id"))); return; }
+            var stap = 60;
+            if (e.key === "+" || e.key === "=") ovZoom(1.2);
+            else if (e.key === "-") ovZoom(1 / 1.2);
+            else if (e.key === "ArrowLeft") { ov.x += stap; ovToepassen(); }
+            else if (e.key === "ArrowRight") { ov.x -= stap; ovToepassen(); }
+            else if (e.key === "ArrowUp") { ov.y += stap; ovToepassen(); }
+            else if (e.key === "ArrowDown") { ov.y -= stap; ovToepassen(); }
+            else return;
+            e.preventDefault();
+        });
+        $("fb-ov-plus").addEventListener("click", function () { ovZoom(1.25); });
+        $("fb-ov-min").addEventListener("click", function () { ovZoom(1 / 1.25); });
+        $("fb-ov-passend").addEventListener("click", ovPassend);
+        $("fb-ov-volgscherm").addEventListener("click", function () {
+            var sec = $("fb-weergave-overzicht");
+            if (document.fullscreenElement) document.exitFullscreen();
+            else if (sec.requestFullscreen) sec.requestFullscreen();
+        });
+        document.addEventListener("fullscreenchange", function () {
+            $("fb-ov-volgscherm").textContent = document.fullscreenElement ? "Volledig scherm sluiten" : "Volledig scherm";
+            if (ov.g) ovPassend();
+        });
+        $("fb-ov-wortel").addEventListener("change", function (e) { location.hash = "o" + e.target.value; });
+    }
+
     var lijstGebouwd = false;
-    var MODI = ["focus", "lijst", "verwant"];
+    var MODI = ["focus", "lijst", "verwant", "overzicht"];
     function toonModus(modus) {
         MODI.forEach(function (m) {
             $("fb-weergave-" + m).hidden = m !== modus;
@@ -707,6 +980,12 @@
             if (!verwantA && huidig) zetVerwant(huidig.id, verwantB);
             $(verwantA ? "fb-verwant-b" : "fb-verwant-a").focus();
         });
+        $("fb-modus-overzicht").addEventListener("click", function () {
+            var id = huidig ? huidig.id : STAMVADER;
+            if (location.hash === "#o" + id) { toonModus("overzicht"); toonOverzicht(id); }
+            else location.hash = "o" + id;
+        });
+        initOverzicht();
         $("fb-aantal").textContent = window.FAMILIE.length + " personen";
         initZoeken();
         initVerwant();

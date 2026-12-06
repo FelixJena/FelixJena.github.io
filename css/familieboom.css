@@ -624,3 +624,87 @@ body.page-familie main.fb {
     .fb-pad__persoon .fb-card { width: 100%; }
     .fb-pad__stap { align-self: center; }
 }
+
+/* ---------- overzicht (volledige boom) ---------- */
+.fb-overzicht {
+    max-width: none;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.fb-overzicht:fullscreen {
+    padding: 1rem;
+    background: var(--fb-surface);
+}
+.fb-overzicht__balk {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1rem;
+    font-size: 0.9rem;
+}
+.fb-overzicht__balk select,
+.fb-overzicht__knoppen button {
+    font: inherit;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--fb-line);
+    border-radius: 8px;
+    background: var(--fb-card);
+    color: var(--fb-ink);
+    cursor: pointer;
+}
+.fb-overzicht__knoppen { display: inline-flex; gap: 0.35rem; }
+.fb-overzicht__knoppen button:hover { border-color: var(--fb-accent); }
+.fb-overzicht__legende {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    margin-left: auto;
+    color: var(--fb-muted);
+}
+.fb-overzicht__legende span { display: inline-flex; align-items: center; gap: 0.35rem; }
+.fb-overzicht__doek {
+    position: relative;
+    height: calc(100vh - 230px);
+    min-height: 420px;
+    overflow: hidden;
+    border: 1px solid var(--fb-line);
+    border-radius: 12px;
+    background:
+        radial-gradient(circle, rgba(0, 0, 0, 0.07) 1px, transparent 1px) 0 0 / 22px 22px,
+        var(--fb-card);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+.fb-overzicht:fullscreen .fb-overzicht__doek { flex: 1; height: auto; }
+.fb-overzicht__doek.is-slepen { cursor: grabbing; }
+.fb-overzicht__doek:focus-visible { outline: 2px solid var(--fb-accent); outline-offset: 2px; }
+.fb-ov { display: block; width: 100%; height: 100%; }
+
+.fb-ov-lijn {
+    fill: none;
+    stroke: #9a9385;
+    stroke-width: 1.6;
+}
+.fb-ov-lijn--onzeker { stroke-dasharray: 6 5; stroke: #b0824a; }
+.fb-ov-lijn--pad { stroke: var(--fb-accent); stroke-width: 3; }
+.fb-ov-lijn--pad.fb-ov-lijn--onzeker { stroke-dasharray: 8 6; }
+
+.fb-ov-kaart { cursor: pointer; }
+.fb-ov-kaart__vlak {
+    fill: #fffdf8;
+    stroke: var(--fb-line);
+    stroke-width: 1;
+}
+.fb-ov-kaart:hover .fb-ov-kaart__vlak,
+.fb-ov-kaart:focus .fb-ov-kaart__vlak { stroke: var(--fb-accent); stroke-width: 2; }
+.fb-ov-kaart:focus { outline: none; }
+.fb-ov-kaart--pad .fb-ov-kaart__vlak { stroke: var(--fb-accent); stroke-width: 2; }
+.fb-ov-kaart--doel .fb-ov-kaart__vlak { fill: #fbf1dc; stroke-width: 3; }
+.fb-ov-kaart--onbekend { cursor: default; }
+.fb-ov-kaart--onbekend .fb-ov-kaart__vlak { fill: transparent; stroke: #b0824a; stroke-dasharray: 5 4; }
+.fb-ov-kaart__naam { font-family: var(--font-display); font-weight: 600; font-size: 13px; fill: var(--fb-ink); }
+.fb-ov-kaart__sub { font-size: 11px; fill: var(--fb-muted); }
+.fb-ov-kaart__partner { font-size: 11px; font-style: italic; fill: #6b5a3e; }
