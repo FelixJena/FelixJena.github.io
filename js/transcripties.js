@@ -156,6 +156,33 @@
             vertaling: "17 juli. Gedoopt werd Petrus, zoon van Henricus Vlayen en Christina Clerckx, echtelieden. Peter en meter: Petrus Daelman (?) en Anna Maria Valkiers (?).",
             noot: "Blad 185, linkerbladzijde. Alleen deze akte is uitgeschreven. De familienamen van peter en meter zijn niet zeker te lezen. Op dezelfde bladzijde staat ook de doop van Maria Catharina, dochter van Jan Vlayen en Catharina Ramakers (5 juli 1717)."
         },
+        "3:1:3Q9M-CS1Y-VQFS-W": {
+            kop: "Begrafenis kind van Jan Vlayen, Halen 2 april 1707",
+            taal: "Latijn",
+            tekst: [
+                "2 aprilis. Infans Joannis Vlayen ab obstetrice baptizatus."
+            ],
+            vertaling: "2 april. Het kind van Jan Vlayen, door de vroedvrouw gedoopt.",
+            noot: "Begraafregister, blad 45, rechterbladzijde. Alleen deze inschrijving is uitgeschreven. Het kind kreeg een nooddoop van de vroedvrouw en stierf kort daarna; een naam staat er niet bij. De klapper heeft hiervan „Vlaeyen Jan, 20 april 1707” gemaakt, alsof Jan zelf begraven werd."
+        },
+        "3:1:3Q9M-CS1Y-VQXR-X": {
+            kop: "Begrafenis Albertus, Halen 17 augustus 1720",
+            taal: "Latijn",
+            tekst: [
+                "1720. 17 augusti sepultus est in coemeterio Albertus Jo[...], [...] sepultus in coemeterio, [...]bat [in] hospitio Joannis Vlaen."
+            ],
+            vertaling: "1720. Op 17 augustus werd op het kerkhof begraven Albertus Jo[...], [...] in het huis van Jan Vlaen.",
+            noot: "Begraafregister, blad 56, linkerbladzijde. Alleen deze inschrijving is uitgeschreven. Het handschrift is slordig: de familienaam van Albertus en het midden van de akte zijn niet zeker te lezen. Duidelijk is dat hij stierf in het „hospitium” (huis, misschien herberg) van Joannes Vlaen. De klapper heeft hiervan „Vlaen Jan, 17 augustus 1720” gemaakt."
+        },
+        "3:1:3Q9M-CS1Y-VQX1-4": {
+            kop: "Begrafenis Joannes Vlaijen, Halen februari 1740",
+            taal: "Latijn",
+            tekst: [
+                "Morte subitanea praeventus in ecclesia sepultus est Joannes Vlaijen, maritus Catharinae Ramakers."
+            ],
+            vertaling: "Door een plotse dood overvallen, werd in de kerk begraven Jan Vlaijen, man van Catharina Ramakers.",
+            noot: "Begraafregister, blad 100, linkerbladzijde. Alleen deze inschrijving is uitgeschreven. De dag staat in de regel erboven en is niet mee uitgeschreven; volgens de klapper 27 februari 1740. Hij kreeg dus de laatste sacramenten niet, maar werd wel in de kerk begraven."
+        },
         "3:1:3Q9M-CS1Y-VQFZ-B": {
             kop: "Doop Petrus, Halen 9 mei 1716",
             taal: "Latijn",
