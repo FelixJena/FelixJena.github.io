@@ -318,7 +318,7 @@
         });
         acties.appendChild(vb);
         var ob = el("a", "fb-bron fb-bron--licht", "Toon in overzicht");
-        ob.href = "#o" + p.id;
+        ob.href = "#oa" + p.id;
         acties.appendChild(ob);
         d.appendChild(acties);
     }
@@ -1014,8 +1014,8 @@
         });
         $("fb-modus-overzicht").addEventListener("click", function () {
             var id = huidig ? huidig.id : STAMVADER;
-            if (location.hash === "#o" + id) { toonModus("overzicht"); toonOverzicht(id); }
-            else location.hash = "o" + id;
+            if (location.hash === "#oa" + id) { toonModus("overzicht"); toonOverzicht(id, true); }
+            else location.hash = "oa" + id;
         });
         initOverzicht();
         $("fb-aantal").textContent = window.FAMILIE.length + " personen";
