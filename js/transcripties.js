@@ -221,6 +221,52 @@
             vertaling: "3 december. Gedoopt werd Maria Elisabeth Vlaijen, dochter van Franciscus en Elisabeth Clemens, echtelieden. Peter en meter: Petrus Vlaijen en Maria Catharina Vleminx.",
             noot: "Doopregister 1744 en volgende, blad 11, rechterbladzijde. Alleen deze akte is uitgeschreven. Op de linkerbladzijde staat ook de doop van Anna Maria, dochter van Jan Vlaeyen en Catharina Neutiens (oktober 1746; peter Joannes Alaerts, meter Anna Maria Neutiens)."
         },
+        "3:1:3Q9M-CS1Y-PZ7V": {
+            kop: "Doop Maria Catharina, Halen 1 juli 1750",
+            taal: "Latijn",
+            tekst: [
+                "1 Julij baptizata est Maria Catharina, filia Petri Vlaeyen et Valentinae Benignae Mariae Steeghmans conjugum. Susceptores sunt Maria Catharina Vlaeyen et Henricus Steeghmans."
+            ],
+            vertaling: "1 juli. Gedoopt werd Maria Catharina, dochter van Petrus Vlaeyen en Valentina Benigna Maria Steeghmans, echtelieden. Peter en meter: Maria Catharina Vlaeyen en Henricus Steeghmans.",
+            noot: "Doopregister 1744 en volgende, blad 39, onderaan de linkerbladzijde. Alleen deze akte is uitgeschreven. Op de rechterbladzijde is op 22 oktober 1750 een Adrianus Vlaeijen peter, samen met Maria van Laer."
+        },
+        "3:1:3Q9M-CS1Y-PZQL": {
+            kop: "Doop Petrus, Halen 25 februari 1751",
+            taal: "Latijn",
+            tekst: [
+                "25 Februarij baptizatus est Petrus Vlaeyen, filius Joannis et Mariae Smekens conjugum. Susceptores sunt Petrus Loyx et Anna Catharina Neutiens."
+            ],
+            vertaling: "25 februari. Gedoopt werd Petrus Vlaeyen, zoon van Jan en Maria Smekens, echtelieden. Peter en meter: Petrus Loyx en Anna Catharina Neutiens.",
+            noot: "Doopregister 1744 en volgende, blad 44, rechterbladzijde (de klapper zegt blad 41). Alleen deze akte is uitgeschreven. De ouders waren pas op 5 februari getrouwd. Dat een Neutiens meter was, past bij de veronderstelling dat vader Jan eerder met Catharina Neutjens getrouwd was."
+        },
+        "3:1:3Q9M-CS1Y-PCP6": {
+            kop: "Dopen Vlaeyen, Halen november 1752",
+            taal: "Latijn",
+            tekst: [
+                "23 Novembris baptizata est Elisabetha, filia Petri Vlaeyen et Benignae Valentinae Steegmans conjugum. Susceperunt Gisbertus Vaes et Elisabetha Vlaeijen.",
+                "26 Novembris baptizatus est Joannes Franciscus, filius Joannis Vlaeyen et Mariae Smekens conjugum. Susceptores Joannes Franciscus Loyx et Maria Catharina Hendrickx (?)."
+            ],
+            vertaling: "23 november. Gedoopt werd Elisabeth, dochter van Petrus Vlaeyen en Benigna Valentina Steegmans, echtelieden; peter en meter Gisbertus Vaes en Elisabeth Vlaeijen. – 26 november. Gedoopt werd Jan Franciscus, zoon van Jan Vlaeyen en Maria Smekens, echtelieden; peter en meter Jan Franciscus Loyx en Maria Catharina Hendrickx (?).",
+            noot: "Doopregister 1744 en volgende, bladen 57–58. Alleen deze twee akten zijn uitgeschreven. De familienaam van de meter in de tweede akte is niet zeker te lezen."
+        },
+        "3:1:3Q9M-CS1Y-PCKD": {
+            kop: "Doop Maria Benigna, Halen 5 maart 1755",
+            taal: "Latijn",
+            tekst: [
+                "5 Martij baptizata est Maria Benigna Vlaeijen, filia Petri et Valentinae Mariae Benignae Steeghmans conjugum. Susceperunt Petrus Loyx et Elisabetha Vaes."
+            ],
+            vertaling: "5 maart. Gedoopt werd Maria Benigna Vlaeijen, dochter van Petrus en Valentina Maria Benigna Steeghmans, echtelieden. Peter en meter: Petrus Loyx en Elisabeth Vaes.",
+            noot: "Doopregister 1744 en volgende, blad 80, rechterbladzijde. Alleen deze akte is uitgeschreven. Petrus Loyx was ook peter bij het eerste kind van Jan Vlaeyen en Maria Smekens (1751), en op de linkerbladzijde van dit blad is hij peter samen met Maria Catharina Vlaeijen."
+        },
+        "3:1:3Q9M-CS1Y-PCNX": {
+            kop: "Doop Valentina Benigna Maria, Halen 8 augustus 1764",
+            taal: "Latijn",
+            tekst: [
+                "8va Augusti baptizata est Valentina Benigna Maria Vlaeyen, filia Joannis et Annae Mariae Smekens conjugum. Susceptores sunt Georgius Bernardus Saels et Valentina Benigna Maria Steeghmans."
+            ],
+            vertaling: "8 augustus. Gedoopt werd Valentina Benigna Maria Vlaeyen, dochter van Jan en Anna Maria Smekens, echtelieden. Peter en meter: Georgius Bernardus Saels en Valentina Benigna Maria Steeghmans.",
+            noot: "Doopregister 1744 en volgende, blad 162, rechterbladzijde. Alleen deze akte is uitgeschreven. Het kind kreeg de volledige naam van haar meter, de vrouw van Petrus Vlaeyen. Dat wijst erop dat Jan en Petrus broers waren."
+        },
         "3:1:3Q9M-CS1Y-VQFZ-B": {
             kop: "Doop Petrus, Halen 9 mei 1716",
             taal: "Latijn",
