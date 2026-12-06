@@ -618,10 +618,8 @@
             ? boom.aantal + " personen in " + boom.wortel.kids.length + " families, met hun partners in hetzelfde kaartje"
             : boom.aantal + " personen afstammend van " + volledigeNaam(wortel)) +
             ". Sleep om te verschuiven, scrol of gebruik + en − om te zoomen; klik op een persoon om die in de boom te openen.";
-        // start: ingezoomd op de gekozen persoon, of alles tonen als de boom klein is
-        var past = ovPassendeZoom();
-        if (past >= 0.6 || !doelKnoop) ovPassend();
-        else ovCentreer(doelKnoop.x + OV.w / 2, doelKnoop.y + OV.h / 2, 0.9);
+        // start: alles tonen (de gekozen persoon blijft gemarkeerd)
+        ovPassend();
     }
 
     function ovKaart(n, opPad, isDoel) {
@@ -660,13 +658,6 @@
         ov.k = Math.max(0.05, ovPassendeZoom());
         ov.x = (d.clientWidth - ov.breedte * ov.k) / 2;
         ov.y = (d.clientHeight - ov.hoogte * ov.k) / 2;
-        ovToepassen();
-    }
-    function ovCentreer(cx, cy, k) {
-        var d = $("fb-ov-doek");
-        ov.k = k;
-        ov.x = d.clientWidth / 2 - cx * k;
-        ov.y = d.clientHeight / 2 - cy * k;
         ovToepassen();
     }
     function ovZoom(factor, px, py) {
