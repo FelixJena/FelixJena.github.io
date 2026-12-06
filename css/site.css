@@ -426,6 +426,7 @@ h1, h2, h3 {
     transition: transform 150ms;
 }
 .transcript[open] summary::before { transform: rotate(45deg); }
+.transcript > .source { margin: 0; padding: 0 1.5rem 1.25rem; }
 .transcript summary span { font-weight: 400; color: var(--muted); }
 .transcript blockquote {
     margin: 0;
