@@ -18,12 +18,15 @@
         return F.filter(function (q) { return q.partnerVan === p.id; })
             .concat(isPartner(p) ? [byId.get(p.partnerVan)] : []);
     }
-    function generatie(p) {
-        if (isPartner(p)) return generatie(byId.get(p.partnerVan));
+    // Generatie vanaf Felix; 0 voor familie van een aangetrouwde (die niet van Felix afstamt)
+    function generatie(p, diepte) {
+        if ((diepte || 0) > 50) return 0;
+        if (isPartner(p)) return generatie(byId.get(p.partnerVan), (diepte || 0) + 1);
         var g = 1, c = p;
         while (c && c.ouders && c.id !== STAMVADER) { c = byId.get(c.ouders[0]); g++; }
-        return g;
+        return c && c.id === STAMVADER ? g : 0;
     }
+    function kinderenVan(p) { return F.filter(function (q) { return (q.ouders || []).indexOf(p.id) >= 0; }); }
     var MAANDEN = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"];
     function datum(d) {
         if (!d) return "";
@@ -34,17 +37,23 @@
     function relatie(p) {
         if (isPartner(p)) return "Partner van " + naam(byId.get(p.partnerVan));
         var os = ouders(p);
-        if (!os.length) return p.id === STAMVADER ? "Stamvader" : "";
+        if (!os.length) {
+            if (p.id === STAMVADER) return "Stamvader";
+            var ks = kinderenVan(p);
+            if (!ks.length) return "";
+            return (p.geslacht === "m" ? "Vader" : p.geslacht === "v" ? "Moeder" : "Ouder") + " van " + ks.map(naam).join(", ");
+        }
         var w = p.geslacht === "m" ? "Zoon" : p.geslacht === "v" ? "Dochter" : "Kind";
         return w + " van " + os.map(naam).join(" en ");
     }
 
     var TITELS = {
-        1: "Felix Jena en Anna Maria Verhulst",
+        1: "Felix Jena en Maria Verhulst",
         2: "Hun kinderen",
         3: "Kleinkinderen",
         4: "Achterkleinkinderen",
-        5: "Achter-achterkleinkinderen"
+        5: "Achter-achterkleinkinderen",
+        0: "Families van aangetrouwden"
     };
 
     var mensen = F.filter(function (p) { return (p.bronnen && p.bronnen.length) || (p.scans && p.scans.length); });
@@ -123,7 +132,8 @@
 
     var doel = document.getElementById("archief");
     var toc = document.getElementById("archief-toc");
-    Array.from(perGen.keys()).sort(function (a, b) { return a - b; }).forEach(function (g) {
+    // aangetrouwde families (generatie 0) achteraan
+    Array.from(perGen.keys()).sort(function (a, b) { return (a || 99) - (b || 99); }).forEach(function (g) {
         var sec = el("section", "archief-generatie");
         sec.id = "generatie-" + g;
         sec.appendChild(el("span", "kicker-num", "Generatie " + g));

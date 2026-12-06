@@ -33,6 +33,35 @@
         (p.ouders || []).forEach(function (o) { push(kinderenVan, o, p); });
     });
 
+    // Wie hoort bij de stamboom: Felix, zijn nakomelingen en hun partners.
+    // Alle anderen (bv. de ouders van een aangetrouwde) zijn familie van een aangetrouwde.
+    var inStamboom = new Set();
+    (function () {
+        var stack = [STAMVADER];
+        while (stack.length) {
+            var id = stack.pop();
+            if (inStamboom.has(id)) continue;
+            inStamboom.add(id);
+            (kinderenVan.get(id) || []).forEach(function (k) { stack.push(k.id); });
+        }
+        Array.from(inStamboom).forEach(function (id) {
+            (partnersVan.get(id) || []).forEach(function (pt) { if (pt) inStamboom.add(pt.id); });
+        });
+    })();
+    function isAndereFamilie(p) { return !inStamboom.has(p.id); }
+    // Voor iemand buiten de stamboom: het dichtste familielid in de stamboom (via kinderen en partners)
+    function stamlid(p) {
+        var gezien = new Set([p.id]), rij = [p];
+        while (rij.length) {
+            var x = rij.shift();
+            if (inStamboom.has(x.id)) return x;
+            kinderen(x).concat(partners(x)).forEach(function (y) {
+                if (y && !gezien.has(y.id)) { gezien.add(y.id); rij.push(y); }
+            });
+        }
+        return byId.get(STAMVADER);
+    }
+
     function isPartner(p) { return p.partnerVan != null; }
     function volledigeNaam(p) { return (p.voornaam + " " + p.naam).trim(); }
     function jaar(d) { var m = d && d.match(/(\d{4})$/); return m ? m[1] : ""; }
@@ -64,6 +93,7 @@
         return lijn;
     }
     function tak(p) {
+        if (isAndereFamilie(p)) return tak(stamlid(p));
         var lijn = voorouders(p);
         var gevonden = TAKKEN[0];
         lijn.forEach(function (x) {
@@ -118,7 +148,7 @@
     function kaart(p, variant) {
         var b = el("button", "fb-card" + (variant ? " fb-card--" + variant : ""));
         b.type = "button";
-        if (isPartner(p)) b.classList.add("fb-card--aangetrouwd");
+        if (isPartner(p) || isAndereFamilie(p)) b.classList.add("fb-card--aangetrouwd");
         b.style.setProperty("--tak", tak(p).kleur);
         b.appendChild(el("span", "fb-card__voornaam", p.voornaam));
         b.appendChild(el("span", "fb-card__naam", p.naam));
@@ -166,7 +196,7 @@
         // ouders
         var rijOuders = $("fb-ouders");
         rijOuders.innerHTML = "";
-        var os = isPartner(p) ? [] : ouders(p);
+        var os = ouders(p);
         $("fb-sectie-ouders").hidden = !os.length;
         os.forEach(function (o) { rijOuders.appendChild(kaart(o)); });
 
@@ -228,7 +258,9 @@
         var d = $("fb-detail");
         d.innerHTML = "";
         var t = tak(p);
-        var label = el("p", "fb-detail__tak", isPartner(p) ? "Aangetrouwd · tak " + t.label : "Tak " + t.label);
+        var label = el("p", "fb-detail__tak",
+            isAndereFamilie(p) ? "Familie van " + volledigeNaam(stamlid(p)) + " · tak " + t.label
+            : isPartner(p) ? "Aangetrouwd · tak " + t.label : "Tak " + t.label);
         label.style.setProperty("--tak", t.kleur);
         d.appendChild(label);
         d.appendChild(el("h2", "fb-detail__naam", volledigeNaam(p)));
@@ -237,7 +269,7 @@
         var dl = el("dl", "fb-feiten");
         rij(dl, "Geboren", p.geboren);
         rij(dl, "Overleden", p.overleden);
-        if (!isPartner(p)) rij(dl, "Generatie", generatie(p) + (generatie(p) === 1 ? " (stamvader)" : " vanaf Felix"));
+        if (!isPartner(p) && !isAndereFamilie(p)) rij(dl, "Generatie", generatie(p) + (generatie(p) === 1 ? " (stamvader)" : " vanaf Felix"));
         var nak = aantalNakomelingen(p);
         if (nak) rij(dl, "Nakomelingen", String(nak));
         rij(dl, "Partner", lijstVan(partners(p)));
@@ -350,7 +382,7 @@
                 var li = el("li", "fb-zoek__item");
                 li.setAttribute("role", "option");
                 li.appendChild(el("span", "fb-zoek__naam", volledigeNaam(p)));
-                li.appendChild(el("span", "fb-zoek__meta", [levensjaren(p), isPartner(p) ? "aangetrouwd" : "tak " + tak(p).label].filter(Boolean).join(" · ")));
+                li.appendChild(el("span", "fb-zoek__meta", [levensjaren(p), isAndereFamilie(p) ? "familie van " + volledigeNaam(stamlid(p)) : isPartner(p) ? "aangetrouwd" : "tak " + tak(p).label].filter(Boolean).join(" · ")));
                 li.addEventListener("mousedown", function (e) { e.preventDefault(); kies(p); });
                 lijst.appendChild(li);
             });
@@ -428,6 +460,7 @@
     // Aangetrouwde partners staan op de regel van hun echtgeno(o)t(e).
     function toonInLijst(id) {
         var p = byId.get(id);
+        if (p && isAndereFamilie(p)) { p = stamlid(p); id = p.id; }
         if (p && isPartner(p)) id = p.partnerVan;
         var li = document.querySelector('.fb-lijst li[data-id="' + id + '"]');
         if (!li) return;
