@@ -118,8 +118,8 @@
                     a.href = b.url;
                     if (/^https?:/.test(b.url)) { a.target = "_blank"; a.rel = "noopener"; }
                     li.appendChild(a);
-                    // Kopie in het Internet Archive, voor als de link ooit verdwijnt (FamilySearch kan niet: inloggen nodig)
-                    if (/^https?:/.test(b.url) && !/familysearch\.org/.test(b.url)) {
+                    // Kopie in het Internet Archive, voor als de link ooit verdwijnt (niet voor FamilySearch, Open Archieven en Geneanet: die laten geen kopie toe)
+                    if (/^https?:/.test(b.url) && !/familysearch\.org|openarchieven\.nl|geneanet\.org/.test(b.url)) {
                         li.appendChild(document.createTextNode(" · "));
                         var k = el("a", "archiefkopie", "archiefkopie");
                         k.href = "https://web.archive.org/web/" + b.url; k.target = "_blank"; k.rel = "noopener";

@@ -285,8 +285,8 @@
                     var a2 = el("a", null, b.tekst);
                     a2.href = b.url; a2.target = "_blank"; a2.rel = "noopener";
                     li.appendChild(a2);
-                    // Kopie in het Internet Archive, voor als de link ooit verdwijnt (FamilySearch kan niet: inloggen nodig)
-                    if (/^https?:/.test(b.url) && !/familysearch\.org/.test(b.url)) {
+                    // Kopie in het Internet Archive, voor als de link ooit verdwijnt (niet voor FamilySearch, Open Archieven en Geneanet: die laten geen kopie toe)
+                    if (/^https?:/.test(b.url) && !/familysearch\.org|openarchieven\.nl|geneanet\.org/.test(b.url)) {
                         li.appendChild(document.createTextNode(" · "));
                         var k2 = el("a", "archiefkopie", "archiefkopie");
                         k2.href = "https://web.archive.org/web/" + b.url; k2.target = "_blank"; k2.rel = "noopener";
