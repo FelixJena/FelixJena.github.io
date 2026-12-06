@@ -427,6 +427,11 @@ h1, h2, h3 {
 }
 .transcript[open] summary::before { transform: rotate(45deg); }
 .transcript > .source { margin: 0; padding: 0 1.5rem 1.25rem; }
+.transcript--klein { margin: 0.4rem 0 0.6rem; font-size: 0.9rem; }
+.transcript--klein summary { padding: 0.45rem 0.8rem; font-size: 0.85rem; }
+.transcript--klein blockquote { padding: 0.1rem 0.9rem 0.6rem; font-size: 0.92rem; }
+.transcript--klein blockquote p { margin: 0 0 0.5rem; }
+.transcript--klein > .source { padding: 0 0.9rem 0.7rem; font-size: 0.8rem !important; }
 .transcript summary span { font-weight: 400; color: var(--muted); }
 .transcript blockquote {
     margin: 0;
