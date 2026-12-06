@@ -669,3 +669,46 @@ h1, h2, h3 {
 @media (max-width: 600px) { .pdf-embed { display: none; } }
 
 .card__meer { margin-top: auto; font-family: var(--font-ui); font-size: 0.92rem; font-weight: 600; color: var(--accent); }
+
+/* verhalenpagina: groepen in inhoudstafel en artikel, inklapbare bronnen */
+.toc__groep {
+    margin: 1.1rem 0 0.35rem;
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+.toc__titel + .toc__groep { margin-top: 0.2rem; }
+.prose .deel {
+    margin: 5rem 0 2.5rem;
+    padding: 1.4rem 1.6rem 1.3rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+}
+.prose .deel:first-child { margin-top: 0; }
+.prose .deel__nr {
+    margin: 0 0 0.3rem;
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+.prose .deel__titel {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ink);
+}
+.prose .deel__uitleg { margin: 0; color: var(--muted); }
+.prose > .deel + section { margin-top: 0; padding-top: 0; border-top: 0; }
+.bronnen { margin-top: 2rem; }
+.bronnen > .source { margin: 0; padding: 0 0.8rem 0.7rem; }
+@media (max-width: 960px) { .toc__groep { margin-top: 0.8rem; } }
