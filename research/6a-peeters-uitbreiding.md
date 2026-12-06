@@ -4,7 +4,7 @@ Research date: 2026-12-05. Only public sources were used. No logins were used an
 Sources:
 - **AGATHA** person search (https://agatha.arch.be/en/search/analyses/, tab "Search a person"). Act IDs look like `HUVLB_HUBRA_…` (marriages) or `GAVLB_…` (births). To open an act directly, use `https://agatha.arch.be/en/data/acts/<ACT_ID>`.
 - **Open Archives** (openarchieven.nl, archive code `abl`).
-- **The site's own act scans** in `img/` (shown on diverse.html). I read these myself for this report.
+- **The site's own act scans** in `img/` (shown on verhalen.html). I read these myself for this report.
 
 Status: **CONFIRMED** = the record matches names + parents/spouse + place. **LIKELY** = strong indirect evidence. **LEAD** = worth checking, not proven.
 
@@ -37,7 +37,7 @@ Status: **CONFIRMED** = the record matches names + parents/spouse + place. **LIK
 
 ## (b) NEW persons
 
-NEW | P1 | ouders: [1011, 1020] | Peeters | Rosa | v | geboren 23/03/1892 Bossut-Gottechain | overleden 14/02/1908 Lokeren (Kerkstraatje, Instituut Sint-Benedictus) | CONFIRMED | Birth act Bossut-Gottechain 1892 nr 8, declared 24/03/1892: "né hier vingt-trois mars à neuf heures du matin". Father François Auguste Peeters, 31, journalier, b. Meldert; mother Jeanne Marie Jena, 26, b. Weert-Saint-Georges (site scan `img/geboorteakte van peeters rosa dochter van jena joanna maria.JPG`). Death act Lokeren 1908 nr 9: "Peeters Rosa", b. Bossut-Gottechain, 15 years 10 months, daughter of Peeters Frans August and Jena Joanna Maria, both living in Sint-Joris-Weert (site scan `img/overlijdensakte van dochter van jena joanna maria ghuwd peeters.JPG`). Shown on diverse.html#rosa. **Note: the site text says she was born on 24 March. 24 March is the date of the act; the act says she was born on 23 March.**
+NEW | P1 | ouders: [1011, 1020] | Peeters | Rosa | v | geboren 23/03/1892 Bossut-Gottechain | overleden 14/02/1908 Lokeren (Kerkstraatje, Instituut Sint-Benedictus) | CONFIRMED | Birth act Bossut-Gottechain 1892 nr 8, declared 24/03/1892: "né hier vingt-trois mars à neuf heures du matin". Father François Auguste Peeters, 31, journalier, b. Meldert; mother Jeanne Marie Jena, 26, b. Weert-Saint-Georges (site scan `img/geboorteakte van peeters rosa dochter van jena joanna maria.JPG`). Death act Lokeren 1908 nr 9: "Peeters Rosa", b. Bossut-Gottechain, 15 years 10 months, daughter of Peeters Frans August and Jena Joanna Maria, both living in Sint-Joris-Weert (site scan `img/overlijdensakte van dochter van jena joanna maria ghuwd peeters.JPG`). Shown on verhalen.html#rosa. **Note: the site text says she was born on 24 March. 24 March is the date of the act; the act says she was born on 23 March.**
 NEW | P2 | partnerVan: P3 | Peeters | Hubertus | m | geboren 16/11/1828 Meldert | overleden 24/01/1896 Meldert | LIKELY | AGATHA HUVLB_HUBRA_00049409_0 (marriage Meldert 01/06/1859) + HUVLB_HUBRA_00236334_0 (death date, as father of the groom, Hoegaarden 1898). Proposed father of 1020; set 1020 to `ouders: [P2, P3]`.
 NEW | P3 | partnerVan: P2 | Rotti | Veronica | v | geboren 08/06/1830 Hoegaarden | - | LIKELY | AGATHA HUVLB_HUBRA_00049409_0 (parents Franciscus Rotti and Anna Maria Bries). Alive in 1898 aged 67 (HUVLB_HUBRA_00236334_0). Proposed mother of 1020.
 
@@ -76,4 +76,4 @@ These were **not** added, because they are not proven:
 3. **Check the scan** of the 1889 marriage (HUVLB_HUBRA_00066700_0). Confirm that the groom's parents are "Hubertus Peeters and Veronica Rotti" rather than "Albertus / Pzoti". This turns P2/P3 into CONFIRMED.
 4. **FamilySearch** (free account, which you need to create yourself). The images of "Belgium, Civil Registration" for Sint-Joris-Weert and Bossut-Gottechain run past 1901 there. You can browse the 1901–1912 birth registers and the 1912–1950 marriage registers by hand.
 5. **Heemkundige kring Oud-Heverlee/Sint-Joris-Weert:** ask about bidprentjes for Peeters–Jena and for the Storckels family (1914 victims).
-6. **Fix the date on diverse.html#rosa:** Rosa's birth date is 23/03/1892, not 24/03/1892.
+6. **Fix the date on verhalen.html#rosa:** Rosa's birth date is 23/03/1892, not 24/03/1892.
