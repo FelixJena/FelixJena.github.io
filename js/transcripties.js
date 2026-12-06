@@ -120,6 +120,42 @@
         },
 
         /* ---------- Halen, parochieregisters ---------- */
+        "3:1:3Q9M-CS1Y-VQFS-S": {
+            kop: "Doop Barbara, Halen 4 juni 1707",
+            taal: "Latijn",
+            tekst: [
+                "4 junii. Baptizata est Barbara, filia Henrici Vlayen et Christinae Clerx conjugum. Susceptores Franciscus Vlayen et Barbara Vonbergh (?)."
+            ],
+            vertaling: "4 juni. Gedoopt werd Barbara, dochter van Henricus Vlayen en Christina Clerx, echtelieden. Peter en meter: Franciscus Vlayen en Barbara Vonbergh (?).",
+            noot: "Blad 135, rechterbladzijde. Alleen deze akte is uitgeschreven. De familienaam van de meter is niet zeker te lezen."
+        },
+        "3:1:3Q9M-CS1Y-VQFZ-F": {
+            kop: "Doop Jan Franciscus, Halen 21 maart 1710",
+            taal: "Latijn",
+            tekst: [
+                "[21] martii. Baptizatus est Joannes Franciscus, filius Henrici Vlayen et Christinae Klerx conjugum. Susceptores Franciscus Bergmans (?) et Maria Vlemin(x) (?)."
+            ],
+            vertaling: "21 maart. Gedoopt werd Jan Franciscus, zoon van Henricus Vlayen en Christina Klerx, echtelieden. Peter en meter: Franciscus Bergmans (?) en Maria Vlemin(x) (?).",
+            noot: "Blad 150, linkerbladzijde. Alleen deze akte is uitgeschreven. De dag staat in de marge en is half weggevallen; 21 maart volgens de klapper. De familienamen van peter en meter zijn niet zeker te lezen; de naam van de meter loopt tot in de vouw."
+        },
+        "3:1:3Q9M-CS1Y-VQFQ-K": {
+            kop: "Doop Maria Christina, Halen 30 maart 1714",
+            taal: "Latijn",
+            tekst: [
+                "30 martii. Baptizata est Maria Christina, filia Henrici Vlayen et Christinae Clerx conjugum. Susceptores Lambertus Clerx et Maria Vlayen."
+            ],
+            vertaling: "30 maart. Gedoopt werd Maria Christina, dochter van Henricus Vlayen en Christina Clerx, echtelieden. Peter en meter: Lambertus Clerx en Maria Vlayen.",
+            noot: "Blad 170, rechterbladzijde. Alleen deze akte is uitgeschreven."
+        },
+        "3:1:3Q9M-CS1Y-VQX1-N": {
+            kop: "Doop Petrus, Halen 17 juli 1717",
+            taal: "Latijn",
+            tekst: [
+                "17 julii. Baptizatus est Petrus, filius Henrici Vlayen et Christinae Clerckx conjugum. Susceptores Petrus Daelman (?) et Anna Maria Valkiers (?)."
+            ],
+            vertaling: "17 juli. Gedoopt werd Petrus, zoon van Henricus Vlayen en Christina Clerckx, echtelieden. Peter en meter: Petrus Daelman (?) en Anna Maria Valkiers (?).",
+            noot: "Blad 185, linkerbladzijde. Alleen deze akte is uitgeschreven. De familienamen van peter en meter zijn niet zeker te lezen. Op dezelfde bladzijde staat ook de doop van Maria Catharina, dochter van Jan Vlayen en Catharina Ramakers (5 juli 1717)."
+        },
         "3:1:3Q9M-CS1Y-VQFZ-B": {
             kop: "Doop Petrus, Halen 9 mei 1716",
             taal: "Latijn",
