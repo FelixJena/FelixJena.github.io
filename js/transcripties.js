@@ -45,6 +45,25 @@
             ],
             noot: "Voorgedrukt formulier, met de hand ingevuld. De ambtenaar schreef eerst “Joannes De Mulder” als naam van het kind; die woorden zijn doorgehaald en vervangen door “Joris De Mulder”. Herstelde akte, opnieuw opgemaakt uit het kerkregister."
         },
+        "3:1:9392-CMS5-6Q": {
+            kop: "Geboorteakte nr. 25, Sint-Joris-Weert 1907",
+            taal: "Nederlands",
+            tekst: [
+                "Ten jare duizend negen honderd zeven, den zestienden der maand Augusti, is te St Joris-Weert, voormiddag, geboren: Andreas De Mulder, zoon van Joannes De Mulder, geboren te St Joris-Weert, en van Stephanie Jena, te St Joris-Weert geboren.",
+                "Oorsprong der inlichtingen: Kerkregister St Joris-Weert. De tegenwoordige akt is in dubbel hersteld door ons ondergeteekende. De Ambtenaar van den Burgerlijken Stand. (handtekening)"
+            ],
+            noot: "Voorgedrukt formulier, met de hand ingevuld; lege vakjes zijn weggelaten. Het uur van de geboorte is niet zeker te lezen. Herstelde akte, opnieuw opgemaakt uit het kerkregister."
+        },
+        "3:1:9392-C9Q9-3": {
+            kop: "Huwelijksakte nr. 8, Sint-Joris-Weert 1898",
+            taal: "Nederlands",
+            tekst: [
+                "Ten jare duizend acht honderd acht en negentig, den twintigsten der maand Augusti, zijn te St Joris-Weert door het huwelijk vereenigd: Joannes Demulder, geboren te St Joris-Weert den negenden der maand Januari duizend acht honderd zeventig, zoon van Franciscus (overleden) en van Joanna Thielens;",
+                "En Stephania Jena, geboren te St Joris-Weert den vijf en twintigsten der maand Juli duizend acht honderd drie en zeventig, dochter van Albertus (overleden) en van Theresia Delmé.",
+                "Oorsprong der inlichtingen: Kerkregister. De tegenwoordige akt is in dubbel hersteld door ons ondergeteekende. De Ambtenaar van den Burgerlijken Stand. (handtekening)"
+            ],
+            noot: "Voorgedrukt formulier, met de hand ingevuld; lege vakjes zijn weggelaten. Herstelde akte, opnieuw opgemaakt uit het kerkregister; getuigen en handtekeningen ontbreken."
+        },
         "3:1:9392-CMS5-3Z": {
             kop: "Geboorteakte nr. 10, Sint-Joris-Weert 1913",
             taal: "Nederlands",
