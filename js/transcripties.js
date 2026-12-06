@@ -1,6 +1,7 @@
 /* Transcripties van akten op FamilySearch.
    De scans zelf mogen niet op de site staan; de uitgeschreven tekst wel.
-   Sleutel: het beeldnummer uit de FamilySearch-link (ark:/61903/3:1:...).
+   Sleutel: het nummer uit de FamilySearch-link: een beeld (ark:/61903/3:1:...)
+   of een indexrecord (ark:/61903/1:1:...).
    Het script zoekt in de familieboom en op de archiefpagina naar bronlinks met
    zo'n beeldnummer en zet de transcriptie er uitklapbaar onder. */
 (function () {
@@ -159,12 +160,298 @@
             ],
             vertaling: "Op 6 oktober werd gedoopt Petrus, zoon van Petrus Vlaeijen en Maria Elisabeth Saels, echtelieden. Peter en meter waren Petrus Bollekens en Anna Maria Vlaeijen.",
             noot: "Deze doopdatum staat ook in de huwelijksakte van 1780 in Webbekom: “natus Halae 6 octobris anni 1753”."
+        },
+
+        /* ---------- Assent, overlijdensakten (de link op de site wijst naar het indexrecord 1:1:...); Sint-Joris-Weert 1889; klappers Halen en Herk-de-Stad ---------- */
+        "1:1:X9RT-893Y": {
+            kop: "Overlijdensakte nr. 1, Assent 1940",
+            taal: "Nederlands",
+            tekst: [
+                "Akte van overlijden nr. 1.",
+                "Ten jare duizend negenhonderd veertig, den achtsten Januari, om elf ure voormiddag, zijn vóór Ons Reniers August, Burgemeester, Ambtenaar van den Burgerlijken Stand der Gemeente Assent, Arrondissement Leuven, Provincie Brabant, verschenen Vlaeyen Louis Medard, oud drie en dertig jaren, beroep fabriekwerker, wonende Assent, vader van den overledene, en Vansweevelt Florentina, oud drie en veertig jaren, beroep vroedvrouw, te Assent wonende, geen bloedverwant van den overledene, dewelke ons verklaard hebben dat op achtsten Januari om vier ure voormiddag te Assent in eene woning gelegen ter plaatse Mierenberg overleden is: Vlaeyen Theofiel Felix, zonder beroep, wonende te Assent, geboren te Assent den twaalfden Maart duizend negenhonderd negen en dertig, zoon van Vloeyen Louis Medard, fabriekwerker, en van dezes echtgenote Baens Maria Bertha, zonder beroep, beiden wonende te Assent.",
+                "Na voorlezing dezer akte ontvangen te hebben, hebben de comparanten met ons geteekend. Vlaeyen Louis Medar(d), (handtekening van de tweede getuige). De Ambtenaar, A. Reniers."
+            ],
+            noot: "Voorgedrukt formulier, met de hand ingevuld. Het beroep van de vader staat er de eerste keer moeilijk leesbaar; de tweede keer duidelijk “fabriekwerker”. Bij Theofiel heet de vader eerst Vlaeyen, verderop Vloeyen."
+        },
+        "1:1:X9RT-ZKGJ": {
+            kop: "Overlijdensakte nr. 2, Assent 1937",
+            taal: "Nederlands",
+            tekst: [
+                "Akte van overlijden nr. 2.",
+                "Ten jare duizend negenhonderd zeven en dertig, den vierden Januari, om elf ure voormiddag, zijn vóór Ons Reniers Auguste, Burgemeester, Ambtenaar van den Burgerlijken Stand der Gemeente Assent, Arrondissement Leuven, Provincie Brabant, verschenen Vlaeyen Louis Medard, oud dertig jaren, beroep landbouwer, wonende Assent, vader van de overledene, en Vanhove Alphonsus Eduardus, oud negen en vijftig jaren, beroep landbouwer, te Assent wonende, geen bloedverwant van de overledene, dewelke ons verklaard hebben dat op derden Januari om tien ure voormiddag te Assent in eene woning gelegen ter plaatse Mierenberg overleden is: Vlaeyen Gerarda, zonder beroep, wonende te Assent, geboren te Assent den zevenden Juni duizend negenhonderd zes en dertig, dochter van Vlaeyen Louis Medard en van Baens Maria Bertha, echtgenooten, landbouwers, wonende te Assent.",
+                "Na voorlezing dezer akte ontvangen te hebben, hebben de comparanten met ons geteekend. Vlaeyen Louis Medard, A. Vanhove. De Ambtenaar, A. Reniers."
+            ],
+            noot: "Voorgedrukt formulier, met de hand ingevuld."
+        },
+        "1:1:X9RT-89C4": {
+            kop: "Overlijdensakte nr. 16, Assent 1940",
+            taal: "Nederlands",
+            tekst: [
+                "Akte van overlijden nr. 16.",
+                "Ten jare duizend negenhonderd veertig, den vijf en twintigsten Juni, om drie ure namiddag, zijn vóór Ons Reniers August, Burgemeester, Ambtenaar van den Burgerlijken Stand der Gemeente Assent, Arrondissement Leuven, Provincie Brabant, verschenen Vlaeyen Louis Medard, oud drie en dertig jaren, beroep landbouwer, wonende Assent, vader van den overledene, en Commers Augustinus, oud drie en dertig jaren, beroep landbouwer, te Assent wonende, geen bloedverwant van den overledene, dewelke ons verklaard hebben dat op vijf en twintigsten Juni om twee ure voormiddag te Assent in eene woning gelegen Mierenberg overleden is: Vloeyen André Frans Irene, zonder beroep, wonende te Assent, geboren te Assent den drie en twintigsten April duizend negenhonderd veertig, zoon van Vloeyen Louis Medard en van Baens Maria Bertha, echtgenooten, landbouwers, wonende te Assent.",
+                "Na voorlezing dezer akte ontvangen te hebben, hebben de comparanten met ons geteekend. Vlaeyen Louis Medar(d), August Commers. De Ambtenaar, A. Reniers."
+            ],
+            noot: "Voorgedrukt formulier, met de hand ingevuld. In de akte heet het kind Vloeyen; de vader tekent zelf Vlaeyen."
+        },
+        "3:1:9392-C931-M": {
+            kop: "Huwelijksakte nr. 6, Sint-Joris-Weert 1889",
+            taal: "Nederlands",
+            tekst: [
+                "Huwelijksakt n° 6.",
+                "Ten jare duizend acht honderd negen en tachtig, den dertienden der maand Julie, zijn te St Joris-Weert, door het huwelijk vereenigd: Augustinus Peeters, geboren te Meldert den vijfden der maand November duizend acht honderd een en zestig, zoon van Albertus Peeters en van Veronica Proti (?);",
+                "En Joanna Jena, geboren te St Joris-Weert, dochter van Albertus en van Maria Theresia Delmé.",
+                "Oorsprong der inlichtingen: Kerkregister.",
+                "De tegenwoordige akt is in dubbel hersteld door ons ondergeteekende, de Ambtenaar van den Burgerlijken Stand. (handtekening)"
+            ],
+            noot: "Voorgedrukt formulier, met de hand ingevuld; lege vakjes zijn weggelaten. Herstelde akte, opnieuw opgemaakt uit het kerkregister; daarom staan de ouders van de bruidegom er verkeerd in (eigenlijk Hubertus Peeters en Veronica Rotti)."
+        },
+        "3:1:3Q9M-CS1Y-KHB7-7": {
+            kop: "Doopklapper Halen, Vlaen – Vlayen",
+            taal: "Nederlands (klapper)",
+            tekst: [
+                "Vlaen Petrus · Jan · Muees Maria · 14 mei 1673 · 66",
+                "Vlaen Nicolaes · Jan · (naamloos) Catharina · 25 mei 1608 · 24",
+                "Vlaen Jan en Oda (tweeling) · Georgius · (naamloos) Joanna · 8 juny 1595 · 248",
+                "Vlaen Catharina · Georgius · (naamloos) · 15 april 1592 · 3",
+                "Vlaeyen Henricus · Franciscus · Clemens Elisabeth · 19 7ber 1744 · 268",
+                "Vlaeyen Maria Benigna · Petrus · Steeghmans Valentina Maria · 5 maart 1755 · 80",
+                "Vlaeyen Maria Elisabeth · Jan · Smekens Maria · 20 maart 1755 · 81",
+                "Vlaeyen Maria Catharina · Petrus · Steeghmans Benigna Valentina · 2 july 1750 · 39",
+                "Vlaeyen Maria Catharina · Franciscus · Clemens Maria Elisabeth · 7 april 1750 · 36",
+                "Vlaeyen Petrus · Joannes · Smekens Maria · 25 febr. 1751 · 41",
+                "Vlaeyen Anna Gertrudis · Jan · Neutiens Catharina · 25 july 1744 · 267",
+                "Vlaeyen Joanna Maria · Henricus · Verheven Maria Catharina · 13 febr. 1771 · 217",
+                "Vlaeyen Maria Agnes · Henricus · Verheven Catharina · 30 Xber 1773 · 233",
+                "Vlaeyen Maria Elisabeth · Franciscus · Clemens Elisabeth · 1 Xber 1745 · 13",
+                "Vlaeyen Petrus · Petrus · Saels Maria Elisabeth · 6 8ber 1753 · 65",
+                "Vlaeyen Anna Maria · Joannes · Neutiens Catharina · 17 8ber 1746 · 12",
+                "Vlaeyen Jan Franciscus · Franciscus · Clemens Elisabeth · 31 maart 1753 · 61",
+                "Vlaeyen Elisabeth · Petrus · Steeghmans Valentina Benigna · 23 9ber 1752 · 57",
+                "Vlaeyen Jan Franciscus · Jan · Smekens Maria · 26 9ber 1752 · 58",
+                "Vlaeyen Maria Catharina · Petrus · Saels Elisabeth · 30 7ber 1762 · 149",
+                "Vlaeyen Henricus · Jan · Gypen Helena · 31 july 1767 · 192",
+                "Vlaeyen Barbara · Petrus · Steeghmans Valentina Benigna · 7 8ber 1763 · 159",
+                "Vlaeyen Georgius · Petrus · Saels Elisabeth · 2 9ber 1747 · 21",
+                "Vlaeyen Lucia · Henricus · Vereven Maria Catharina · 28 mei 1772 · 223",
+                "Vlaeyen Anna Gertrude · Petrus · Saels Elisabeth · 24 feb. 1750 · 34",
+                "Vlaeyen Simon Petrus · Henricus · Goffins Maria Catharina · 10 aug. 1776 · 250",
+                "Vlaeyen Anna Elisabeth · Petrus · Saels Elisabeth · 29 maart 1757 · 97",
+                "Vlaeyen Petrus Franciscus · Henricus · Vreven Maria Catharina · 5 april 1769 · 205",
+                "Vlaeyen Simon · Jan · Gypen Helena · 2 mei 1769 · 205",
+                "Vlaeyen Joanna · Jan · Meus Maria · 24 8ber 1667 · 220",
+                "Vlaeyen Valentina Benigna Maria · Jan · Smekens Anna Maria · 8 aug. 1764 · 162",
+                "Vlaeyen Franciscus · Jan · Mieuws Maria · 5 mei 1675 · 76",
+                "Vlaeyen Elisabeth · Jan · Vanderwaerden Catharina · 11 jan. 1614 · 58",
+                "Vlaeyen Joanna · Jan (onwettig) · Schaens Margareta · 4 mei 1617 · 78",
+                "Vlaeyen Catharina · Jan · Vanderwaerden Catharina · 5 juny 1618 · 85",
+                "Vlaeyen Maria Magdalena · Henricus · Vereven Anna Catharina · 21 aug. 1780 · 6",
+                "Vlaeyen Adriaen · Jan · Vanderwaerden Catharina · 20 feb. 1611 · 40",
+                "Vlayen Jan · Jan · Ramakers Catharina · 1 jan. 1704 · 117",
+                "Vlayen Anna Elisabeth · Petrus · Bastyns Maria · 17 juny 1719 · 195",
+                "Vlayen Jan · Franciscus · Roets Margareta · 9 maart 1706 · 128",
+                "Vlayen Henricus · Franciscus · Kimps Joanna · 9 8ber 1738 · 253",
+                "Vlayen Maria Catharina · Jan · Neutjens Catharina · 17 8ber 1738 · 253",
+                "Vlayen Jan Franciscus · Franciscus · Clemens Elisabeth · 4 jan. 1738 · 252"
+            ],
+            noot: "Klapper (alfabetische tafel) van het doopregister, in de 19de eeuw opgemaakt. Per regel: kind · vader · moeder · datum van de akte · blad in het boek. Alleen de regels met de familienaam Vlaen/Vlaeyen/Vlayen zijn uitgeschreven; „ (idem) is aangevuld. De datum is de doopdatum zoals de klapper hem geeft; de akte zelf kan afwijken. Het vervolg (meer Vlayen) staat op het volgende beeld."
+        },
+        "3:1:3Q9M-CS1Y-KHBQ-M": {
+            kop: "Doopklapper Halen, Vlayen (vervolg)",
+            taal: "Nederlands (klapper)",
+            tekst: [
+                "Vlayen Anna Maria · Petrus · Vandermeulen Barbara · 24 febr. 1743 · 264",
+                "Vlayen Henricus Jan · Franciscus · Clemens Elisabeth · 12 jan. 1742 · 262",
+                "Vlayen Jan Henricus · Petrus · Steeghmans Valentina Benigna Maria · 28 8ber 1760 · 133",
+                "Vlayen Maria Anna · Jan · Neutjens Catharina · 17 juny 1742 · 263",
+                "Vlayen Barbara · Henricus · Clercx Christina · 4 juny 1707 · 135",
+                "Vlayen Petrus Franciscus · Petrus · Vandermeulen Barbara · 31 mei 1746 · 10",
+                "Vlayen Anna Gertrudis · Jan · Gypen Helena · 2 8ber 1771 · 219",
+                "Vlayen Jan Franciscus · Henricus · Klercx Christina · 21 maart 1710 · 150",
+                "Vlayen Godefridus Adrianus · Jan · Ramakers Catharina · 26 Xber 1709 · 148",
+                "Vlayen Thomas Jan · Jan · Ramakers Catharina · 5 9ber 1699 (?) · 90",
+                "Vlayen Jan · Franciscus · Raets Margareta · 15 april 1700 · 92",
+                "Vlayen Maria · Franciscus · Raets Margareta · 6 febr. 1702 · 105",
+                "Vlayen Michael · Henricus · Vereven Catharina · 24 Xber 1775 · 247",
+                "Vlayen Maria Elisabeth · (onwettig; Botten Guillelmus vader verklaard) · Vlayen Anna Gertrudis · 23 juny 1777 · 257",
+                "Vlayen Jan Franciscus · Petrus · Steeghmans Valentina Benigna · 20 juny 1758 · 110",
+                "Vlayen Petrus · Henricus · Vereven Catharina · 28 juny 1777 · 257",
+                "Vlayen Guilelmus · Jan · Smekens Maria · 27 feb. 1760 · 126",
+                "Vlayen Anna Catharina · Jan · Smekens Maria · 3 9ber 1757 · 101",
+                "Vlayen Adrianus · Petrus · Saels Elisabeth · 16 april 1760 · 128",
+                "Vlayen Jan Baptiste · Franciscus · Clemens Elisabeth · 9 9ber 1740 · 259",
+                "Vlayen Godefridus Adrianus · Jan · Neutjens Catharina · 7 8ber 1740 · 259",
+                "Vlayen Elisabeth · Franciscus · Loyen Maria · 12 9ber 1688 · 32",
+                "Vlayen Adrianus · Franciscus · Loyen Maria · 31 maart 1686 · 19",
+                "Vlayen Petrus · Henricus · Clerckx Christina · 17 july 1717 · 185",
+                "Vlayen Joanna Elisabeth · Franciscus · Clemens Elisabeth · 22 Xber 1735 · 246",
+                "Vlayen Elisabeth · Jan · Neutjens Catharina · 17 Xber 1736 · 249",
+                "Vlayen Petrus · Petrus · Bastyns Maria · 9 [maand niet ingevuld] 1716 · 180",
+                "Vlayen Elisabeth · Jan · Ramakers Catharina · 16 9ber 1713 · 167",
+                "Vlayen Jan Franciscus · Franciscus · Raets Margareta · 16 maart 1709 · 144",
+                "Vlayen Maria Christina · Henricus · Clercx Christina · 30 maart 1714 · 170",
+                "Vlayen Maria · Petrus · Bastyns Maria · 17 Xber 1713 · 168",
+                "Vlayen Walterus · Petrus · Bastyns Maria · 11 maart 1718 · 189",
+                "Vlayen Petrus · Jan · Ramakers Catharina · 9 juny 1720 · 199",
+                "Vlayen Maria Catharina · Jan · Ramakers Catharina · 5 july 1717 · 185",
+                "Vlayen Maria · Jan · Mieuws Maria · 16 jan. 1678 · 90",
+                "Vlayen Anna Maria · Petrus · Van Blerccom Elisabeth · 10 juny 1778 · 13",
+                "Vlayen Anna Elisabeth · Adrianus · Janssens Catharina · 16 april 1792 · 96",
+                "Vlayen Paulus · Adrianus · Janssens Catharina · 11 juny 1795 · 111",
+                "Vlayen Henricus · Jan · Meeuws Maria · 4 febr. 1670 · 237",
+                "Vlayen Jan · Franciscus · Loyckx Anna Maria · 29 april 1780 · 8",
+                "Vlayen Andreas · Jan · Meens Maria · 26 april 167? (laatste cijfer onzeker) · 54",
+                "Vlayen Margareta · Gisbertus · Fooriers (?) Elisabeth · 19 febr. 1654 · 142",
+                "Vlayens Gisbertus · Jan · Marien Gertrude · 28 jan. 1627 · 125",
+                "Vlayens Guilelmus · Adrianus · Janssens Catharina · 23 mei 1794 · 106",
+                "Vlayens Joanna · Jan · Geeraerts Maria · 12 mei 1622 · 108"
+            ],
+            noot: "Klapper (alfabetische tafel) van het doopregister, in de 19de eeuw opgemaakt. Per regel: kind · vader · moeder · datum van de akte · blad in het boek. Alleen de regels met de familienaam Vlaen/Vlaeyen/Vlayen zijn uitgeschreven; „ (idem) is aangevuld. De datum is de doopdatum zoals de klapper hem geeft; de akte zelf kan afwijken. Bij Petrus (1716) staat in de klapper geen maand; de doopakte zelf geeft 9 mei 1716."
+        },
+        "3:1:3Q9M-CS1Y-KCSK-Q": {
+            kop: "Huwelijksklapper Halen, Vlaen – Vlayen",
+            taal: "Nederlands (klapper)",
+            tekst: [
+                "Vlaen Helena · Indedyckstraet Leonardus · 15 8ber 1608 · 251",
+                "Vlaen Maria · Elsen Jacobus · 21 8ber 1603 · 252",
+                "Vlaeyen Henricus · Goffyns Maria Catharina · 18 febr. 1776 · 77",
+                "Vlaeyen Maria · Ravaux Hubertus · 24 jan. 1621 · 227",
+                "Vlaeyen Maria · Verstrepen Adrianus · 7 jan. 1755 · 32",
+                "Vlaeyen Maria Catharina · Vaes Christianus · 29 7ber 1778 · 84",
+                "Vlaeyen Elisabeth · Bullekens Petrus · 26 april 1752 · 20",
+                "Vlaeyen Jan · Smekens Maria · 5 febr. 1751 · 11",
+                "Vlaeyen Henricus · Vreven Maria Catharina · 17 mei 1763 · 63",
+                "Vlaeyen Jan · Gypen Helena · 8 7ber 1766 · 60",
+                "Vlayen Elisabeth · Grommen Gerardus · 4 mei 1780 · 169",
+                "Vlayen Adriaen · Janssens Catharina · 14 juni 1791 · 209",
+                "Vlayen Elisabeth · Rutten Michael · 5 juni 1781 · 172",
+                "Vlayen Anna Gertrude · Botten Guilielmus · 2 aug. 1777 · 80",
+                "Vlayen Isabella · Rulens Renerius · 27 7ber 1796 · 226",
+                "Vlayen Franciscus · Roeckx Anna Maria · 9 mei 1779 · 166",
+                "Vlayen Adriaen · Vosten Maria Anna · 26 july 1735 · 203",
+                "Vlayen Franciscus · Clemens Elisabeth · 20 april 1734 · 202",
+                "Vlayen Ida · Vanderhseghen (?) Valentinus · 4 7ber 1616 · 241",
+                "Vlayen Jan · Ramakers Catharina · 11 juni 1695 · 122"
+            ],
+            noot: "Klapper (alfabetische tafel) van het huwelijksregister, in de 19de eeuw opgemaakt. Per regel: naam · echtgeno(o)t(e) · datum van de akte · blad in het boek. Alleen de regels met de familienaam Vlaen/Vlaeyen/Vlayen zijn uitgeschreven."
+        },
+        "3:1:3Q9M-CS1Y-KCS4-7": {
+            kop: "Huwelijksklapper Halen, Vlayen",
+            taal: "Nederlands (klapper)",
+            tekst: [
+                "Vlayen Franciscus · Raedts Margareta · 9 juni 1699 · 136",
+                "Vlayen Petrus · Vandermeulen Barbara · 28 jan. 1742 · 219",
+                "Vlayen Christina · Lambrechts Franciscus · 8 mei 1740 · 214",
+                "Vlayen Franciscus · Kimps Joanna · 5 mei 1736 · 206",
+                "Vlayen Jan · Neutiens Catharina · 12 febr. 1736 · 205",
+                "Vlayen Catharina · Van Jouppey (?) Henricus · 11 7ber 1611 · 234",
+                "Vlayen Petrus · Bastyns Maria · 2 febr. 1713 · 164",
+                "Vlayen Petrus · Vleminx Elisabeth (tweede huwelijk) · 25 april 1775 · 19",
+                "Vlayen Maria · Vleminx Jan · 20 juni 1719 · 175",
+                "Vlayen Catharina · Gudens Jan · 25 febr. 1664 · 49",
+                "Vlayen Ida · De Kinder Henricus · 25 mei 1624 · 221",
+                "Vlayen Elisabeth · Hendrix Mattheus · 1 juli 1704 · 147",
+                "Vlayens Maria · Luytens Antonius · 23 juli 1628 · 212"
+            ],
+            noot: "Klapper (alfabetische tafel) van het huwelijksregister, in de 19de eeuw opgemaakt. Per regel: naam · echtgeno(o)t(e) · datum van de akte · blad in het boek. Alleen de regels met de familienaam Vlaen/Vlaeyen/Vlayen zijn uitgeschreven. Het huwelijk van Franciscus Vlayen en Elisabeth Clemens (1734) staat niet op dit blad maar in de andere huwelijksklapper."
+        },
+        "3:1:3Q9M-CS1Y-KCS4-P": {
+            kop: "Begraafklapper Halen, Vlaen – Vlaeyen",
+            taal: "Nederlands (klapper)",
+            tekst: [
+                "Vlaen Jan · — · 17 aug. (?) 1720 · 55",
+                "Vlaeyen Franciscus · — · 19 febr. 1749 · 133",
+                "Vlaeyen Jan · — · 20 april 1707 · 45",
+                "Vlaeyen Maria Catharina · — · 11 april 1753 · 141",
+                "Vlaeyen Maria · — · 6 april 1750 · 141 (?)",
+                "Vlaeyen Maria Catharina · — · 4 [maand onleesbaar] 1780 · 128",
+                "Vlaeyen Jan Franciscus · man van Clemens Elisabeth · 9 april 1778 · 226",
+                "Vlaeyen Jan · weduwnaar van Smekens Maria · 2 jan. 1769 · 203",
+                "Raeymaekers Anna Catharina · weduwe van Jan (Vlaeyen) · 7 Xber 1752 · 152",
+                "Vlaeyen Georgius · man van Balen Joanna · 1 jan. 1623 · 35",
+                "Vlaeyen Maria · vrouw van Weygaerts Andreas · 28 jan. 1769 · 203",
+                "Smekens Maria · vrouw van Jan (Vlaeyen) · 3 Xber 1768 · 202",
+                "Vlaeyen Adriaen · man van Loosen Maria Anna · 27 7ber 1755 · 161",
+                "Vlaeyen Georgius · — · 30 july 1749 · 134 (?)",
+                "Balen Joanna · vrouw van Georgius (Vlaeyens) · 8 Xber 1622 · 33",
+                "Vlaeyens Nicolaes · — · 23 [maand onleesbaar] 1624 · 42",
+                "Vlaeyen naamloos · — · 28 july 1780 · 131",
+                "Vlaeyen Henricus · — · 25 feb. 1780 · 128",
+                "Vlaeyen Maria · — · 27 [maand onleesbaar] 1747 · 120",
+                "Vereven Catharina · vrouw van Henricus (Vlaeyen) · 3 8ber 1791 · 149",
+                "Vlaeyen Elisabeth · vrouw van Steghmans Jan · 18 april 1741 · 103",
+                "Vlaeyen Christina · vrouw van Lambrechts Franciscus · 18 juni 1778 · 226",
+                "Vermeulen Barbara · vrouw van Petrus (Vlaeyen) · 10 feb. 1775 · 25",
+                "Vlaeyen Petrus · — · 15 juni 1780 · 24 (?)",
+                "Vlaeyen Petrus · weduwnaar van Saels Elisabeth · 2 feb. 1794 · 154",
+                "Vlaeyen Jan · man van Ramakers Catharina · 27 feb. 1740 · 100",
+                "Veulemans Maria · weduwe van Frans (Vlaeyen) · 21 Xber 1750 · 145",
+                "Vlaeyen Maria · vrouw van Vleminghs Jan · 17 7ber 1760 · 182",
+                "Vlaeyen Maria · weduwe van Strepen Adriaen · 18 maart 1796 · 159",
+                "Vlaeyen Jan Franciscus · — · 23 jan. 1741 · 103",
+                "Vlaeyen Petrus · — · 31 jan. 1728 · 69",
+                "Vlaeyen Guilielmus · — · 28 july 1794 · 155",
+                "Vlaeyen Maria · — · 5 aug. 1794 · 155",
+                "Vlaeyen Thomas · — · 6 Xber 1692 · 18",
+                "Kimps Joanna · vrouw van Frans (Vlaeyen) · 1 [maand onleesbaar] 1770 · 205"
+            ],
+            noot: "Klapper (alfabetische tafel) van het begraafregister, in de 19de eeuw opgemaakt. Per regel: overledene · echtgeno(o)t(e) · datum van de akte · blad in het boek. Alleen de regels onder Vlaen/Vlaeyen/Vlaeyens zijn uitgeschreven; aangetrouwde vrouwen staan er soms onder hun eigen naam, met “vrouw van” of “weduwe van” hun Vlaeyen-man. Wat tussen haakjes staat is toegevoegd."
+        },
+        "3:1:3Q9M-CS1Y-KCMV-J": {
+            kop: "Doopklapper Halen, Basteyns – Bastyns",
+            taal: "Nederlands (klapper)",
+            tekst: [
+                "Basteyns Georgius · Georgius · Van Raetshoven Anna · 30 aug. 1685 · 17",
+                "Basteyns Nicolaus · Jan · Smets Maria · 20 Xber 1710 · 153",
+                "Basteyns Jan Franciscus · Georgius · Van Raetshoven Anna · 24 jan. 1684 · 9",
+                "Bastyns Elisabeth · Georgius · Van Raetshoven Anna · 26 july 1677 · 88",
+                "Bastyns Maria Catharina · Georgius · Budens Margareta · 28 [maand onleesbaar] 1757 · 101",
+                "Bastyns Joanna Barbara · Amandus · Vanlaer Maria · 13 juny 1738 · 254",
+                "Bastyns Petrus · Georgius · Van Raetshoven Anna · 8 maart 1689 · 34",
+                "Bastyns Anna Catharina · Georgius · Jacobs Gertrudis · 23 juny 1717 · 185",
+                "Bastyns Anna Elisabeth · Georgius · Jacobs Gertrudis · 7 9ber 1719 · 197",
+                "Bastyns Georgius · Georgius · Jacobs Gertrudis · 7 maart 1715 · 174",
+                "Bastyns Jan en Petrus (tweeling) · Jan · Smet Maria · 25 8ber 1717 · 187",
+                "Bastyns Maria Catharina · Jan · Smets Maria · 26 april 1707 · 135",
+                "Bastyns Jan · Jan · Briers Catharina · 3 april 1672 · 59",
+                "Bastyns Anna Maria · Georgius · Van Raetshoven Anna · 21 7ber 1680 · 103"
+            ],
+            noot: "Klapper (alfabetische tafel) van het doopregister, in de 19de eeuw opgemaakt. Per regel: kind · vader · moeder · datum van de akte · blad in het boek. Alleen de regels met de familienaam Basteyns/Bastyns zijn uitgeschreven; „ (idem) is aangevuld. De datum is de doopdatum zoals de klapper hem geeft; de akte zelf kan afwijken. Een Maria Bastyns komt op dit blad niet voor."
+        },
+        "3:1:3Q9M-CS1Y-X9ZV-Z": {
+            kop: "Doopklapper Herk-de-Stad, Basteins – Bastyns",
+            taal: "Frans (klapper)",
+            tekst: [
+                "Basteins Jeanne · Jacques · Timmermans Marie · 6 juin 1619 · 130",
+                "Basteins Pierre · Sébastien · Claes Anne · 2 avril (?) 1685 · 7",
+                "Basteins Anne · Sébastien · Claes Anne · 2 avril (?) 1685 · 7",
+                "Bastyns Marguerite · Pierre · Matthys Jeanne · 4 août 1652 · 16",
+                "Bastyns Jeanne · Sébastien · Claes Anne · 17 mars 1680 · 132",
+                "Bastyns Henri Mathias · Sébastien · Claes Anne · 26 févr. 1682 · 135",
+                "Bastyns Marguerite · Sébastien · Claes Anne · 10 avril 1689 · 18",
+                "Bastiens Pierre · Godefroid · N. · 26 mars 1599 · 170",
+                "Bastyns Sébastien · Godefroid · N. · 11 7bre 1587 · 129",
+                "Bastyns Jacques · Godefroid · N. · [dag onleesbaar] Xbre 1590 · 144",
+                "Bastyns Jeanne · Ceert (?) · N. Jeanne · 22 mai 1611 · 102",
+                "Bastyns Godefroid · Jacques · Timmermans Marie · 21 févr. 1618 · 126",
+                "Bastyns Jacques · Jacques · Timmermans Marie · 19 mars 1623 · 2",
+                "Bastyns Jeanne · Pierre · N. Christine · 1 avril 1632 · 59",
+                "Bastyns Odile · Pierre · Mathys Jeanne · 5 juin 1639 · 109",
+                "Bastyns Anne · Pierre · Mathys Jeanne · 25 janv. 1642 · 123",
+                "Bastyns Marie · Pierre · Matys Jeanne · 15 7bre 1643 · 136",
+                "Bastyns Ida · Pierre · Matys Jeanne · 23 9bre 1645 · 146",
+                "Bastyns Elisabeth · Pierre · Matys Jeanne · 20 juillet 1647 · 160",
+                "Bastyns Sébastien · Pierre · Mattys Jeanne · 8 août 1649 · 182",
+                "Bastyns Jeanne · Pierre · Matthys Jeanne · 29 mars 1656 · 36",
+                "Bastyns Sébastien · Sébastien · Claes Anne · 15 mei 1687 · 13",
+                "Bastyns Anne · Sébastien · Claes Anne · 30 8bre 1690 · 25"
+            ],
+            noot: "Klapper (alfabetische tafel) van het doopregister van Herk-de-Stad, in de 19de eeuw in het Frans opgemaakt. Per regel: kind · vader · moeder · datum van de akte · pagina (het kleine deelnummer boven de pagina is weggelaten). Alleen de regels Basteins/Bastiens/Bastyns zijn uitgeschreven; „ (idem) is aangevuld. Kinderen van Sébastien Bastyns en Anne Claes: Jeanne (1680), Henri Mathias (1682), Pierre en Anne (1685), Sébastien (1687), Marguerite (1689) en Anne (1690); geen Marie."
         }
     };
     window.TRANSCRIPTIES = T;
 
     function sleutel(href) {
-        var m = /ark:\/61903\/(3:1:[A-Z0-9-]+)/i.exec(href || "");
+        var m = /ark:\/61903\/((?:3:1|1:1):[A-Z0-9-]+)/i.exec(href || "");
         return m ? m[1].toUpperCase() : null;
     }
 
