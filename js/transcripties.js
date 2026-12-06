@@ -446,6 +446,38 @@
                 "Bastyns Anne · Sébastien · Claes Anne · 30 8bre 1690 · 25"
             ],
             noot: "Klapper (alfabetische tafel) van het doopregister van Herk-de-Stad, in de 19de eeuw in het Frans opgemaakt. Per regel: kind · vader · moeder · datum van de akte · pagina (het kleine deelnummer boven de pagina is weggelaten). Alleen de regels Basteins/Bastiens/Bastyns zijn uitgeschreven; „ (idem) is aangevuld. Kinderen van Sébastien Bastyns en Anne Claes: Jeanne (1680), Henri Mathias (1682), Pierre en Anne (1685), Sébastien (1687), Marguerite (1689) en Anne (1690); geen Marie."
+        },
+
+        /* ---------- Waanrode, burgerlijke stand ---------- */
+        "3:1:9Q97-YMB8-YF6": {
+            kop: "Overlijdensakte Joannes Vlaeyen, Waanrode 1817",
+            taal: "Nederlands",
+            tekst: [
+                "Acte de décès.",
+                "In het jaer agthien hondert seventhien, den eersten dag van de maend April, zijn voor ons maire en officier van den civilen staet van de gemeijnte van Waenrode, provincie van Zuijd Brabant, canton ende municipaliteijt van Diest, gecompareert Franciscus van Bets ende Mattheus Nullens, beijde gebueren van den overleden, welcke comparanten ons hebben verklaert dat Joannes Vlaeyen, oud vyf en seventig jaeren, man van Elisabeth Vreijn (?), geboortig van Halen, woonende tot Waenrode in de Blij-straet (?), overleden is den een en dertigsten van de maend meert ontrent midder nagt in zijn huijs; en de verklaerders hebben deezen acte gesaementlijk met ons geteekent, naer dat den selven hun was voorgeleezen.",
+                "(Signé) Nullens, J. van Bets, J. E. van der Velpen (?), maire. Pour copie conforme, l’officier de l’état civil (handtekening)."
+            ],
+            noot: "Voorgedrukt Frans opschrift (“Acte de décès”), de akte zelf in het Nederlands. Dit is de eensluidende kopie in het dubbele register. De akte is opgemaakt op 1 april 1817; Joannes overleed op 31 maart rond middernacht. De naam van de straat lees ik als “blij-straet”; de familienaam van zijn vrouw is niet zeker (Vreijn of Breijn)."
+        },
+        "3:1:9Q97-YMB8-Y6W": {
+            kop: "Overlijdensakte Pierre Mertens, Waanrode jaar XIII (1805)",
+            taal: "Frans",
+            tekst: [
+                "Mairie de Waenrode, arrondissement communal de Louvain. Du vingt-septième jour du mois de nivôse, l’an treize de la République française.",
+                "Acte de décès de Pierre Mertens, époux d’Anne Marie Jonckers, décédé le vingt-sixième jour du mois de nivôse, à une heure de la nuit, profession de cultivateur, âgé de soixante onze ans, né à Webbecom-Assent, département de la Dyle, demeurant à Waenrode, fils de — et de —.",
+                "Sur la déclaration à moi faite par la citoyenne Anne Marie Jonckers, demeurant à Waenrode, profession de ménagère, qui a dit être l’épouse du défunt, et par le citoyen Henri Huygens, demeurant à Waenrode, profession de garde champêtre, qui a dit être voisin du défunt. Et a signé (signé) Henricus Huygens. L’épouse déclarante a dit ne savoir écrire.",
+                "Constaté par moi Guillaume van Thienen, maire de Waenrode, faisant les fonctions d’officier public de l’état civil, soussigné. (Signé) Van Thienen. Pour copie conforme (handtekening)."
+            ],
+            noot: "Vertaling: Op 27 nivôse jaar XIII (17 januari 1805) verklaarden Anne Marie Jonckers, zijn vrouw, en Henri Huygens, veldwachter en buurman, dat Pierre Mertens, landbouwer, 71 jaar, geboren in Webbekom-Assent en wonend in Waanrode, op 26 nivôse (16 januari 1805) om één uur ’s nachts was overleden. Zijn ouders zijn niet ingevuld. Voorgedrukt formulier, met de hand ingevuld; het aktenummer is open gelaten, het is de derde akte van jaar XIII."
+        },
+        "3:1:9Q97-YMB8-Y6F": {
+            kop: "Tienjarige tafel overlijdens Waanrode 1813–1822",
+            taal: "Frans en Nederlands (tafel)",
+            tekst: [
+                "Noms / Naemen · Prénoms des personnes / Voornaemen der personen · Dates des actes / Datums der akten",
+                "Vlayen · Joannes · 1 April 1817"
+            ],
+            noot: "Alfabetische tafel van de overlijdensakten van tien jaar; alleen de regel over Joannes Vlayen is uitgeschreven. De tafel geeft de datum van de akte (1 april 1817), niet de dag van het overlijden (31 maart)."
         }
     };
     window.TRANSCRIPTIES = T;
