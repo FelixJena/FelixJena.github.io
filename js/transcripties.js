@@ -621,6 +621,41 @@
             ],
             vertaling: "13 oktober 1795: na drie afkondigingen sloten Petrus Beelen uit Budingen en Anna Gertrudis Vlaeyen uit Halen een huwelijk, ten overstaan van mij, ondergetekende pastoor, en van de getuigen Henricus van Thienen en Henricus Vlaeyen uit Waanrode. — 27 oktober 1795: na drie afkondigingen sloten Henricus Vlaeyen uit Halen en Maria Catharina Schodts uit Waanrode, weduwe van Josephus vanden Bosch, een huwelijk, ten overstaan van mij, ondergetekende pastoor, en van de getuigen Henricus Ners (?) en Simon Vlaeyen.",
             noot: "Huwelijksregister van de parochie Waanrode, p. 273 (linkerbladzijde, derde en vierde akte). De naam van de pastoor en die van de getuige Ners zijn niet zeker gelezen. De familienaam van de bruid in de tweede akte lees ik als “Schodts”."
+        },
+
+        /* ---------- Waanrode, burgerlijke stand 1841–1843 ---------- */
+        "3:1:9Q97-YMB8-YVF": {
+            kop: "Overlijdensakte Simon Vlaeyen, Waanrode 1841 nr. 1",
+            taal: "Nederlands",
+            tekst: [
+                "Akte van overlyding, N° 1.",
+                "Op heden den derden van de maend van January duyzend acht honderd een en veertig, ten twee uere ’s naer middag, voor Ons Jan Louis Vandervelpen, Borgemeester, Ambtenaer van den Borgerlyken Stand der Gemeynte van Waenrode, Arrondissement van Loven, Provincie Braband, zyn gecompareerd Josephus Vlaeyen, oud acht en twintig jaeren, beroep handwerker, woonende te Waenrode, zone van den overleden, en Joannes Baptista De Bruyn, oud zeven en dertig jaeren, beroep landbouwer, woonende te Waenrode, gebuer van den overleden, de welke Ons hebben verklaert dat Simon Vlaeyen, handwerker, oud zes en zeventig jaeren, geboren te Haelen, Provincie Limborg, alhier woonachtig, zone van wyle Jan Vlaeyen en van Anna Helena Gypen, echtgenoot van Angelina Mertens, op heden derden January om vyf uren ’s morgens in zyne huyze, alhier op het gehucht genaemd ’t Eynde (?) gestaen en gelegen, is overleden.",
+                "Naer voorleezing dezer heeft den tweeden comparant met ons dezen akt geteekend, en den [eersten] (?) heeft verklaerd niet te konnen schryven uyt gebrek van ongeletterdheid.",
+                "(Geteekend) J. B. De Bruyn. De Borgemeester Ambtenaer, J. L. Vandervelpen. Voor gelijkvormige kopij, de Ambtenaar van den Burgerlijken Stand (handtekening)."
+            ],
+            noot: "Voorgedrukt formulier, met de hand ingevuld; dit is de eensluidende kopie. De akte geeft Simon 76 jaar, maar volgens zijn doop in Halen (2 mei 1769) was hij 71. Aangever was zijn zoon Josephus, die niet kon schrijven. De naam van het gehucht en het woord voor de eerste comparant in de slotzin zijn niet zeker gelezen."
+        },
+        "3:1:9Q97-YMB8-YKB": {
+            kop: "Overlijdensakte Joannes Franciscus Vlaeyen, Waanrode 1843 nr. 4",
+            taal: "Nederlands",
+            tekst: [
+                "Akte van overlyding, N° 4.",
+                "Op heden den twelfsten van de maend february duizend acht honderd drye en veertig, ten twee uere ’s naer middag, voor ons Jan Louis Vandervelpen, Borgemeester, Ambtenaer van den Borgerlyken Stand der Gemeente van Waenrode, Arrondissement van Leuven, Provincie Braband, zyn gecompareerd Petrus Bastyns, oud vyf en vyftig jaeren, beroep kuyper, woonende te Waenrode, gebuer van de overleden, en Joannes Petrus Schepers, oud negen en dertig jaeren, beroep veldwagter, woonende te Waenrode, kennis van de overleden, de welke ons hebben verklaert dat (Joan, doorgehaald) Joannes Franciscus Vlaeyen, handwerker, oud veertig jaeren, alhier geboren en woonagtig, zone van Henricus Vlaeyen en Schots Anna Catharina, beyde alhier overleden, echtgenoot van Maria Gertrudis De Gol, op heden twelfsten dezer maend february om een uer ’s nagts ten zynen woonhuyze alhier aen het gehugt Schipsbroek gestaen en gelegen, is overleden.",
+                "Naer voorleezing dezer heeft den eersten comparant verklaerd niet te konnen schryven.",
+                "(Geteekend) J. P. Schepers. Den Borgemeester ambtenaer, J. L. Vandervelpen. Voor gelijkvormige kopij, de Ambtenaar van den Burgerlijken Stand (handtekening)."
+            ],
+            noot: "Voorgedrukt formulier, met de hand ingevuld; dit is de eensluidende kopie. De moeder heet hier “Schots Anna Catharina”: dezelfde vrouw als Maria Catharina Schodts, die in 1795 in Waanrode met Henricus Vlaeyen trouwde. Volgens de akte waren beide ouders in 1843 al overleden."
+        },
+        "3:1:9Q97-YMB8-YKR": {
+            kop: "Overlijdensakte Coecilia Vlaeyen, Waanrode 1843 nr. 16",
+            taal: "Nederlands",
+            tekst: [
+                "1843. Akte van overlyding, N° 16.",
+                "Op heden den negentienden van de maend Mey duizend acht honderd drye en veertig, ten tien uere voor middag, voor ons Jan Louis Vandervelpen, Borgemeester, Ambtenaer van den Borgerlyken Stand der Gemeente van Waenrode, Arrondissement van Leuven, Provincie Braband, zyn gecompareerd Joannes Vlaeyen, oud vyf en dertig jaeren, beroep daglooner, woonende te Waenrode, vader van de overledene, en Paulus …ckys (?), oud vyf en dertig jaeren, beroep herbergier, woonende te Waenrode, gebuer van de overledene, de welke ons hebben verklaert dat Coecilia Vlaeyen, een kind zonder beroep, oud drie jaeren, alhier geboren en woonagtig, dogter van Jan Vlaeyen, eersten comparant, en van Eutropia Dewil, handwerkster, alhier woonagtig, op heden negentiensten Mey om een uer in de nagt ten haer woonhuyze alhier in de Uystraet gestaen en gelegen, is overleden.",
+                "Naer voorleezing dezer heeft den eersten comparant verklaerd niet te konnen schryven.",
+                "Den Borgemeester ambtenaer, J. L. Vandervelpen. Voor gelijkvormige kopij, de Ambtenaar van den Burgerlijken Stand (handtekening)."
+            ],
+            noot: "Voorgedrukt formulier, met de hand ingevuld; dit is de eensluidende kopie. De familienaam van de tweede aangever is niet zeker gelezen. De straat is dezelfde als in de overlijdensakte van Joannes Vlaeyen van 1817 (“Uij-straet”), met dezelfde gekrulde hoofdletter U."
         }
     };
     window.TRANSCRIPTIES = T;
