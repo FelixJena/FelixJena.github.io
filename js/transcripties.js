@@ -183,6 +183,44 @@
             vertaling: "Door een plotse dood overvallen, werd in de kerk begraven Jan Vlaijen, man van Catharina Ramakers.",
             noot: "Begraafregister, blad 100, linkerbladzijde. Alleen deze inschrijving is uitgeschreven. De dag staat in de regel erboven en is niet mee uitgeschreven; volgens de klapper 27 februari 1740. Hij kreeg dus de laatste sacramenten niet, maar werd wel in de kerk begraven."
         },
+        "3:1:3Q9M-CS1Y-VQXT-Z": {
+            kop: "Dopen Vlayen, Halen 1738",
+            taal: "Latijn",
+            tekst: [
+                "1738. Baptizatus est Joannes Franciscus, filius Francisci Vlayen et Elisabethae Clemens conjugum. Susceptores Franciscus Vlayen et Anna Maria Vlayen.",
+                "9 8bris. Baptizatus est Henricus, filius Francisci Vlayen et Joannae Simps conjugum. Susceptores Petrus Vlayen et Elizabeth Vlayen.",
+                "17 8bris. Baptizata est Maria Catharina, filia Joannis Vlayen et Catharinae Neutjens conjugum. Susceptores Bartholomeus Neutjens et Maria Catharina Vlayen."
+            ],
+            vertaling: "1738. Gedoopt werd Jan Franciscus, zoon van Franciscus Vlayen en Elisabeth Clemens, echtelieden; peter en meter Franciscus Vlayen en Anna Maria Vlayen. – 9 oktober. Gedoopt werd Henricus, zoon van Franciscus Vlayen en Joanna Simps, echtelieden; peter en meter Petrus Vlayen en Elizabeth Vlayen. – 17 oktober. Gedoopt werd Maria Catharina, dochter van Jan Vlayen en Catharina Neutjens, echtelieden; peter en meter Bartholomeus Neutjens en Maria Catharina Vlayen.",
+            noot: "Doopregister, bladen 252–253. Alleen deze drie akten zijn uitgeschreven. De eerste staat bovenaan het jaar 1738 op de linkerbladzijde; de dag staat in de kantlijn en is niet mee uitgeschreven. Er zijn in deze jaren twee getrouwde Franciscus Vlayens in Halen: Jan Franciscus (1709), zoon van Franciscus en Margareta Roets, met Elisabeth Clemens, en vermoedelijk Jan Franciscus (1710), zoon van Henricus en Christina Clercx, met Joanna Simps. Dat de tweede een zoon Henricus noemde, past bij die afstamming."
+        },
+        "3:1:3Q9M-CS1Y-VQXY-Q": {
+            kop: "Doop Anna Maria, Halen 24 februari 1743",
+            taal: "Latijn",
+            tekst: [
+                "24 febr. Baptizata est Anna Maria, filia Petri Vlayen et Barbarae Van der Meulen conjugum. Susceptores Petrus Vlayen et Anna Maria Vlayen."
+            ],
+            vertaling: "24 februari. Gedoopt werd Anna Maria, dochter van Petrus Vlayen en Barbara Van der Meulen, echtelieden. Peter en meter: Petrus Vlayen en Anna Maria Vlayen.",
+            noot: "Doopregister, blad 264, linkerbladzijde. Alleen deze akte is uitgeschreven."
+        },
+        "3:1:3Q9M-CS1Y-PCLY": {
+            kop: "Doop Petrus Franciscus, Halen 31 mei 1746",
+            taal: "Latijn",
+            tekst: [
+                "31 Maij. Baptizatus est Petrus Franciscus, filius Petri Vlayen et Barbarae Van der Meulen conjugum. Susceptores sunt Franciscus Lambrecht et Joanna Simps."
+            ],
+            vertaling: "31 mei. Gedoopt werd Petrus Franciscus, zoon van Petrus Vlayen en Barbara Van der Meulen, echtelieden. Peter en meter: Franciscus Lambrecht en Joanna Simps.",
+            noot: "Doopregister 1744 en volgende, blad 10, onderaan de linkerbladzijde. Alleen deze akte is uitgeschreven. Franciscus Lambrechts was getrouwd met Christina Vlayen, Joanna Simps met Franciscus Vlayen; dat maakt het waarschijnlijk dat vader Petrus de zoon van Henricus Vlayen en Christina Clercx was (gedoopt 1717)."
+        },
+        "3:1:3Q9M-CS1Y-PCLJ": {
+            kop: "Doop Maria Elisabeth, Halen 3 december 1746",
+            taal: "Latijn",
+            tekst: [
+                "3 Xbris. Baptizata est Maria Elisabetha Vlaijen, filia Francisci et Elisabethae Clemens conjugum. Susceptores sunt Petrus Vlaijen et Maria Catharina Vleminx."
+            ],
+            vertaling: "3 december. Gedoopt werd Maria Elisabeth Vlaijen, dochter van Franciscus en Elisabeth Clemens, echtelieden. Peter en meter: Petrus Vlaijen en Maria Catharina Vleminx.",
+            noot: "Doopregister 1744 en volgende, blad 11, rechterbladzijde. Alleen deze akte is uitgeschreven. Op de linkerbladzijde staat ook de doop van Anna Maria, dochter van Jan Vlaeyen en Catharina Neutiens (oktober 1746; peter Joannes Alaerts, meter Anna Maria Neutiens)."
+        },
         "3:1:3Q9M-CS1Y-VQFZ-B": {
             kop: "Doop Petrus, Halen 9 mei 1716",
             taal: "Latijn",
