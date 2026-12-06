@@ -596,10 +596,31 @@
         var doek = $("fb-ov-doek");
         doek.textContent = "";
         var s = svg("svg", { class: "fb-ov", role: "img", "aria-label": alles ? "Afstammingsbomen van alle families" : "Afstammingsboom vanaf " + volledigeNaam(wortel) });
-        var g = svg("g");
-        var lijnen = svg("g", { class: "fb-ov-lijnen" }), padLijnen = svg("g"), kaarten = svg("g");
-        g.appendChild(lijnen); g.appendChild(padLijnen); g.appendChild(kaarten);
+        var g = svg("g"), binnen = svg("g");
+        var lijnen = svg("g", { class: "fb-ov-lijnen" }), padLijnen = svg("g"), huwelijken = svg("g"), kaarten = svg("g");
+        binnen.appendChild(lijnen); binnen.appendChild(padLijnen); binnen.appendChild(huwelijken); binnen.appendChild(kaarten);
+        g.appendChild(binnen);
         s.appendChild(g);
+
+        // huwelijkslijnen: een partner die ook een eigen kaartje heeft in (een andere tak van) de boom
+        // wordt met een boog verbonden met het kaartje waarin die als partner staat
+        var boven = 0;
+        window.FAMILIE.forEach(function (pt) {
+            if (pt.partnerVan == null) return;
+            var a = boom.perId.get(pt.id), b = boom.perId.get(pt.partnerVan);
+            if (!a || !b || !a.p || !b.p) return;
+            var x1 = a.x + OV.w / 2, y1 = a.y, x2 = b.x + OV.w / 2, y2 = b.y;
+            var top = Math.min(y1, y2) - 40 - Math.min(220, Math.abs(x2 - x1) * 0.12);
+            boven = Math.max(boven, -top);
+            var lijn = svg("path", { d: "M" + x1 + " " + y1 + "C" + x1 + " " + top + " " + x2 + " " + top + " " + x2 + " " + y2, class: "fb-ov-lijn fb-ov-lijn--huwelijk" });
+            lijn.appendChild(svg("title", null, volledigeNaam(pt) + " ⚭ " + volledigeNaam(b.p) + " (zelfde persoon, twee keer in het overzicht)"));
+            huwelijken.appendChild(lijn);
+        });
+        if (boven) {
+            boven += 12;
+            binnen.setAttribute("transform", "translate(0," + boven + ")");
+            ov.hoogte += boven;
+        }
 
         (function teken(n) {
             if (n.virtueel) { n.kids.forEach(teken); return; }
