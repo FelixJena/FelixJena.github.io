@@ -177,7 +177,7 @@ body.page-familie main.fb {
 /* ---------- hoofdlayout ---------- */
 .fb-body {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 420px;
+    grid-template-columns: minmax(0, 1fr) 500px;
     gap: 1.5rem;
     max-width: 1240px;
     margin: 0 auto;
@@ -596,7 +596,7 @@ body.page-familie main.fb {
 .fb-bron--licht:hover { background: var(--fb-surface); }
 
 /* ---------- kleinere schermen ---------- */
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
     .fb-body { grid-template-columns: 1fr; }
     .fb-detail { position: static; }
 }
