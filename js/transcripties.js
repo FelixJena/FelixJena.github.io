@@ -533,6 +533,29 @@
                 "Vlayen · Joannes · 1 April 1817"
             ],
             noot: "Alfabetische tafel van de overlijdensakten van tien jaar; alleen de regel over Joannes Vlayen is uitgeschreven. De tafel geeft de datum van de akte (1 april 1817), niet de dag van het overlijden (31 maart)."
+        },
+
+        /* ---------- Waanrode, parochieregisters ---------- */
+        "3:1:3Q9M-CSL6-5S8J-G": {
+            kop: "Begrafenis Helena Gypen, Waanrode 1800",
+            taal: "Latijn",
+            tekst: [
+                "1800",
+                "[…]",
+                "Anno 1800 quinta martii obiit Helena Gypen, uxor Joannis Vlaeyen."
+            ],
+            vertaling: "In het jaar 1800, op 5 maart, overleed Helena Gypen, echtgenote van Joannes Vlaeyen.",
+            noot: "Begraafregister van de parochie Waanrode, p. 370. Op dezelfde bladzijde staan onder het jaartal 1800 eerst twee andere overlijdens (7 en 24 februari); alleen de regel over Helena Gypen is uitgeschreven. De pastoor noteert alleen de dag van het overlijden, niet die van de begrafenis."
+        },
+        "3:1:3Q9M-CSL6-5S8T-6": {
+            kop: "Twee huwelijken, Waanrode oktober 1795",
+            taal: "Latijn",
+            tekst: [
+                "Anno 1795 decima tertia octobris, praemissis tribus proclamationibus, contraxerunt matrimonium Petrus Beelen ex Budingen et Anna Gertrudis Vlaeyen Halensis, coram me infrascripto pastore et testibus Henrico van Thienen et Henrico Vlaeyen ex Waenrode. L. Broquet (?), pastor.",
+                "Anno 1795 vigesima septima octobris, praemissis tribus proclamationibus, contraxerunt matrimonium Henricus Vlaeyen Halensis et Maria Catharina Schodts de Waenrode, vidua Josephi vanden Bosch, coram me infrascripto pastore et testibus Henrico Ners (?) et Simone Vlaeyen. L. Broquet (?), pastor."
+            ],
+            vertaling: "13 oktober 1795: na drie afkondigingen sloten Petrus Beelen uit Budingen en Anna Gertrudis Vlaeyen uit Halen een huwelijk, ten overstaan van mij, ondergetekende pastoor, en van de getuigen Henricus van Thienen en Henricus Vlaeyen uit Waanrode. — 27 oktober 1795: na drie afkondigingen sloten Henricus Vlaeyen uit Halen en Maria Catharina Schodts uit Waanrode, weduwe van Josephus vanden Bosch, een huwelijk, ten overstaan van mij, ondergetekende pastoor, en van de getuigen Henricus Ners (?) en Simon Vlaeyen.",
+            noot: "Huwelijksregister van de parochie Waanrode, p. 273 (linkerbladzijde, derde en vierde akte). De naam van de pastoor en die van de getuige Ners zijn niet zeker gelezen. De familienaam van de bruid in de tweede akte lees ik als “Schodts”."
         }
     };
     window.TRANSCRIPTIES = T;
