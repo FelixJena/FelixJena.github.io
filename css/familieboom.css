@@ -309,6 +309,21 @@ body.page-familie main.fb {
     color: var(--fb-ink);
 }
 
+/* bloed van Felix: druppel als badge op de bovenrand */
+.fb-card__bloed {
+    position: absolute;
+    top: -0.75rem;
+    right: 0.6rem;
+    width: 0.95rem;
+    height: 1.15rem;
+    fill: #c0392b;
+    stroke: #fff;
+    stroke-width: 1.4px;
+    paint-order: stroke;
+    overflow: visible;
+}
+.fb-card--bloed:not(.fb-card--focus) { background: #fbecea; }
+.fb-card--focus .fb-card__bloed { width: 1.1rem; height: 1.3rem; top: -0.85rem; }
 .fb-card--aangetrouwd {
     border-top-style: dashed;
     background: #fbfaf7;
@@ -695,6 +710,8 @@ body.page-familie main.fb {
 .fb-ov-lijn--pad { stroke: var(--fb-accent); stroke-width: 3; }
 .fb-ov-lijn--pad.fb-ov-lijn--onzeker { stroke-dasharray: 8 6; }
 .fb-ov-huw { stroke: #6b6457; stroke-width: 2.5; }
+.fb-ov-band { fill: rgba(107, 100, 87, 0.06); }
+.fb-ov-jaar { font-family: var(--font-display); font-size: 20px; font-weight: 600; fill: #a39a88; }
 
 .fb-ov-kaart { cursor: pointer; }
 .fb-ov-kaart__vlak {
