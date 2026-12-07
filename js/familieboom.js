@@ -518,6 +518,10 @@
 
     // Families voor de keuzelijst. Stamvaders (personen zonder ouders) die buiten het bloed van Felix
     // gemeenschappelijke nakomelingen hebben, horen bij dezelfde familie (bv. Putseys en Verstappen).
+    // Families die ook samen horen hoewel ze pas in het bloed van Felix samenkomen (stamvader-ids):
+    // Putseys (en Verstappen) en Vonckx (en Delvoie, Vanderveeren) komen samen bij Karine Verstappen.
+    // (volgorde = volgorde van de namen in de keuzelijst)
+    var FAMILIES_SAMEN = [[7300, 7159, 7203, 7144]];
     var ovFamilies = null;
     function ovFamilieLijst() {
         if (ovFamilies) return ovFamilies;
@@ -540,6 +544,12 @@
                 if (vind(i) !== vind(j) && overlapt(wortels[i].nak, wortels[j].nak)) baas[vind(i)] = vind(j);
             }
         }
+        var voorrang = [];   // namen van de handmatig samengevoegde families komen eerst in het label
+        FAMILIES_SAMEN.forEach(function (ids) {
+            var idx = ids.map(function (id) { return wortels.findIndex(function (w) { return w.p.id === id; }); })
+                .filter(function (i) { return i >= 0; });
+            idx.forEach(function (i) { baas[vind(i)] = vind(idx[0]); voorrang.push(wortels[i].p.naam); });
+        });
         var perGroep = new Map();
         wortels.forEach(function (w, i) { push(perGroep, vind(i), w); });
         ovFamilies = Array.from(perGroep.values()).map(function (ws) {
@@ -558,10 +568,11 @@
                 var f = byId.get(STAMVADER);
                 label = volledigeNaam(f) + (levensjaren(f) ? " (" + levensjaren(f) + ")" : "");
             } else {
-                var namen = [];
+                var namen = voorrang.filter(function (n) { return ws.some(function (w) { return w.p.naam === n; }); });
                 ws.forEach(function (w) { if (namen.indexOf(w.p.naam) < 0) namen.push(w.p.naam); });
+                var max = 4;
                 label = namen.length === 1 ? volledigeNaam(ws[0].p) + (levensjaren(ws[0].p) ? " (" + levensjaren(ws[0].p) + ")" : "")
-                    : namen.slice(0, 3).join(" – ") + (namen.length > 3 ? " e.a." : "");
+                    : namen.slice(0, max).join(" – ") + (namen.length > max ? " e.a." : "");
             }
             return {
                 sleutel: ws[0].p.id, label: label, personen: personen, aantal: nakomelingen.size, felix: felix,
