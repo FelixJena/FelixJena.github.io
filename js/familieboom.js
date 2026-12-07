@@ -825,15 +825,19 @@
     }
 
     var ovCache = new Map();
-    function toonOverzicht(id, alles) {
+    // opties.fam: deze familie tonen (sleutel); opties.behoud: zoom en positie niet wijzigen
+    function toonOverzicht(id, alles, opties) {
+        opties = opties || {};
         var p = byId.get(id) || byId.get(STAMVADER);
         var families = ovFamilieLijst(), fam = null;
         if (!alles) {
             var w = ovWortel(p);
-            fam = families.filter(function (f) { return w && f.wortelIds.has(w.id); })[0] || null;
+            fam = families.filter(function (f) { return opties.fam != null ? f.sleutel === opties.fam : w && f.wortelIds.has(w.id); })[0] || null;
             if (!fam) alles = true;
         }
         ov.doel = p;
+        ov.alles = alles;
+        ov.fam = alles ? null : fam.sleutel;
         var keuze = $("fb-ov-wortel");
         if (!keuze.options.length) {
             var geen = el("option", null, "Geen – iedereen tonen");
@@ -903,9 +907,19 @@
             ? graaf.aantal + " personen, elk één keer"
             : graaf.aantal + " personen: de nakomelingen van " + fam.label + " en hun partners") +
             "; man en vrouw staan naast elkaar. " + bloed + " van hen zijn bloedverwanten van Felix Jena (rode druppel)." +
-            " Sleep om te verschuiven, scrol of gebruik + en − om te zoomen; klik op een persoon om die in de boom te openen.";
-        // start: alles tonen (de gekozen persoon blijft gemarkeerd)
-        ovPassend();
+            " Sleep om te verschuiven, scrol of gebruik + en − om te zoomen. Klik op een persoon om de voorouders te tonen;" +
+            " klik nog eens om die persoon in de boom te openen. Gekozen: " + volledigeNaam(p) + ".";
+        if (opties.behoud) ovToepassen();
+        else ovPassend();   // start: alles tonen (de gekozen persoon blijft gemarkeerd)
+    }
+
+    // Eerste klik op een kaartje: voorouders van die persoon tonen; tweede klik: openen in de boom
+    function ovKies(id) {
+        if (ov.doel && ov.doel.id === id) { ga(id); return; }
+        toonOverzicht(id, ov.alles, { fam: ov.fam, behoud: true });
+        history.replaceState(null, "", "#o" + (ov.alles ? "a" : "") + id);
+        var k = ov.svg && ov.svg.querySelector('.fb-ov-kaart[data-id="' + id + '"]');
+        if (k && k.focus) k.focus({ preventScroll: true });
     }
 
     function ovKaart(p, x, y, opPad, isDoel) {
@@ -979,7 +993,7 @@
             d.classList.remove("is-slepen");
             if (!was.bewogen && e.type === "pointerup") {
                 var k = e.target.closest && e.target.closest(".fb-ov-kaart[data-id]");
-                if (k) ga(Number(k.getAttribute("data-id")));
+                if (k) ovKies(Number(k.getAttribute("data-id")));
             }
         }
         d.addEventListener("pointerup", stop);
@@ -991,7 +1005,7 @@
         }, { passive: false });
         d.addEventListener("keydown", function (e) {
             var k = e.target.closest && e.target.closest(".fb-ov-kaart[data-id]");
-            if (k && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); ga(Number(k.getAttribute("data-id"))); return; }
+            if (k && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); ovKies(Number(k.getAttribute("data-id"))); return; }
             var stap = 60;
             if (e.key === "+" || e.key === "=") ovZoom(1.2);
             else if (e.key === "-") ovZoom(1 / 1.2);
