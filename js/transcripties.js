@@ -213,21 +213,21 @@
             noot: "Doopregister 1744 en volgende, blad 10, onderaan de linkerbladzijde. Alleen deze akte is uitgeschreven. Franciscus Lambrechts was getrouwd met Christina Vlayen, Joanna Simps met Franciscus Vlayen; dat maakt het waarschijnlijk dat vader Petrus de zoon van Henricus Vlayen en Christina Clercx was (gedoopt 1717)."
         },
         "3:1:3Q9M-CS1Y-PCLJ": {
-            kop: "Doop Maria Elisabeth, Halen 3 december 1746",
+            kop: "Doop Maria Elisabeth, Halen 1 december 1746",
             taal: "Latijn",
             tekst: [
-                "3 Xbris. Baptizata est Maria Elisabetha Vlaijen, filia Francisci et Elisabethae Clemens conjugum. Susceptores sunt Petrus Vlaijen et Maria Catharina Vleminx."
+                "j: Xbris. Baptizata est Maria Elisabetha Vlaijen, filia Francisci et Elisabethae Clemens conjugum. Susceptores sunt Petrus Vlaijen et Maria Catharina Vleminx."
             ],
-            vertaling: "3 december. Gedoopt werd Maria Elisabeth Vlaijen, dochter van Franciscus en Elisabeth Clemens, echtelieden. Peter en meter: Petrus Vlaijen en Maria Catharina Vleminx.",
+            vertaling: "1 december. Gedoopt werd Maria Elisabeth Vlaijen, dochter van Franciscus en Elisabeth Clemens, echtelieden. Peter en meter: Petrus Vlaijen en Maria Catharina Vleminx.",
             noot: "Doopregister 1744 en volgende, blad 11, rechterbladzijde. Alleen deze akte is uitgeschreven. Op de linkerbladzijde staat ook de doop van Anna Maria, dochter van Jan Vlaeyen en Catharina Neutiens (oktober 1746; peter Joannes Alaerts, meter Anna Maria Neutiens)."
         },
         "3:1:3Q9M-CS1Y-PZ7V": {
-            kop: "Doop Maria Catharina, Halen 1 juli 1750",
+            kop: "Doop Maria Catharina, Halen 2 juli 1750",
             taal: "Latijn",
             tekst: [
-                "1 Julij baptizata est Maria Catharina, filia Petri Vlaeyen et Valentinae Benignae Mariae Steeghmans conjugum. Susceptores sunt Maria Catharina Vlaeyen et Henricus Steeghmans."
+                "2 Julij baptizata est Maria Catharina, filia Petri Vlaeyen et Valentinae Benignae Mariae Steeghmans conjugum. Susceptores sunt Maria Catharina Vlaeyen et Henricus Steeghmans."
             ],
-            vertaling: "1 juli. Gedoopt werd Maria Catharina, dochter van Petrus Vlaeyen en Valentina Benigna Maria Steeghmans, echtelieden. Peter en meter: Maria Catharina Vlaeyen en Henricus Steeghmans.",
+            vertaling: "2 juli. Gedoopt werd Maria Catharina, dochter van Petrus Vlaeyen en Valentina Benigna Maria Steeghmans, echtelieden. Peter en meter: Maria Catharina Vlaeyen en Henricus Steeghmans.",
             noot: "Doopregister 1744 en volgende, blad 39, onderaan de linkerbladzijde. Alleen deze akte is uitgeschreven. Op de rechterbladzijde is op 22 oktober 1750 een Adrianus Vlaeijen peter, samen met Maria van Laer."
         },
         "3:1:3Q9M-CS1Y-PZQL": {
