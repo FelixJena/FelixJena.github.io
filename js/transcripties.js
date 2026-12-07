@@ -89,12 +89,12 @@
             kop: "Huwelijk Petrus Vlaeyen en Maria Theresia Commers, Webbekom 4 maart 1780",
             taal: "Latijn",
             tekst: [
-                "Anno 1780 octuagesimo, 4 martii, factis tribus proclamationibus praeviis, contraxerunt matrimonium coram me pastore ecclesiae parochialis Sancti Trudonis in Webbecum, cum pleno consensu parentum utriusque partis, Petrus Vlaeyen, operarius, natus Halae 6 octobris anni 1753, nunc habitans in Webbecam, et Maria Theresia Commers, nata in Webbecam 6 aprilis anni 1753, habitans cum matre vidua in Webbecam.",
+                "Anno 1780 octuagesimo, 4 martii, factis tribus proclamationibus praeviis, contraxerunt matrimonium coram me pastore ecclesiae parochialis Sancti Trudonis in Webbecum, cum pleno consensu parentum utraque parte, Petrus Vlaeyen, operarius, natus Halae 6 8bris anni 1753, nunc habitans in Webbecam, et Maria Theresia Commers, nata in Webbecam 6 aprilis anni 1753, habitans cum matre vidua in Webbecam.",
                 "Testes sunt Jacobus Bullekens, barbitonsor, habitans Disthemii, et Henricus Lijsis (?), calcearius, habitans in Webbecam. Subsignaverunt contrahentes signo crucis, utpote non scientes scribere. Haec est + signatura Petri Vlaeyen sponsi. Haec est + signatura Mariae Theresiae Commers sponsae. Subsignavit Jacobus Bullekens testis propria manu: Jacobus Bullekens. Haec est + signatura Henrici Lijsis (?) testis non scientis scribere.",
                 "Quod attestor, M. Eggen, pastor et parochus."
             ],
             vertaling: "In het jaar 1780, op 4 maart, na drie voorafgaande afkondigingen, zijn voor mij, pastoor van de parochiekerk van Sint-Truiden in Webbekom, met volle toestemming van de ouders van beide kanten, in het huwelijk getreden: Petrus Vlaeyen, arbeider, geboren in Halen op 6 oktober 1753, nu wonend in Webbekom, en Maria Theresia Commers, geboren in Webbekom op 6 april 1753, wonend bij haar moeder, weduwe, in Webbekom. Getuigen zijn Jacobus Bullekens, barbier in Diest, en Henricus Lijsis (?), schoenmaker in Webbekom. Bruid en bruidegom tekenden met een kruisje, omdat ze niet konden schrijven; de barbier tekende zelf. Dat getuig ik, M. Eggen, pastoor.",
-            noot: "Namen met (?) zijn niet zeker te lezen."
+            noot: "“8bris” is oktober. Onder de akte staat “utriusque” als verbetering van “utraque parte”. Namen met (?) zijn niet zeker te lezen."
         },
         "3:1:3Q9M-CS17-5QJS-X": {
             kop: "Doop Anna Regina, Webbekom 17 mei 1780",
@@ -188,11 +188,11 @@
             taal: "Latijn",
             tekst: [
                 "1738. Baptizatus est Joannes Franciscus, filius Francisci Vlayen et Elisabethae Clemens conjugum. Susceptores Franciscus Vlayen et Anna Maria Vlayen.",
-                "9 8bris. Baptizatus est Henricus, filius Francisci Vlayen et Joannae Simps conjugum. Susceptores Petrus Vlayen et Elizabeth Vlayen.",
+                "9 8bris. Baptizatus est Henricus, filius Francisci Vlayen et Joannae Kimps conjugum. Susceptores Petrus Vlayen et Elizabeth Vlayen.",
                 "17 8bris. Baptizata est Maria Catharina, filia Joannis Vlayen et Catharinae Neutjens conjugum. Susceptores Bartholomeus Neutjens et Maria Catharina Vlayen."
             ],
-            vertaling: "1738. Gedoopt werd Jan Franciscus, zoon van Franciscus Vlayen en Elisabeth Clemens, echtelieden; peter en meter Franciscus Vlayen en Anna Maria Vlayen. – 9 oktober. Gedoopt werd Henricus, zoon van Franciscus Vlayen en Joanna Simps, echtelieden; peter en meter Petrus Vlayen en Elizabeth Vlayen. – 17 oktober. Gedoopt werd Maria Catharina, dochter van Jan Vlayen en Catharina Neutjens, echtelieden; peter en meter Bartholomeus Neutjens en Maria Catharina Vlayen.",
-            noot: "Doopregister, bladen 252–253. Alleen deze drie akten zijn uitgeschreven. De eerste staat bovenaan het jaar 1738 op de linkerbladzijde; de dag staat in de kantlijn en is niet mee uitgeschreven. Er zijn in deze jaren twee getrouwde Franciscus Vlayens in Halen: Jan Franciscus (1709), zoon van Franciscus en Margareta Roets, met Elisabeth Clemens, en vermoedelijk Jan Franciscus (1710), zoon van Henricus en Christina Clercx, met Joanna Simps. Dat de tweede een zoon Henricus noemde, past bij die afstamming."
+            vertaling: "1738. Gedoopt werd Jan Franciscus, zoon van Franciscus Vlayen en Elisabeth Clemens, echtelieden; peter en meter Franciscus Vlayen en Anna Maria Vlayen. – 9 oktober. Gedoopt werd Henricus, zoon van Franciscus Vlayen en Joanna Kimps, echtelieden; peter en meter Petrus Vlayen en Elizabeth Vlayen. – 17 oktober. Gedoopt werd Maria Catharina, dochter van Jan Vlayen en Catharina Neutjens, echtelieden; peter en meter Bartholomeus Neutjens en Maria Catharina Vlayen.",
+            noot: "Doopregister, bladen 252–253. Alleen deze drie akten zijn uitgeschreven. De eerste staat bovenaan het jaar 1738 op de linkerbladzijde; de dag staat in de kantlijn en is niet mee uitgeschreven. Er zijn in deze jaren twee getrouwde Franciscus Vlayens in Halen: Jan Franciscus (1709), zoon van Franciscus en Margareta Roets, met Elisabeth Clemens, en vermoedelijk Jan Franciscus (1710), zoon van Henricus en Christina Clercx, met Joanna Kimps. Dat de tweede een zoon Henricus noemde, past bij die afstamming."
         },
         "3:1:3Q9M-CS1Y-VQXY-Q": {
             kop: "Doop Anna Maria, Halen 24 februari 1743",
@@ -207,10 +207,10 @@
             kop: "Doop Petrus Franciscus, Halen 31 mei 1746",
             taal: "Latijn",
             tekst: [
-                "31 Maij. Baptizatus est Petrus Franciscus, filius Petri Vlayen et Barbarae Van der Meulen conjugum. Susceptores sunt Franciscus Lambrecht et Joanna Simps."
+                "31 Maij. Baptizatus est Petrus Franciscus, filius Petri Vlayen et Barbarae Van der Meilen conjugum. Susceptores sunt Franciscus Lambrecht et Joanna Kimps."
             ],
-            vertaling: "31 mei. Gedoopt werd Petrus Franciscus, zoon van Petrus Vlayen en Barbara Van der Meulen, echtelieden. Peter en meter: Franciscus Lambrecht en Joanna Simps.",
-            noot: "Doopregister 1744 en volgende, blad 10, onderaan de linkerbladzijde. Alleen deze akte is uitgeschreven. Franciscus Lambrechts was getrouwd met Christina Vlayen, Joanna Simps met Franciscus Vlayen; dat maakt het waarschijnlijk dat vader Petrus de zoon van Henricus Vlayen en Christina Clercx was (gedoopt 1717)."
+            vertaling: "31 mei. Gedoopt werd Petrus Franciscus, zoon van Petrus Vlayen en Barbara Van der Meilen, echtelieden. Peter en meter: Franciscus Lambrecht en Joanna Kimps.",
+            noot: "Doopregister 1744 en volgende, blad 10, onderaan de linkerbladzijde. Alleen deze akte is uitgeschreven. Franciscus Lambrechts was getrouwd met Christina Vlayen, Joanna Kimps met Franciscus Vlayen; dat maakt het waarschijnlijk dat vader Petrus de zoon van Henricus Vlayen en Christina Clercx was (gedoopt 1717)."
         },
         "3:1:3Q9M-CS1Y-PCLJ": {
             kop: "Doop Maria Elisabeth, Halen 1 december 1746",
@@ -243,11 +243,11 @@
             kop: "Dopen Vlaeyen, Halen november 1752",
             taal: "Latijn",
             tekst: [
-                "23 Novembris baptizata est Elisabetha, filia Petri Vlaeyen et Benignae Valentinae Steegmans conjugum. Susceperunt Gisbertus Vaes et Elisabetha Vlaeijen.",
-                "26 Novembris baptizatus est Joannes Franciscus, filius Joannis Vlaeyen et Mariae Smekens conjugum. Susceptores Joannes Franciscus Loyx et Maria Catharina Hendrickx (?)."
+                "23 Novembris baptizata est Elisabetha, filia Petri Vlaeijen et Valentinae Benignae Mariae Steegmans conjugum. Susceperunt Gisbertus Vaes et Elisabetha Vlaeijen.",
+                "26 Novembris baptizatus est Joannes Franciscus, filius Joannis Vlaeyen et Mariae Smekens conjugum. Susceptores Joannes Franciscus Loyx et Maria Catharina Hendricx."
             ],
-            vertaling: "23 november. Gedoopt werd Elisabeth, dochter van Petrus Vlaeyen en Benigna Valentina Steegmans, echtelieden; peter en meter Gisbertus Vaes en Elisabeth Vlaeijen. – 26 november. Gedoopt werd Jan Franciscus, zoon van Jan Vlaeyen en Maria Smekens, echtelieden; peter en meter Jan Franciscus Loyx en Maria Catharina Hendrickx (?).",
-            noot: "Doopregister 1744 en volgende, bladen 57–58. Alleen deze twee akten zijn uitgeschreven. De familienaam van de meter in de tweede akte is niet zeker te lezen."
+            vertaling: "23 november. Gedoopt werd Elisabeth, dochter van Petrus Vlaeijen en Valentina Benigna Maria Steegmans, echtelieden; peter en meter Gisbertus Vaes en Elisabeth Vlaeijen. – 26 november. Gedoopt werd Jan Franciscus, zoon van Jan Vlaeyen en Maria Smekens, echtelieden; peter en meter Jan Franciscus Loyx en Maria Catharina Hendricx.",
+            noot: "Doopregister 1744 en volgende, bladen 57–58. Alleen deze twee akten zijn uitgeschreven. “Valentinae” staat er boven de regel bijgeschreven; daaronder is een eerste “valentinae” doorgehaald."
         },
         "3:1:3Q9M-CS1Y-PCKD": {
             kop: "Doop Maria Benigna, Halen 5 maart 1755",
@@ -325,7 +325,7 @@
                 "6 octobris baptizatus est Petrus, filius Petri Vlaeijen et Mariae Elisabethae Saels conjugum. Susceperunt Petrus Bollekens et Anna Maria Vlaeijen."
             ],
             vertaling: "Op 6 oktober werd gedoopt Petrus, zoon van Petrus Vlaeijen en Maria Elisabeth Saels, echtelieden. Peter en meter waren Petrus Bollekens en Anna Maria Vlaeijen.",
-            noot: "Deze doopdatum staat ook in de huwelijksakte van 1780 in Webbekom: “natus Halae 6 octobris anni 1753”."
+            noot: "Deze doopdatum staat ook in de huwelijksakte van 1780 in Webbekom: “natus Halae 6 8bris anni 1753”."
         },
 
         /* ---------- Assent, overlijdensakten (de link op de site wijst naar het indexrecord 1:1:...); Sint-Joris-Weert 1889; klappers Halen en Herk-de-Stad ---------- */
@@ -364,7 +364,7 @@
             taal: "Nederlands",
             tekst: [
                 "Huwelijksakt n° 6.",
-                "Ten jare duizend acht honderd negen en tachtig, den dertienden der maand Julie, zijn te St Joris-Weert, door het huwelijk vereenigd: Augustinus Peeters, geboren te Meldert den vijfden der maand November duizend acht honderd een en zestig, zoon van Albertus Peeters en van Veronica Proti (?);",
+                "Ten jare duizend acht honderd negen en tachtig, den dertienden der maand Julie, zijn te St Joris-Weert, door het huwelijk vereenigd: Augustinus Peeters, geboren te Meldert den vijfden der maand November duizend acht honderd een en zestig, zoon van Albertus Peeters en van Veronica Proti;",
                 "En Joanna Jena, geboren te St Joris-Weert, dochter van Albertus en van Maria Theresia Delmé.",
                 "Oorsprong der inlichtingen: Kerkregister.",
                 "De tegenwoordige akt is in dubbel hersteld door ons ondergeteekende, de Ambtenaar van den Burgerlijken Stand. (handtekening)"
@@ -620,10 +620,10 @@
             taal: "Nederlands",
             tekst: [
                 "Acte de décès.",
-                "In het jaer agthien hondert seventhien, den eersten dag van de maend April, zijn voor ons maire en officier van den civilen staet van de gemeijnte van Waenrode, provincie van Zuijd Brabant, canton ende municipaliteijt van Diest, gecompareert Franciscus van Bets ende Mattheus Nullens, beijde gebueren van den overleden, welcke comparanten ons hebben verklaert dat Joannes Vlaeyen, oud vyf en seventig jaeren, man van Elisabeth Vreijn (?), geboortig van Halen, woonende tot Waenrode in de Uij-straet, overleden is den een en dertigsten van de maend meert ontrent midder nagt in zijn huijs; en de verklaerders hebben deezen acte gesaementlijk met ons geteekent, naer dat den selven hun was voorgeleezen.",
+                "In het jaer agthien hondert zeventhien, den eersten dag van de maend April, zijn voor ons maire en officier van den civilen staet van de gemeijnte van Waenrode, provincie van Zuijd Brabant, canton ende municipaliteijt van Diest, gecompareert Franciscus van Bets ende Mattheus Nullens, beijde gebueren van den overleden, welcke comparanten ons hebben verklaert dat Joannes Vlaeijen, oud vijf en zeventig jaeren, man van Elisabeth Vreijn (?), geboortig van Halen, woonende tot Waenrode in de Uij-straet, overleden is den een en dertigsten van de maend meert ontrent midder nagt in zijn huijs; en de verklaerders hebben deezen acte gesaementlijk met ons geteekent, naer dat den selven hun was voorgeleezen.",
                 "(Signé) Nullens, J. van Bets, J. E. van der Velpen (?), maire. Pour copie conforme, l’officier de l’état civil (handtekening)."
             ],
-            noot: "Voorgedrukt Frans opschrift (“Acte de décès”), de akte zelf in het Nederlands. Dit is de eensluidende kopie in het dubbele register. De akte is opgemaakt op 1 april 1817; Joannes overleed op 31 maart rond middernacht. De straat is de Uitstraat: dezelfde hand schrijft in de akte direct hierna (Petrus Beelen) “Uystraet”, met dezelfde lus-U. De familienaam van zijn vrouw is niet zeker (Vreijn of Breijn)."
+            noot: "Voorgedrukt Frans opschrift (“Acte de décès”), de akte zelf in het Nederlands. Dit is de eensluidende kopie in het dubbele register. De akte is opgemaakt op 1 april 1817; Joannes overleed op 31 maart rond middernacht. De straat is de Uitstraat: dezelfde hand schrijft in de akte direct hierna (Petrus Beelen) “Uystraet”, met dezelfde lus-U; op het eerste gezicht leest het als “blij-straet”. De familienaam van zijn vrouw is niet zeker (Vreijn of Breijn)."
         },
         "3:1:9Q97-YMB8-Y6W": {
             kop: "Overlijdensakte Pierre Mertens, Waanrode jaar XIII (1805)",
