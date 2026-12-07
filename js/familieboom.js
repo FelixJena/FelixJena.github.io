@@ -454,11 +454,13 @@
         return item;
     }
 
-    // ---------- overzicht: de volledige afstammingsboom, versleepbaar en zoombaar ----------
+    // ---------- overzicht: de stamboom als één netwerk, versleepbaar en zoombaar ----------
+    // Iedereen staat er één keer in. Man en vrouw staan naast elkaar; hun kinderen hangen onder het paar.
+    // Wie via een huwelijk binnenkomt, brengt zijn of haar voorouders mee: zo komen families samen.
     // Bewezen ouder-kindlijnen zijn doorlopend; onzekere (oudersOnzeker, onzekereVoorouder) gestreept.
     var SVGNS = "http://www.w3.org/2000/svg";
-    var OV = { w: 196, h: 64, gx: 20, gy: 64 };
-    var ov = { wortel: null, doel: null, k: 1, x: 0, y: 0, breedte: 0, hoogte: 0, svg: null, g: null };
+    var OV = { w: 184, h: 52, gp: 18, gx: 28, gy: 76 };
+    var ov = { doel: null, k: 1, x: 0, y: 0, breedte: 0, hoogte: 0, svg: null, g: null };
     var onzekerVan = new Map();   // voorouder-id -> [persoon met onzekereVoorouder]
     window.FAMILIE.forEach(function (p) { if (p.onzekereVoorouder != null) push(onzekerVan, p.onzekereVoorouder, p); });
 
@@ -486,184 +488,388 @@
         }
         return cur;
     }
-    // Kinderen van p én van de partners die in p's kaartje staan
-    function ovKinderen(p) {
-        var m = new Map();
-        kinderen(p).forEach(function (k) { m.set(k.id, k); });
-        partners(p).forEach(function (pt) {
-            if (pt && pt.partnerVan === p.id) kinderen(pt).forEach(function (k) { m.set(k.id, k); });
-        });
-        return Array.from(m.values()).sort(function (a, b) {
-            return (jaar(a.geboren) || "9999").localeCompare(jaar(b.geboren) || "9999");
-        });
+    // p zelf en al zijn of haar nakomelingen (ook via een onzekere voorouder)
+    function nakomelingenVan(id) {
+        var s = new Set(), stack = [id];
+        while (stack.length) {
+            var x = stack.pop();
+            if (s.has(x)) continue;
+            s.add(x);
+            (kinderenVan.get(x) || []).forEach(function (k) { stack.push(k.id); });
+            (onzekerVan.get(x) || []).forEach(function (k) { stack.push(k.id); });
+        }
+        return s;
     }
-    function ovBouw(wortel) {
-        var gezien = new Set(), teller = 0, perId = new Map();
-        function knoop(p, diepte, onzeker) {
-            gezien.add(p.id);
-            var n = { p: p, diepte: diepte, onzeker: onzeker, kids: [] };
-            perId.set(p.id, n);
-            ovKinderen(p).forEach(function (k) {
-                if (gezien.has(k.id)) return;
-                n.kids.push(knoop(k, diepte + 1, !!k.oudersOnzeker));
-            });
-            (onzekerVan.get(p.id) || []).forEach(function (k) {
-                if (gezien.has(k.id)) return;
-                // ontbrekende schakels tussen voorouder en persoon
-                var stappen = Math.max(1, k.onzekereGeneraties || 1), ouder = n;
-                for (var i = 1; i < stappen; i++) {
-                    var ph = { p: null, sleutel: "q" + (teller++), diepte: diepte + i, onzeker: true, kids: [] };
-                    ouder.kids.push(ph);
-                    ouder = ph;
-                }
-                ouder.kids.push(knoop(k, diepte + stappen, true));
-            });
-            return n;
+    // het bloed van Felix: hijzelf en al zijn nakomelingen
+    var felixBloed = nakomelingenVan(STAMVADER);
+
+    // p en al zijn of haar voorouders
+    function voorouderSet(p) {
+        var s = new Set(), stack = [p];
+        while (stack.length) {
+            var x = stack.pop();
+            if (!x || s.has(x.id)) continue;
+            s.add(x.id);
+            ouders(x).forEach(function (o) { stack.push(o); });
+            if (x.onzekereVoorouder != null) stack.push(byId.get(x.onzekereVoorouder));
         }
-        // één wortel, of een lijst wortels (iedereen): dan hangen de bomen onder een onzichtbare knoop
-        var wortelKnoop;
-        if (Array.isArray(wortel)) {
-            wortelKnoop = { p: null, virtueel: true, diepte: -1, kids: [] };
-            wortel.forEach(function (w) { if (!gezien.has(w.id)) wortelKnoop.kids.push(knoop(w, 0, false)); });
-        } else wortelKnoop = knoop(wortel, 0, false);
-        // indeling: bladeren naast elkaar, ouders gecentreerd boven hun kinderen
-        var volgende = 0, maxDiepte = 0;
-        function plaats(n) {
-            maxDiepte = Math.max(maxDiepte, n.diepte);
-            if (!n.kids.length) { n.x = volgende; volgende += OV.w + OV.gx; }
-            else {
-                n.kids.forEach(plaats);
-                n.x = (n.kids[0].x + n.kids[n.kids.length - 1].x) / 2;
-            }
-            n.y = n.diepte * (OV.h + OV.gy);
-        }
-        if (wortelKnoop.virtueel) {
-            // aparte families met extra ruimte ertussen
-            wortelKnoop.kids.forEach(function (k, i) { if (i) volgende += OV.w / 2; plaats(k); });
-        } else plaats(wortelKnoop);
-        return { wortel: wortelKnoop, perId: perId, breedte: volgende - OV.gx, hoogte: (maxDiepte + 1) * (OV.h + OV.gy) - OV.gy, aantal: gezien.size };
+        return s;
     }
 
-    // alle wortels met het aantal personen in hun boom; Felix eerst, daarna de grootste families
-    function ovAlleWortels() {
-        var tel = new Map();
+    // Families voor de keuzelijst. Stamvaders (personen zonder ouders) die buiten het bloed van Felix
+    // gemeenschappelijke nakomelingen hebben, horen bij dezelfde familie (bv. Putseys en Verstappen).
+    var ovFamilies = null;
+    function ovFamilieLijst() {
+        if (ovFamilies) return ovFamilies;
+        var wortels = [];
         window.FAMILIE.forEach(function (p) {
-            if (isPartner(p) && !p.ouders && p.onzekereVoorouder == null) return;
-            var w = ovWortel(p);
-            if (w) tel.set(w.id, (tel.get(w.id) || 0) + 1);
+            if ((p.ouders && p.ouders.length) || p.onzekereVoorouder != null) return;
+            if (isPartner(p)) return;   // partner zonder eigen ouders: staat naast de echtgeno(o)t(e)
+            wortels.push({ p: p, nak: nakomelingenVan(p.id) });
         });
-        return Array.from(tel.keys()).sort(function (a, b) {
-            if (a === STAMVADER) return -1;
-            if (b === STAMVADER) return 1;
-            return tel.get(b) - tel.get(a);
-        }).map(function (id) { return { p: byId.get(id), aantal: tel.get(id) }; });
-    }
-    function ovWortels() {
-        return ovAlleWortels().filter(function (w) { return w.aantal >= 5; }).map(function (w) { return w.p; });
+        var baas = wortels.map(function (w, i) { return i; });
+        function vind(i) { while (baas[i] !== i) i = baas[i] = baas[baas[i]]; return i; }
+        function overlapt(a, b) {
+            var klein = a.size < b.size ? a : b, groot = klein === a ? b : a, ja = false;
+            klein.forEach(function (x) { if (!ja && !felixBloed.has(x) && groot.has(x)) ja = true; });
+            return ja;
+        }
+        for (var i = 0; i < wortels.length; i++) {
+            for (var j = i + 1; j < wortels.length; j++) {
+                if (wortels[i].p.id === STAMVADER || wortels[j].p.id === STAMVADER) continue;
+                if (vind(i) !== vind(j) && overlapt(wortels[i].nak, wortels[j].nak)) baas[vind(i)] = vind(j);
+            }
+        }
+        var perGroep = new Map();
+        wortels.forEach(function (w, i) { push(perGroep, vind(i), w); });
+        ovFamilies = Array.from(perGroep.values()).map(function (ws) {
+            ws.sort(function (a, b) { return b.nak.size - a.nak.size; });
+            var personen = new Set(), nakomelingen = new Set();
+            ws.forEach(function (w) {
+                w.nak.forEach(function (id) {
+                    nakomelingen.add(id);
+                    personen.add(id);
+                    partners(byId.get(id)).forEach(function (pt) { if (pt) personen.add(pt.id); });
+                });
+            });
+            var felix = ws.some(function (w) { return w.p.id === STAMVADER; });
+            var label;
+            if (felix) {
+                var f = byId.get(STAMVADER);
+                label = volledigeNaam(f) + (levensjaren(f) ? " (" + levensjaren(f) + ")" : "");
+            } else {
+                var namen = [];
+                ws.forEach(function (w) { if (namen.indexOf(w.p.naam) < 0) namen.push(w.p.naam); });
+                label = namen.length === 1 ? volledigeNaam(ws[0].p) + (levensjaren(ws[0].p) ? " (" + levensjaren(ws[0].p) + ")" : "")
+                    : namen.slice(0, 3).join(" – ") + (namen.length > 3 ? " e.a." : "");
+            }
+            return {
+                sleutel: ws[0].p.id, label: label, personen: personen, aantal: nakomelingen.size, felix: felix,
+                wortelIds: new Set(ws.map(function (w) { return w.p.id; }))
+            };
+        }).filter(function (f) { return f.aantal >= 5; }).sort(function (a, b) {
+            if (a.felix !== b.felix) return a.felix ? -1 : 1;
+            return b.aantal - a.aantal;
+        });
+        return ovFamilies;
     }
 
+    // Indeling in lagen (generaties): elk paar is één blok, kinderen een laag lager dan hun ouders.
+    function ovGraaf(ids) {
+        var eenheidVan = new Map(), eenheden = [];
+        function geb(p) { return Number(jaar(p.geboren)) || 9999; }
+
+        // blokken: een persoon met alle partners (ook partners van partners) binnen de selectie
+        ids.forEach(function (id) {
+            if (eenheidVan.has(id)) return;
+            var groep = [], gezien = new Set([id]), rij = [byId.get(id)];
+            while (rij.length) {
+                var x = rij.shift();
+                groep.push(x);
+                partners(x).forEach(function (pt) {
+                    if (pt && ids.has(pt.id) && !gezien.has(pt.id)) { gezien.add(pt.id); rij.push(pt); }
+                });
+            }
+            var anker = groep.filter(function (x) { return !isPartner(x) || !ids.has(x.partnerVan); })[0] || groep[0];
+            var leden;
+            if (groep.length === 2) {
+                // man links, vrouw rechts
+                leden = groep[1].geslacht === "m" && groep[0].geslacht !== "m" ? [groep[1], groep[0]] : [groep[0], groep[1]];
+            } else {
+                leden = [anker];
+                var geplaatst = new Set([anker.id]), wachtrij = [anker], rechts = true;
+                while (wachtrij.length) {
+                    var m = wachtrij.shift();
+                    partners(m).forEach(function (pt) {
+                        if (!pt || !ids.has(pt.id) || geplaatst.has(pt.id)) return;
+                        geplaatst.add(pt.id);
+                        wachtrij.push(pt);
+                        var i = leden.indexOf(m);
+                        if (m === anker) { if (rechts) leden.push(pt); else leden.unshift(pt); rechts = !rechts; }
+                        else if (i === 0) leden.unshift(pt);
+                        else if (i === leden.length - 1) leden.push(pt);
+                        else leden.splice(i + 1, 0, pt);
+                    });
+                }
+            }
+            var e = {
+                leden: leden, laag: 0, x: 0,
+                w: leden.length * OV.w + (leden.length - 1) * OV.gp,
+                geb: Math.min.apply(null, leden.map(geb))
+            };
+            leden.forEach(function (x) { eenheidVan.set(x.id, e); });
+            eenheden.push(e);
+        });
+        function plek(id) { return eenheidVan.get(id).leden.findIndex(function (x) { return x.id === id; }); }
+        function midden(id) { return plek(id) * (OV.w + OV.gp) + OV.w / 2; }
+
+        // ouder-kindlijnen: van het paar (of de ene ouder) naar het kind
+        var randen = [];
+        ids.forEach(function (id) {
+            var c = byId.get(id), naar = eenheidVan.get(id);
+            var ps = ouders(c).filter(function (o) { return ids.has(o.id); }), span = 1, onzeker = !!c.oudersOnzeker;
+            if (!ps.length && c.onzekereVoorouder != null && ids.has(c.onzekereVoorouder)) {
+                ps = [byId.get(c.onzekereVoorouder)];
+                span = Math.max(1, c.onzekereGeneraties || 1);
+                onzeker = true;
+            }
+            if (!ps.length) return;
+            var e0 = eenheidVan.get(ps[0].id);
+            if (ps.length === 2 && eenheidVan.get(ps[1].id) === e0) {
+                if (e0 === naar) return;
+                var i0 = plek(ps[0].id), i1 = plek(ps[1].id);
+                var naast = Math.abs(i0 - i1) === 1;
+                randen.push({
+                    van: e0, vanOff: naast ? Math.max(i0, i1) * (OV.w + OV.gp) - OV.gp / 2 : midden(ps[0].id), paar: naast,
+                    naar: naar, naarOff: midden(id), span: span, onzeker: onzeker, kind: c, ouders: ps
+                });
+            } else ps.forEach(function (o) {
+                var eo = eenheidVan.get(o.id);
+                if (eo === naar) return;
+                randen.push({ van: eo, vanOff: midden(o.id), paar: false, naar: naar, naarOff: midden(id), span: span, onzeker: onzeker, kind: c, ouders: [o] });
+            });
+        });
+
+        // lagen: kinderen minstens één laag onder hun ouders...
+        var guard = 0, veranderd = true;
+        while (veranderd && guard++ < eenheden.length + 5) {
+            veranderd = false;
+            randen.forEach(function (r) {
+                if (r.naar.laag < r.van.laag + r.span) { r.naar.laag = r.van.laag + r.span; veranderd = true; }
+            });
+        }
+        // ...en ouders zo laag mogelijk, net boven hun kinderen (aangetrouwde families schuiven mee)
+        var uit = new Map();
+        randen.forEach(function (r) { push(uit, r.van, r); });
+        eenheden.slice().sort(function (a, b) { return b.laag - a.laag; }).forEach(function (e) {
+            var rs = uit.get(e);
+            if (!rs) return;
+            var m = Math.min.apply(null, rs.map(function (r) { return r.naar.laag - r.span; }));
+            if (m > e.laag) e.laag = m;
+        });
+        var minLaag = Math.min.apply(null, eenheden.map(function (e) { return e.laag; }));
+        eenheden.forEach(function (e) { e.laag -= minLaag; });
+
+        // lijnen over meer dan één laag krijgen tussenpunten, zodat ze tussen de kaartjes door lopen
+        var lagen = [];
+        function zet(n) { (lagen[n.laag] = lagen[n.laag] || []).push(n); }
+        eenheden.forEach(zet);
+        var segmenten = [];
+        randen.forEach(function (r) {
+            var vorige = r.van, vorigeOff = r.vanOff;
+            r.keten = [];
+            for (var l = r.van.laag + 1; l < r.naar.laag; l++) {
+                var d = { dummy: true, laag: l, w: 0, x: 0, geb: r.naar.geb };
+                zet(d);
+                r.keten.push(d);
+                segmenten.push({ a: vorige, aOff: vorigeOff, b: d, bOff: 0 });
+                vorige = d;
+                vorigeOff = 0;
+            }
+            segmenten.push({ a: vorige, aOff: vorigeOff, b: r.naar, bOff: r.naarOff });
+        });
+        for (var l = 0; l < lagen.length; l++) lagen[l] = lagen[l] || [];
+        var boven = new Map(), onder = new Map();
+        segmenten.forEach(function (s) { push(boven, s.b, s); push(onder, s.a, s); });
+
+        // beginvolgorde: diepte-eerst vanaf de oudste blokken, kinderen op geboortejaar
+        var volg = 0, bezocht = new Set();
+        function dfs(n) {
+            if (bezocht.has(n)) return;
+            bezocht.add(n);
+            n.sleutel = volg++;
+            (onder.get(n) || []).slice().sort(function (a, b) { return a.b.geb - b.b.geb; })
+                .forEach(function (s) { dfs(s.b); });
+        }
+        eenheden.filter(function (e) { return !boven.has(e); })
+            .sort(function (a, b) { return a.geb - b.geb; }).forEach(dfs);
+        lagen.forEach(function (laag) { laag.forEach(function (n) { if (!bezocht.has(n)) n.sleutel = volg++; }); });
+
+        function sep(a, b) { return a.dummy && b.dummy ? 10 : (a.dummy || b.dummy ? 18 : OV.gx); }
+        // blokken zo dicht mogelijk bij hun gewenste plaats, in volgorde en zonder overlap
+        function plaats(laag, doel) {
+            var blokken = [];
+            laag.forEach(function (n, i) {
+                var b = { van: i, tot: i, som: doel[i], aantal: 1, lengte: n.w };
+                b.x = b.som;
+                while (blokken.length) {
+                    var v = blokken[blokken.length - 1], s = sep(laag[v.tot], laag[b.van]);
+                    if (v.x + v.lengte + s <= b.x) break;
+                    var schuif = v.lengte + s;
+                    v.som += b.som - b.aantal * schuif;
+                    v.aantal += b.aantal;
+                    v.lengte = schuif + b.lengte;
+                    v.tot = b.tot;
+                    v.x = v.som / v.aantal;
+                    blokken.pop();
+                    b = v;
+                }
+                blokken.push(b);
+            });
+            blokken.forEach(function (b) {
+                var x = b.x;
+                for (var i = b.van; i <= b.tot; i++) {
+                    if (i > b.van) x += laag[i - 1].w + sep(laag[i - 1], laag[i]);
+                    laag[i].x = x;
+                }
+            });
+        }
+        function bary(n, richting) {
+            var ss = (richting === "boven" ? boven : onder).get(n);
+            if (!ss || !ss.length) return null;
+            var t = 0;
+            ss.forEach(function (s) { t += richting === "boven" ? s.a.x + s.aOff - s.bOff : s.b.x + s.bOff - s.aOff; });
+            return t / ss.length;
+        }
+        function herorden(laag, richting) {
+            laag.forEach(function (n, i) { var b = bary(n, richting); n.sleutel = b == null ? n.x : b; n.i = i; });
+            laag.sort(function (a, b) { return a.sleutel - b.sleutel || a.i - b.i; });
+            plaats(laag, laag.map(function (n) { return n.sleutel; }));
+        }
+        lagen.forEach(function (laag) {
+            laag.sort(function (a, b) { return a.sleutel - b.sleutel; });
+            var x = 0;
+            plaats(laag, laag.map(function (n) { var v = x; x += n.w + OV.gx; return v; }));
+        });
+        for (var it = 0; it < 10; it++) {
+            for (l = 1; l < lagen.length; l++) herorden(lagen[l], "boven");
+            for (l = lagen.length - 2; l >= 0; l--) herorden(lagen[l], "onder");
+        }
+        // fijnregeling zonder de volgorde te wijzigen: tussen ouders en kinderen in
+        for (it = 0; it < 8; it++) {
+            lagen.forEach(function (laag) {
+                plaats(laag, laag.map(function (n) {
+                    var a = bary(n, "boven"), b = bary(n, "onder");
+                    return a == null ? (b == null ? n.x : b) : (b == null ? a : (a + b) / 2);
+                }));
+            });
+        }
+        var minX = Infinity, maxX = -Infinity;
+        lagen.forEach(function (laag) { laag.forEach(function (n) { minX = Math.min(minX, n.x); maxX = Math.max(maxX, n.x + n.w); }); });
+        lagen.forEach(function (laag) { laag.forEach(function (n) { n.x -= minX; }); });
+        return {
+            eenheden: eenheden, randen: randen, aantal: ids.size,
+            breedte: maxX - minX, hoogte: lagen.length * (OV.h + OV.gy) - OV.gy
+        };
+    }
+
+    var ovCache = new Map();
     function toonOverzicht(id, alles) {
         var p = byId.get(id) || byId.get(STAMVADER);
-        var wortel = alles ? ovAlleWortels().map(function (w) { return w.p; }) : (ovWortel(p) || byId.get(STAMVADER));
+        var families = ovFamilieLijst(), fam = null;
+        if (!alles) {
+            var w = ovWortel(p);
+            fam = families.filter(function (f) { return w && f.wortelIds.has(w.id); })[0] || null;
+            if (!fam) alles = true;
+        }
         ov.doel = p;
-        ov.alles = !!alles;
         var keuze = $("fb-ov-wortel");
         if (!keuze.options.length) {
             var geen = el("option", null, "Geen – iedereen tonen");
             geen.value = "alle";
             keuze.appendChild(geen);
-            ovWortels().forEach(function (w) {
-                var o = el("option", null, volledigeNaam(w) + (levensjaren(w) ? " (" + levensjaren(w) + ")" : ""));
-                o.value = w.id;
+            families.forEach(function (f) {
+                var o = el("option", null, f.label);
+                o.value = f.sleutel;
                 keuze.appendChild(o);
             });
         }
-        keuze.value = alles ? "alle" : String(wortel.id);
-        var boom = ovBouw(wortel);
-        ov.wortel = wortel;
-        ov.breedte = boom.breedte;
-        ov.hoogte = boom.hoogte;
+        keuze.value = alles ? "alle" : String(fam.sleutel);
+        var sleutel = alles ? "alle" : fam.sleutel;
+        if (!ovCache.has(sleutel)) {
+            var ids = alles ? new Set(window.FAMILIE.map(function (x) { return x.id; })) : fam.personen;
+            ovCache.set(sleutel, ovGraaf(ids));
+        }
+        var graaf = ovCache.get(sleutel);
+        ov.breedte = graaf.breedte;
+        ov.hoogte = graaf.hoogte;
 
-        // het pad van de wortel naar de gekozen persoon
-        var doelKnoop = boom.perId.get(p.id) || (isPartner(p) ? boom.perId.get(p.partnerVan) : null);
-        var pad = new Set();
-        (function zoek(n) {
-            if (n === doelKnoop) { pad.add(n); return true; }
-            for (var i = 0; i < n.kids.length; i++) if (zoek(n.kids[i])) { pad.add(n); return true; }
-            return false;
-        })(boom.wortel);
+        // de gekozen persoon en al zijn of haar voorouders worden gemarkeerd
+        var pad = voorouderSet(p);
+        function top(laag) { return laag * (OV.h + OV.gy); }
 
         var doek = $("fb-ov-doek");
         doek.textContent = "";
-        var s = svg("svg", { class: "fb-ov", role: "img", "aria-label": alles ? "Afstammingsbomen van alle families" : "Afstammingsboom vanaf " + volledigeNaam(wortel) });
-        var g = svg("g"), binnen = svg("g");
+        var s = svg("svg", { class: "fb-ov", role: "img", "aria-label": alles ? "Stamboom van alle families" : "Stamboom van " + fam.label });
+        var g = svg("g");
         var lijnen = svg("g", { class: "fb-ov-lijnen" }), padLijnen = svg("g"), huwelijken = svg("g"), kaarten = svg("g");
-        binnen.appendChild(lijnen); binnen.appendChild(padLijnen); binnen.appendChild(huwelijken); binnen.appendChild(kaarten);
-        g.appendChild(binnen);
+        g.appendChild(lijnen); g.appendChild(padLijnen); g.appendChild(huwelijken); g.appendChild(kaarten);
         s.appendChild(g);
 
-        // huwelijkslijnen: een partner die ook een eigen kaartje heeft in (een andere tak van) de boom
-        // wordt met een boog verbonden met het kaartje waarin die als partner staat
-        var boven = 0;
-        window.FAMILIE.forEach(function (pt) {
-            if (pt.partnerVan == null) return;
-            var a = boom.perId.get(pt.id), b = boom.perId.get(pt.partnerVan);
-            if (!a || !b || !a.p || !b.p) return;
-            var x1 = a.x + OV.w / 2, y1 = a.y, x2 = b.x + OV.w / 2, y2 = b.y;
-            var top = Math.min(y1, y2) - 40 - Math.min(220, Math.abs(x2 - x1) * 0.12);
-            boven = Math.max(boven, -top);
-            var lijn = svg("path", { d: "M" + x1 + " " + y1 + "C" + x1 + " " + top + " " + x2 + " " + top + " " + x2 + " " + y2, class: "fb-ov-lijn fb-ov-lijn--huwelijk" });
-            lijn.appendChild(svg("title", null, volledigeNaam(pt) + " ⚭ " + volledigeNaam(b.p) + " (zelfde persoon, twee keer in het overzicht)"));
-            huwelijken.appendChild(lijn);
-        });
-        if (boven) {
-            boven += 12;
-            binnen.setAttribute("transform", "translate(0," + boven + ")");
-            ov.hoogte += boven;
-        }
-
-        (function teken(n) {
-            if (n.virtueel) { n.kids.forEach(teken); return; }
-            n.kids.forEach(function (k) {
-                var x1 = n.x + OV.w / 2, y1 = n.y + OV.h, x2 = k.x + OV.w / 2, y2 = k.y, ym = y1 + OV.gy / 2;
-                var cls = "fb-ov-lijn" + (k.onzeker ? " fb-ov-lijn--onzeker" : "") + (pad.has(k) ? " fb-ov-lijn--pad" : "");
-                (pad.has(k) ? padLijnen : lijnen).appendChild(svg("path", { d: "M" + x1 + " " + y1 + "V" + ym + "H" + x2 + "V" + y2, class: cls }));
-                teken(k);
+        var bloed = 0;
+        graaf.eenheden.forEach(function (e) {
+            var y = top(e.laag);
+            e.leden.forEach(function (x, i) {
+                var kx = e.x + i * (OV.w + OV.gp);
+                if (i) huwelijken.appendChild(svg("line", { x1: kx - OV.gp, y1: y + OV.h / 2, x2: kx, y2: y + OV.h / 2, class: "fb-ov-huw" }));
+                if (felixBloed.has(x.id)) bloed++;
+                kaarten.appendChild(ovKaart(x, kx, y, pad.has(x.id), x.id === p.id));
             });
-            kaarten.appendChild(ovKaart(n, pad.has(n), n === doelKnoop));
-        })(boom.wortel);
+        });
+        graaf.randen.forEach(function (r) {
+            var d = "M" + (r.van.x + r.vanOff) + " " + (top(r.van.laag) + (r.paar ? OV.h / 2 : OV.h));
+            r.keten.concat([r.naar]).forEach(function (n) {
+                var t = top(n.laag), nx = n === r.naar ? n.x + r.naarOff : n.x;
+                d += "V" + (t - OV.gy / 2) + "H" + nx + "V" + (n.dummy ? t + OV.h : t);
+            });
+            var opPad = pad.has(r.kind.id) && r.ouders.some(function (o) { return pad.has(o.id); });
+            var cls = "fb-ov-lijn" + (r.onzeker ? " fb-ov-lijn--onzeker" : "") + (opPad ? " fb-ov-lijn--pad" : "");
+            (opPad ? padLijnen : lijnen).appendChild(svg("path", { d: d, class: cls }));
+        });
 
         doek.appendChild(s);
         ov.svg = s; ov.g = g;
         $("fb-ov-info").textContent = (alles
-            ? boom.aantal + " personen in " + boom.wortel.kids.length + " families, met hun partners in hetzelfde kaartje"
-            : boom.aantal + " personen afstammend van " + volledigeNaam(wortel)) +
-            ". Sleep om te verschuiven, scrol of gebruik + en − om te zoomen; klik op een persoon om die in de boom te openen.";
+            ? graaf.aantal + " personen, elk één keer"
+            : graaf.aantal + " personen: de nakomelingen van " + fam.label + " en hun partners") +
+            "; man en vrouw staan naast elkaar. " + bloed + " van hen zijn bloedverwanten van Felix Jena (rode druppel)." +
+            " Sleep om te verschuiven, scrol of gebruik + en − om te zoomen; klik op een persoon om die in de boom te openen.";
         // start: alles tonen (de gekozen persoon blijft gemarkeerd)
         ovPassend();
     }
 
-    function ovKaart(n, opPad, isDoel) {
-        var g = svg("g", { class: "fb-ov-kaart" + (opPad ? " fb-ov-kaart--pad" : "") + (isDoel ? " fb-ov-kaart--doel" : "") + (n.p ? "" : " fb-ov-kaart--onbekend"), transform: "translate(" + n.x + "," + n.y + ")" });
-        g.appendChild(svg("rect", { class: "fb-ov-kaart__vlak", width: OV.w, height: OV.h, rx: 8 }));
-        if (!n.p) {
-            g.appendChild(svg("text", { x: OV.w / 2, y: 28, "text-anchor": "middle", class: "fb-ov-kaart__naam" }, "?"));
-            g.appendChild(svg("text", { x: OV.w / 2, y: 46, "text-anchor": "middle", class: "fb-ov-kaart__sub" }, "ontbrekende schakel"));
-            g.appendChild(svg("title", null, "Hier ontbreekt een generatie die (nog) niet in de akten is teruggevonden"));
-            return g;
-        }
-        var p = n.p;
+    function ovKaart(p, x, y, opPad, isDoel) {
+        var bloed = felixBloed.has(p.id);
+        var g = svg("g", {
+            class: "fb-ov-kaart" + (bloed ? " fb-ov-kaart--bloed" : "") + (opPad ? " fb-ov-kaart--pad" : "") + (isDoel ? " fb-ov-kaart--doel" : ""),
+            transform: "translate(" + x + "," + y + ")"
+        });
         g.setAttribute("data-id", p.id);
         g.setAttribute("tabindex", "0");
         g.setAttribute("role", "link");
+        g.appendChild(svg("rect", { class: "fb-ov-kaart__vlak", width: OV.w, height: OV.h, rx: 8 }));
         g.appendChild(svg("rect", { class: "fb-ov-kaart__tak", width: 5, height: OV.h, rx: 2, fill: tak(p).kleur }));
-        g.appendChild(svg("text", { x: 14, y: 21, class: "fb-ov-kaart__naam" }, kort(volledigeNaam(p), 26)));
+        g.appendChild(svg("text", { x: 14, y: 22, class: "fb-ov-kaart__naam" }, kort(volledigeNaam(p), bloed ? 22 : 25)));
         var jr = levensjaren(p);
-        g.appendChild(svg("text", { x: 14, y: 38, class: "fb-ov-kaart__sub" }, jr || " "));
+        g.appendChild(svg("text", { x: 14, y: 40, class: "fb-ov-kaart__sub" }, jr || " "));
+        if (bloed) g.appendChild(svg("path", {
+            class: "fb-ov-kaart__bloed", transform: "translate(" + (OV.w - 18) + ",7)",
+            d: "M5 0C5 0 0 6.5 0 9.5A5 5 0 0 0 10 9.5C10 6.5 5 0 5 0Z"
+        }));
         var pts = partners(p).filter(Boolean);
-        if (pts.length) g.appendChild(svg("text", { x: 14, y: 55, class: "fb-ov-kaart__partner" }, kort("⚭ " + pts.map(volledigeNaam).join(" · "), 30)));
         g.appendChild(svg("title", null, volledigeNaam(p) + (jr ? " (" + jr + ")" : "") +
-            (pts.length ? "\n⚭ " + pts.map(volledigeNaam).join(", ") : "") + (n.onzeker ? "\nAfstamming niet bewezen" : "")));
+            (pts.length ? "\n⚭ " + pts.map(volledigeNaam).join(", ") : "") +
+            (bloed ? "\nBloedverwant van Felix Jena" : "") + (p.oudersOnzeker ? "\nAfstamming niet bewezen" : "")));
         return g;
     }
 
