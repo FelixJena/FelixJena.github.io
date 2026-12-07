@@ -710,6 +710,12 @@ body.page-familie main.fb {
 .fb-ov-lijn--pad { stroke: var(--fb-accent); stroke-width: 3; }
 .fb-ov-lijn--pad.fb-ov-lijn--onzeker { stroke-dasharray: 8 6; }
 .fb-ov-huw { stroke: #6b6457; stroke-width: 2.5; }
+.fb-ov-lijn--nak { stroke: #2f6f9f; stroke-width: 3; }
+.fb-ov-kaart--nak .fb-ov-kaart__vlak { stroke: #2f6f9f; stroke-width: 2; }
+/* na een klik: alles buiten de voorouders en nakomelingen van de gekozen persoon vervaagt */
+.fb-ov--gekozen .fb-ov-kaart:not(.fb-ov-kaart--zichtbaar),
+.fb-ov--gekozen .fb-ov-huw:not(.fb-ov-huw--zichtbaar) { opacity: 0.22; }
+.fb-ov--gekozen .fb-ov-lijnen { opacity: 0.15; }
 .fb-ov-band { fill: rgba(107, 100, 87, 0.06); }
 .fb-ov-jaar { font-family: var(--font-display); font-size: 20px; font-weight: 600; fill: #a39a88; }
 

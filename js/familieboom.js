@@ -796,12 +796,65 @@
             var x = 0;
             plaats(laag, laag.map(function (n) { var v = x; x += n.w + OV.gx; return v; }));
         });
-        for (var it = 0; it < 10; it++) {
+        // kruisingen tellen: twee lijnen tussen dezelfde lagen kruisen als hun uiteinden van volgorde wisselen
+        function nummer() { lagen.forEach(function (laag) { laag.forEach(function (n, i) { n.idx = i; }); }); }
+        var perGat = [];
+        segmenten.forEach(function (s) { (perGat[s.a.laag] = perGat[s.a.laag] || []).push(s); });
+        function kruisingen() {
+            nummer();
+            var k = 0;
+            perGat.forEach(function (ss) {
+                if (!ss) return;
+                var a = ss.map(function (s) { return s.a.idx * 1e5 + s.aOff; }), b = ss.map(function (s) { return s.b.idx * 1e5 + s.bOff; });
+                for (var i = 0; i < ss.length; i++) for (var j = i + 1; j < ss.length; j++) if ((a[i] - a[j]) * (b[i] - b[j]) < 0) k++;
+            });
+            return k;
+        }
+        // de beste volgorde uit de opeenvolgende rondes bijhouden
+        var beste = Infinity, besteVolgorde = null;
+        for (var it = 0; it < 16; it++) {
             for (l = 1; l < lagen.length; l++) herorden(lagen[l], "boven");
             for (l = lagen.length - 2; l >= 0; l--) herorden(lagen[l], "onder");
+            var k = kruisingen();
+            if (k < beste) { beste = k; besteVolgorde = lagen.map(function (laag) { return laag.slice(); }); }
         }
+        var naBary = beste;
+        lagen = besteVolgorde;
+        // buren omwisselen zolang dat kruisingen scheelt (enkel de lijnen van die twee tellen)
+        function paren(su, sv, kant) {   // aantal kruisingen als u links van v staat, en omgekeerd
+            var links = 0, rechts = 0;
+            su.forEach(function (x) {
+                var px = kant === "boven" ? x.a.idx * 1e5 + x.aOff : x.b.idx * 1e5 + x.bOff;
+                sv.forEach(function (y) {
+                    var py = kant === "boven" ? y.a.idx * 1e5 + y.aOff : y.b.idx * 1e5 + y.bOff;
+                    if (px > py) links++;
+                    else if (px < py) rechts++;
+                });
+            });
+            return [links, rechts];
+        }
+        nummer();
+        for (var ronde2 = 0, beter = true; beter && ronde2 < 20; ronde2++) {
+            beter = false;
+            lagen.forEach(function (laag) {
+                for (var i = 0; i + 1 < laag.length; i++) {
+                    var u = laag[i], v = laag[i + 1];
+                    var b = paren(boven.get(u) || [], boven.get(v) || [], "boven"), o = paren(onder.get(u) || [], onder.get(v) || [], "onder");
+                    if (b[1] + o[1] < b[0] + o[0]) {
+                        laag[i] = v; laag[i + 1] = u; v.idx = i; u.idx = i + 1;
+                        beter = true;
+                    }
+                }
+            });
+        }
+        var stats = { naBary: naBary, eind: kruisingen() };
+        // posities opnieuw opbouwen in de gekozen volgorde
+        lagen.forEach(function (laag) {
+            var x = 0;
+            plaats(laag, laag.map(function (n) { var v = x; x += n.w + OV.gx; return v; }));
+        });
         // fijnregeling zonder de volgorde te wijzigen: tussen ouders en kinderen in
-        for (it = 0; it < 8; it++) {
+        for (it = 0; it < 12; it++) {
             lagen.forEach(function (laag) {
                 plaats(laag, laag.map(function (n) {
                     var a = bary(n, "boven"), b = bary(n, "onder");
@@ -818,9 +871,55 @@
                 .map(function (n) { return n.jaar; }).sort(function (a, b) { return a - b; });
             return js.length ? Math.round(js[Math.floor(js.length / 2)] / 10) * 10 : null;
         });
+
+        // Lijnen tekenen met een eigen spoor per gezin: alle kinderen van één paar hangen aan één
+        // horizontale lijn, en lijnen van verschillende gezinnen die elkaar overlappen krijgen
+        // elk een eigen hoogte. Waar het druk is, komt er meer ruimte tussen de generaties.
+        var nr = 0;
+        lagen.forEach(function (laag) { laag.forEach(function (n) { n.nr = nr++; }); });
+        var bussen = lagen.map(function () { return new Map(); });   // per laag: de lijnen erboven
+        function hops(r) {
+            var pt = [{ n: r.van, off: r.vanOff }];
+            r.keten.forEach(function (d) { pt.push({ n: d, off: 0 }); });
+            pt.push({ n: r.naar, off: r.naarOff });
+            return pt;
+        }
+        randen.forEach(function (r) {
+            var pt = hops(r);
+            for (var i = 0; i + 1 < pt.length; i++) {
+                var a = pt[i], b = pt[i + 1], sleutel = a.n.nr + ":" + a.off;
+                var m = bussen[b.n.laag], bus = m.get(sleutel);
+                if (!bus) { bus = { min: Infinity, max: -Infinity }; m.set(sleutel, bus); }
+                var xa = a.n.x + a.off, xb = b.n.x + b.off;
+                bus.min = Math.min(bus.min, xa, xb);
+                bus.max = Math.max(bus.max, xa, xb);
+            }
+        });
+        var gat = [], top = [];
+        bussen.forEach(function (m, l) {
+            var lijst = Array.from(m.values()).sort(function (a, b) { return a.min - b.min; }), sporen = [];
+            lijst.forEach(function (bus) {
+                for (var t = 0; t < sporen.length; t++) if (sporen[t] + 8 < bus.min) break;
+                sporen[t] = bus.max;
+                bus.spoor = t;
+            });
+            var n = Math.max(1, sporen.length);
+            gat[l] = Math.max(OV.gy, 24 + n * 7);
+            top[l] = l === 0 ? 0 : top[l - 1] + OV.h + gat[l];
+            lijst.forEach(function (bus) { bus.y = top[l] - gat[l] + 12 + (bus.spoor + 0.5) * (gat[l] - 24) / n; });
+        });
+        randen.forEach(function (r) {
+            var pt = hops(r);
+            var d = "M" + (r.van.x + r.vanOff) + " " + (top[r.van.laag] + (r.paar ? OV.h / 2 : OV.h));
+            for (var i = 0; i + 1 < pt.length; i++) {
+                var a = pt[i], b = pt[i + 1], bus = bussen[b.n.laag].get(a.n.nr + ":" + a.off);
+                d += "V" + bus.y + "H" + (b.n.x + b.off) + "V" + (b.n.dummy ? top[b.n.laag] + OV.h : top[b.n.laag]);
+            }
+            r.d = d;
+        });
         return {
-            eenheden: eenheden, randen: randen, aantal: ids.size, laagJaar: laagJaar,
-            breedte: maxX - minX + 2 * OV.label, hoogte: lagen.length * (OV.h + OV.gy) - OV.gy
+            eenheden: eenheden, randen: randen, aantal: ids.size, laagJaar: laagJaar, top: top, gat: gat, stats: stats,
+            breedte: maxX - minX + 2 * OV.label, hoogte: top[top.length - 1] + OV.h
         };
     }
 
@@ -836,6 +935,7 @@
             if (!fam) alles = true;
         }
         ov.doel = p;
+        if (!opties.behoud) ov.gekozen = false;
         ov.alles = alles;
         ov.fam = alles ? null : fam.sleutel;
         var keuze = $("fb-ov-wortel");
@@ -859,13 +959,20 @@
         ov.breedte = graaf.breedte;
         ov.hoogte = graaf.hoogte;
 
-        // de gekozen persoon en al zijn of haar voorouders worden gemarkeerd
-        var pad = voorouderSet(p);
-        function top(laag) { return laag * (OV.h + OV.gy); }
+        // de gekozen persoon met al zijn of haar voorouders (pad) en nakomelingen (nak) wordt gemarkeerd;
+        // na een klik vervaagt de rest, zodat die takken goed te volgen zijn
+        var pad = voorouderSet(p), nak = nakomelingenVan(p.id), zichtbaar = new Set();
+        pad.forEach(function (x) { zichtbaar.add(x); });
+        nak.forEach(function (x) {
+            zichtbaar.add(x);
+            partners(byId.get(x)).forEach(function (pt) { if (pt) zichtbaar.add(pt.id); });
+        });
+        partners(p).forEach(function (pt) { if (pt) zichtbaar.add(pt.id); });
+        function top(laag) { return graaf.top[laag]; }
 
         var doek = $("fb-ov-doek");
         doek.textContent = "";
-        var s = svg("svg", { class: "fb-ov", role: "img", "aria-label": alles ? "Stamboom van alle families" : "Stamboom van " + fam.label });
+        var s = svg("svg", { class: "fb-ov" + (ov.gekozen ? " fb-ov--gekozen" : ""), role: "img", "aria-label": alles ? "Stamboom van alle families" : "Stamboom van " + fam.label });
         var g = svg("g");
         var banden = svg("g"), lijnen = svg("g", { class: "fb-ov-lijnen" }), padLijnen = svg("g"), huwelijken = svg("g"), kaarten = svg("g");
         g.appendChild(banden); g.appendChild(lijnen); g.appendChild(padLijnen); g.appendChild(huwelijken); g.appendChild(kaarten);
@@ -874,7 +981,8 @@
         // generaties: om de andere een lichte band, met het (middelste) geboortejaar links
         graaf.laagJaar.forEach(function (j, l) {
             var y = top(l);
-            if (l % 2 === 0) banden.appendChild(svg("rect", { class: "fb-ov-band", x: 0, y: y - OV.gy / 2 + 4, width: graaf.breedte, height: OV.h + OV.gy - 8, rx: 10 }));
+            var boven = l === 0 ? OV.gy : graaf.gat[l], onder = l + 1 < graaf.gat.length ? graaf.gat[l + 1] : OV.gy;
+            if (l % 2 === 0) banden.appendChild(svg("rect", { class: "fb-ov-band", x: 0, y: y - boven / 2 + 4, width: graaf.breedte, height: OV.h + (boven + onder) / 2 - 8, rx: 10 }));
             if (j == null) return;
             banden.appendChild(svg("text", { class: "fb-ov-jaar", x: 14, y: y + OV.h / 2 + 6 }, "± " + j));
             banden.appendChild(svg("text", { class: "fb-ov-jaar", x: graaf.breedte - 14, y: y + OV.h / 2 + 6, "text-anchor": "end" }, "± " + j));
@@ -885,20 +993,22 @@
             var y = top(e.laag);
             e.leden.forEach(function (x, i) {
                 var kx = e.x + i * (OV.w + OV.gp);
-                if (i) huwelijken.appendChild(svg("line", { x1: kx - OV.gp, y1: y + OV.h / 2, x2: kx, y2: y + OV.h / 2, class: "fb-ov-huw" }));
+                if (i) huwelijken.appendChild(svg("line", {
+                    x1: kx - OV.gp, y1: y + OV.h / 2, x2: kx, y2: y + OV.h / 2,
+                    class: "fb-ov-huw" + (zichtbaar.has(x.id) && zichtbaar.has(e.leden[i - 1].id) ? " fb-ov-huw--zichtbaar" : "")
+                }));
                 if (felixBloed.has(x.id)) bloed++;
-                kaarten.appendChild(ovKaart(x, kx, y, pad.has(x.id), x.id === p.id));
+                var kaartje = ovKaart(x, kx, y, pad.has(x.id), x.id === p.id);
+                if (nak.has(x.id) && x.id !== p.id) kaartje.classList.add("fb-ov-kaart--nak");
+                if (zichtbaar.has(x.id)) kaartje.classList.add("fb-ov-kaart--zichtbaar");
+                kaarten.appendChild(kaartje);
             });
         });
         graaf.randen.forEach(function (r) {
-            var d = "M" + (r.van.x + r.vanOff) + " " + (top(r.van.laag) + (r.paar ? OV.h / 2 : OV.h));
-            r.keten.concat([r.naar]).forEach(function (n) {
-                var t = top(n.laag), nx = n === r.naar ? n.x + r.naarOff : n.x;
-                d += "V" + (t - OV.gy / 2) + "H" + nx + "V" + (n.dummy ? t + OV.h : t);
-            });
             var opPad = pad.has(r.kind.id) && r.ouders.some(function (o) { return pad.has(o.id); });
-            var cls = "fb-ov-lijn" + (r.onzeker ? " fb-ov-lijn--onzeker" : "") + (opPad ? " fb-ov-lijn--pad" : "");
-            (opPad ? padLijnen : lijnen).appendChild(svg("path", { d: d, class: cls }));
+            var opNak = nak.has(r.kind.id) && r.ouders.some(function (o) { return nak.has(o.id); });
+            var cls = "fb-ov-lijn" + (r.onzeker ? " fb-ov-lijn--onzeker" : "") + (opPad ? " fb-ov-lijn--pad" : "") + (opNak ? " fb-ov-lijn--nak" : "");
+            (opPad || opNak ? padLijnen : lijnen).appendChild(svg("path", { d: r.d, class: cls }));
         });
 
         doek.appendChild(s);
@@ -908,14 +1018,15 @@
             : graaf.aantal + " personen: de nakomelingen van " + fam.label + " en hun partners") +
             "; man en vrouw staan naast elkaar. " + bloed + " van hen zijn bloedverwanten van Felix Jena (rode druppel)." +
             " Sleep om te verschuiven, scrol of gebruik + en − om te zoomen. Klik op een persoon om de voorouders te tonen;" +
-            " klik nog eens om die persoon in de boom te openen. Gekozen: " + volledigeNaam(p) + ".";
+            " klik nog eens om die persoon in de boom te openen; klik op een lege plek om alles weer even duidelijk te tonen. Gekozen: " + volledigeNaam(p) + ".";
         if (opties.behoud) ovToepassen();
         else ovPassend();   // start: alles tonen (de gekozen persoon blijft gemarkeerd)
     }
 
     // Eerste klik op een kaartje: voorouders van die persoon tonen; tweede klik: openen in de boom
     function ovKies(id) {
-        if (ov.doel && ov.doel.id === id) { ga(id); return; }
+        if (ov.doel && ov.doel.id === id && ov.gekozen) { ga(id); return; }
+        ov.gekozen = true;
         toonOverzicht(id, ov.alles, { fam: ov.fam, behoud: true });
         history.replaceState(null, "", "#o" + (ov.alles ? "a" : "") + id);
         var k = ov.svg && ov.svg.querySelector('.fb-ov-kaart[data-id="' + id + '"]');
@@ -994,6 +1105,10 @@
             if (!was.bewogen && e.type === "pointerup") {
                 var k = e.target.closest && e.target.closest(".fb-ov-kaart[data-id]");
                 if (k) ovKies(Number(k.getAttribute("data-id")));
+                else if (ov.gekozen) {   // klik op een lege plek: alles weer even duidelijk
+                    ov.gekozen = false;
+                    toonOverzicht(ov.doel.id, ov.alles, { fam: ov.fam, behoud: true });
+                }
             }
         }
         d.addEventListener("pointerup", stop);
