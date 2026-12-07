@@ -46,6 +46,16 @@ Other Verstappens in Bertem around 1800: a Jean Baptiste Verstappen from Oud-Hev
 
 Generations B2–B3 are on the website since 7 Dec 2026 (ids 7159, 7160, 7906, 7907).
 
+## C. Did Verstappens from Bertem move to the Netherlands? (checked 7 Dec 2026)
+
+**Not found.** Open Archives search for surname Verstappen with birthplace Bertem (also "Berthem") gives 28 records. None is in a Dutch archive. They all stayed in Belgium:
+- 1815–1828: marriages in Leuven (Egide 1815, Petrus 1827) and Brussels (André 1818, Henricus 1828).
+- 1914, 1917: marriages in Heverlee (Carolus; Ludovicus Sylvinus).
+- 20th century death cards: mostly Leuven and surroundings, a few in the Kempen (Lommel, Turnhout, Malle, Zoersel). The only hit in a Limburg (NL) collection is a death card of Rik Verstappen, who died in Heverlee in 1999.
+
+Limits: Dutch records give a birthplace only from about 1811 on (civil marriages, deaths, population registers). A move before 1800 would not show up this way. Jos's documented line is in Roggel by 1799, so only such an early move could connect the two families.
+Query used: `https://api.openarch.nl/1.1/records/search.json?name=Verstappen&birthplace=Bertem`
+
 ---
 
 ## Open leads
