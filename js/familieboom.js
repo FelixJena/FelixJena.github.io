@@ -820,7 +820,7 @@
         });
         return {
             eenheden: eenheden, randen: randen, aantal: ids.size, laagJaar: laagJaar,
-            breedte: maxX - minX + OV.label, hoogte: lagen.length * (OV.h + OV.gy) - OV.gy
+            breedte: maxX - minX + 2 * OV.label, hoogte: lagen.length * (OV.h + OV.gy) - OV.gy
         };
     }
 
@@ -871,7 +871,9 @@
         graaf.laagJaar.forEach(function (j, l) {
             var y = top(l);
             if (l % 2 === 0) banden.appendChild(svg("rect", { class: "fb-ov-band", x: 0, y: y - OV.gy / 2 + 4, width: graaf.breedte, height: OV.h + OV.gy - 8, rx: 10 }));
-            if (j != null) banden.appendChild(svg("text", { class: "fb-ov-jaar", x: 14, y: y + OV.h / 2 + 6 }, "± " + j));
+            if (j == null) return;
+            banden.appendChild(svg("text", { class: "fb-ov-jaar", x: 14, y: y + OV.h / 2 + 6 }, "± " + j));
+            banden.appendChild(svg("text", { class: "fb-ov-jaar", x: graaf.breedte - 14, y: y + OV.h / 2 + 6, "text-anchor": "end" }, "± " + j));
         });
 
         var bloed = 0;
