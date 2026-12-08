@@ -498,7 +498,7 @@
                 "2 Augusti factis tribus proclamationibus ordinariis matrimonio juncti sunt Guilielmus Botten et Anna Gertrudis Vlayen, coram testibus Georgio Bernardo Neutiens et Waltero Bernardo Liessens et me Petro Jacobo van der Smissen, proprio parocho utriusque."
             ],
             vertaling: "2 augustus. Na de drie gewone afkondigingen werden in het huwelijk verbonden Guilielmus Botten en Anna Gertrudis Vlayen, voor de getuigen Georgius Bernardus Neutiens en Walterus Bernardus Liessens en voor mij, Petrus Jacobus van der Smissen, eigen pastoor van beiden.",
-            noot: "Huwelijksregister 1745–1778, blad 80. Alleen deze akte is uitgeschreven. Onderaan de rechterbladzijde. De getuige Neutiens wijst naar Anna Gertrudis (1744), dochter van Jan Vlayen en Catharina Neutjens."
+            noot: "Huwelijksregister 1745–1778, blad 80. Alleen deze akte is uitgeschreven. Onderaan de rechterbladzijde. Zes weken eerder was hun dochter Maria Elisabeth gedoopt. Anna Gertrudis was vermoedelijk de dochter van Petrus Vlaeyen en Elisabeth Saels (1750): bij haar tweede dochter, in 1779, was haar broer Petrus uit Webbekom peter."
         },
         "3:1:3Q9M-CSYT-F3RZ-W": {
             kop: "Huwelijk Christianus Vaes en Maria Catharina Vlaeyen, Halen 29 september 1778",
@@ -508,6 +508,97 @@
             ],
             vertaling: "29 september. Na de drie gewone afkondigingen, en na dispensatie voor bloedverwantschap in de tweede gelijke graad van de zijlijn en ook in de vierde gelijke graad van de zijlijn, werden in het huwelijk verbonden Christianus Vaes uit Mu…cum (?) en Maria Catharina Vlaeyen, met als getuigen Franciscus Vlaeyen en Joannes Vaes, voor mij, Petrus Jacobus vander Smissen, eigen pastoor van de bruid.",
             noot: "Huwelijksregister 1745–1778, blad 84. Alleen deze akte is uitgeschreven. 7bris is september. De tweede graad in de zijlijn betekent dat bruid en bruidegom volle neef en nicht waren. De herkomst van de bruidegom is niet zeker te lezen."
+        },
+        "3:1:3Q9M-CS1Y-PZTJ": {
+            kop: "Doop Petrus Franciscus, Halen 5 april 1769",
+            taal: "Latijn",
+            tekst: [
+                "5 aprilis baptizatus est Petrus Franciscus Vlaeijen, filius Henrici et Mariae Catharinae Vreven conjug[um]. Susceperunt Petrus Kims et Barbara Vreven."
+            ],
+            vertaling: "5 april. Gedoopt werd Petrus Franciscus Vlaeijen, zoon van Henricus en Maria Catharina Vreven, echtelieden. Peter en meter: Petrus Kims en Barbara Vreven.",
+            noot: "Doopregister 1744 en volgende, blad 205. Alleen deze akte is uitgeschreven. Linkerbladzijde. Kims is dezelfde familie als Kimps, de familie van Henricus’ moeder Joanna."
+        },
+        "3:1:3Q9M-CS1Y-PZPV": {
+            kop: "Doop Joanna Maria, Halen 13 februari 1771",
+            taal: "Latijn",
+            tekst: [
+                "13 feb. Baptizata est Joanna Maria Vlaeijen, filia Henrici et Mariae Catharinae Verheven conjugum. Susceptores Paulus Bams (?) et Joanna Neutiens."
+            ],
+            vertaling: "13 februari. Gedoopt werd Joanna Maria Vlaeijen, dochter van Henricus en Maria Catharina Verheven, echtelieden. Peter en meter: Paulus Bams (?) en Joanna Neutiens.",
+            noot: "Doopregister 1744 en volgende, blad 217. Alleen deze akte is uitgeschreven. Linkerbladzijde. Verheven is een andere schrijfwijze van Vreven."
+        },
+        "3:1:3Q9M-CS1Y-PZP4": {
+            kop: "Doop Lucia, Halen 28 mei 1772",
+            taal: "Latijn",
+            tekst: [
+                "28 maji baptizata est Lucia, filia Henrici Vlaeyen et Mariae Catharinae Vreven conjugum. Susceptores Joannes Foque (?) et Lucia Kims."
+            ],
+            vertaling: "28 mei. Gedoopt werd Lucia, dochter van Henricus Vlaeyen en Maria Catharina Vreven, echtelieden. Peter en meter: Joannes Foque (?) en Lucia Kims.",
+            noot: "Doopregister 1744 en volgende, blad 223. Alleen deze akte is uitgeschreven. Linkerbladzijde. De meter is weer een Kims (Kimps)."
+        },
+        "3:1:3Q9M-CS1Y-PZRT": {
+            kop: "Doop Maria Agnes, Halen 30 december 1773",
+            taal: "Latijn",
+            tekst: [
+                "30 10bris baptizata est Maria Agnes, filia Henrici Vlaeyen et Catharinae Verheven conjugum. Susceptores Guilielmus Kimps et Maria Agnes Sweerts (?)."
+            ],
+            vertaling: "30 december. Gedoopt werd Maria Agnes, dochter van Henricus Vlaeyen en Catharina Verheven, echtelieden. Peter en meter: Guilielmus Kimps en Maria Agnes Sweerts (?).",
+            noot: "Doopregister 1744 en volgende, blad 233. Alleen deze akte is uitgeschreven. Bovenaan de linkerbladzijde. 10bris is december. De familienaam van de meter is niet zeker te lezen."
+        },
+        "3:1:3Q9M-CS1Y-PZTM": {
+            kop: "Doop Michael, Halen 24 december 1775",
+            taal: "Latijn",
+            tekst: [
+                "24 10bris baptizatus est Michael, filius Henrici Vlayen et Catharinae Vreven conjugum. Susceptores Michael van Anrode (?) et Maria Agnes Sweerts (?)."
+            ],
+            vertaling: "24 december. Gedoopt werd Michael, zoon van Henricus Vlayen en Catharina Vreven, echtelieden. Peter en meter: Michael van Anrode (?) en Maria Agnes Sweerts (?).",
+            noot: "Doopregister 1744 en volgende, blad 247. Alleen deze akte is uitgeschreven. Linkerbladzijde. De namen van peter en meter zijn niet zeker te lezen."
+        },
+        "3:1:3Q9M-CS1Y-PZL8": {
+            kop: "Doop Simon Petrus, Halen 10 augustus 1776",
+            taal: "Latijn",
+            tekst: [
+                "10 aug. Baptizatus est Simon Petrus, filius Henrici Vlaeyen et Mariae Catharinae Goffins ex Mirvele (?) conjugum. Susceptores Simon Petrus Clemens et Elizabetha Goffins."
+            ],
+            vertaling: "10 augustus. Gedoopt werd Simon Petrus, zoon van Henricus Vlaeyen en Maria Catharina Goffins uit Mirvele (?), echtelieden. Peter en meter: Simon Petrus Clemens en Elisabeth Goffins.",
+            noot: "Doopregister 1744 en volgende, blad 250. Alleen deze akte is uitgeschreven. Rechterbladzijde. De peter Clemens wijst naar het gezin van Franciscus Vlayen en Elisabeth Clemens. In dezelfde jaren liet de andere Henricus kinderen dopen met Maria Catharina Vreven."
+        },
+        "3:1:3Q9M-CS1Y-PZLQ": {
+            kop: "Dopen Vlayen, Halen juni 1777",
+            taal: "Latijn",
+            tekst: [
+                "23 junii baptizata est Maria Elizabetha, filia naturalis Annae Gertrudis Vlayen; patrem se mihi professus est Guilielmus Botten. Susceptores Paulus Dittelhof et Anna Elizabetha Vlayen. Proles praedicta legitimata est per matrimonium subsecutum Halae 2da augusti 1777.",
+                "28 junii baptizatus est Petrus filius, filius Henrici Vlayen et Catharinae Verheven conjugum. Susceptores Petrus Vlayen et Catharina Janssens."
+            ],
+            vertaling: "23 juni. Gedoopt werd Maria Elisabeth, natuurlijke dochter van Anna Gertrudis Vlayen; Guilielmus Botten heeft mij verklaard dat hij de vader is. Peter en meter: Paulus Dittelhof en Anna Elisabeth Vlayen. Het kind is gewettigd door het huwelijk dat volgde, in Halen op 2 augustus 1777. – 28 juni. Gedoopt werd Petrus, zoon van Henricus Vlayen en Catharina Verheven, echtelieden. Peter en meter: Petrus Vlayen en Catharina Janssens.",
+            noot: "Doopregister 1744 en volgende, blad 257, linkerbladzijde. Alleen deze twee akten zijn uitgeschreven. De laatste zin is later toegevoegd. De meter Anna Elisabeth was vermoedelijk de zus van Anna Gertrudis. Direct onder de doop van Maria Elisabeth. ‘Filius’ staat er twee keer."
+        },
+        "3:1:3Q9M-CSYT-F3YR-N": {
+            kop: "Doop Anna Maria Botten, Halen 3 februari 1779",
+            taal: "Latijn",
+            tekst: [
+                "3 feb. Baptizata est a me pastore S. Petri oppidi Halensis Anna Maria, hora tertia matutina eadem die Halae nata, filia legitima Guilielmi Botten et Gertrudis Vlayen, incolarum Halensium. Susceptores sunt Petrus Vlayen, habitans in Webbecum, et Anna Elizabetha Botten, habitans in W… (?). Haec est signatura + patris, haec est signatura + susceptoris et haec + susceptricis. Testor P. J. vander Smissen, pastor Halensis."
+            ],
+            vertaling: "3 februari. Door mij, pastoor van Sint-Pieter in de stad Halen, werd gedoopt Anna Maria, dezelfde dag om drie uur ’s morgens in Halen geboren, wettige dochter van Guilielmus Botten en Gertrudis Vlayen, inwoners van Halen. Peter en meter zijn Petrus Vlayen, wonend in Webbekom, en Anna Elisabeth Botten, wonend in W… (?). Vader, peter en meter tekenden met een kruisje. Dat getuig ik, P. J. vander Smissen, pastoor van Halen.",
+            noot: "Doopregister 1779 en volgende, beeld 398 op FamilySearch. In de kantlijn: ‘Anna Maria Botten’ en ‘parentes sunt Halenses’. Petrus Vlayen uit Webbekom is Pierre (1753), die er in 1780 trouwde. Alleen deze akte is uitgeschreven."
+        },
+        "3:1:3Q9M-CSYT-F3Y5-9": {
+            kop: "Doop Adrianus Grommen, Halen 7 mei 1780",
+            taal: "Latijn",
+            tekst: [
+                "7 maji baptizatus est a me pastore ecclesiae S. Petri oppidi Halensis Adrianus, pridie circa septimam vespertinam Halae natus, filius Gerardi Grommen absentis et Elizabethae Vlayen, incolarum Halensium et conjugum. Susceptores sunt Adrianus Vlayen, habitans Halae, et Catharina Grommen, habitans in W… (?). [Ondertekening.] Testor P. J. vander Smissen, pastor praefati loci."
+            ],
+            vertaling: "7 mei. Door mij, pastoor van Sint-Pieter in de stad Halen, werd gedoopt Adrianus, de vorige dag rond zeven uur ’s avonds in Halen geboren, zoon van Gerardus Grommen, die afwezig was, en Elisabeth Vlayen, inwoners van Halen en echtelieden. Peter en meter zijn Adrianus Vlayen, wonend in Halen, en Catharina Grommen, wonend in W… (?). Dat getuig ik, P. J. vander Smissen, pastoor.",
+            noot: "Doopregister 1779 en volgende, beeld 412 op FamilySearch. Volgens de klapper trouwden de ouders op 4 mei 1780, twee dagen voor de geboorte. Alleen deze akte is uitgeschreven."
+        },
+        "3:1:3Q9M-CSYT-F3YP-C": {
+            kop: "Doop Joannes, Halen 29 april 1780",
+            taal: "Latijn",
+            tekst: [
+                "29 aprilis baptizatus est a me pastore ecclesiae S. Petri oppidi Halensis Joannes, eadem die hora tertia vespertina Halae natus, filius Francisci Vlayen absentis et Annae Mariae Loyckx, conjugum incolarum Halensium. Susceptores sunt Antonius Clemens et Maria Josepha Coomans (?), incolae Halenses. [Ondertekening.] Testor P. J. vander Smissen, pastor praefati loci."
+            ],
+            vertaling: "29 april. Door mij, pastoor van Sint-Pieter in de stad Halen, werd gedoopt Joannes, dezelfde dag om drie uur ’s middags in Halen geboren, zoon van Franciscus Vlayen, die afwezig was, en Anna Maria Loyckx, echtelieden en inwoners van Halen. Peter en meter zijn Antonius Clemens en Maria Josepha Coomans (?), inwoners van Halen. Dat getuig ik, P. J. vander Smissen, pastoor.",
+            noot: "Doopregister 1779 en volgende, beeld 411 op FamilySearch. In de huwelijksklapper heet de moeder Roeckx. De peter Clemens wijst naar het gezin van Franciscus Vlayen en Elisabeth Clemens. Alleen deze akte is uitgeschreven."
         },
         "3:1:3Q9M-CS1Y-KCSK-Q": {
             kop: "Huwelijksklapper Halen, Vlaen – Vlayen",
