@@ -63,7 +63,7 @@ Alphabetical marriage index of Duisburg, DGS 8413809, image 65, [3:1:3Q9M-CS1W-M
 
 ## C. Leads
 
-- **LEAD: the marriage was probably clandestine.** It falls in 1796–1798, the years of the French occupation when many priests worked in secret. Such marriages were sometimes revalidated or noted later. Sint-Joris-Weert civil register checked (see I): no result. Still to check: the Duisburg/Tervuren civil registers 1797–1798.
+- **LEAD: the marriage was probably clandestine.** It falls in 1796–1798, the years of the French occupation when many priests worked in secret. Such marriages were sometimes revalidated or noted later. Sint-Joris-Weert, Duisburg and Tervuren civil registers checked (see I and J): no result.
 - ~~LEAD: Joannes Baptista Verhelst "ex Vossem"~~ **Ruled out (8 Dec 2026), see E.**
 - **LEAD:** the Coekelbergh family in Duisburg (Joannes Baptista Coekelbergh × Barbara Van Wesel) can be extended from the same film (DGS 8413809).
 
@@ -160,3 +160,23 @@ Alphabetical marriage index of Duisburg, DGS 8413809, image 65, [3:1:3Q9M-CS1W-M
 **What this means:**
 - The civil registers of Sint-Joris-Weert cannot answer the question, so the "civil record giving his parents" hoped for in H does not exist here.
 - Still possible: a civil marriage of Joannes Verhulst × Joanna Maria Coekelbergh in Duisburg or Tervuren (1797–1798), or a civil register elsewhere if the couple lived somewhere else first.
+
+## J. Duisburg and Tervuren civil registers (8 Dec 2026)
+
+**Result:** no civil marriage of Verhulst × Coekelbergh in either place.
+
+| Source | Result |
+|---|---|
+| Duisburg, catalog [koha:174503](https://www.familysearch.org/en/search/catalog/koha:174503), DGS 4471771, marriage volume from image 373 | Also a 1920s reconstruction, built from certified copies ("pour copie conforme"). It starts with **year VII** (Sept 1798 – Sept 1799), which has 4 acts: Joannes Baptista Bosschot × Joanna De Ré; Jacobus Van … × Elisabeth Schellings; Henricus van Gucht × Maria Anna van Herenthals; Guilielmus De Clerck × Anna Catharina van Maerck. **Year VIII is empty**, and year IX starts at image 377. No year V–VI acts survive. **No Verhulst.** |
+| Tervuren, catalog [koha:609960](https://www.familysearch.org/en/search/catalog/koha:609960), DGS 4471766 | Original-style copies from year V (1796–97) onward. Year V–VI grooms read (images 10–13): Rebus, Willegems, Jean Charles …, Charles … de Wolf, Paul …, Jean Baptiste …, Guillaume Cammaerts, Wenceslas Van … . **No Verhulst or Coekelbergh.** |
+| Open Archives (Demogen civil marriages Vlaams-Brabant, which covers Tervuren from 1797), all spellings Verhulst/Verhelst/Verelst and Coekelbergh/Coeckelbergh(s)/Kokelberg/Coekelberg, 1790–1815, in Tervuren, Duisburg, Neerijse, Huldenberg, Bertem, Vossem, Leefdaal, Ottenburg, Loonbeek, Sint-Joris-Weert, Oud-Heverlee | **No Verhulst × Coekelbergh marriage.** The Tervuren 8 Jun 1799 groom Jean Baptiste Coekelberg married Catherine Huenaers, which is not ours. |
+
+**New LEAD: Sint-Joris-Weert, 4 Oct 1808 (provincial tables: 27 Sep 1808), marriage no. 5, Petrus Van Der Zande × Maria Anna Verhulst.**
+- Sources: [Open Archives](https://www.openarchieven.nl/abl:db028e9b-2fbe-eaa9-cedb-44aa2bc92b4a), State Archives HUBRA_00061392_0, and DGS 4714843 image 232 ([3:1:9392-CMSP-BC](https://www.familysearch.org/ark:/61903/3:1:9392-CMSP-BC)).
+- The reconstructed act gives only the two names: no ages, no parents.
+- She cannot be our Anna Maria (born 1798, so 10 in 1808). She could be:
+  - the **Maria Anna Verhulst born in Huldenberg on 29 Dec 1782**, daughter of Jan Verhulst × Maria Anna Brusselmans (see F); or
+  - an older daughter of our Joannes.
+- Either way, a Verhulst daughter marrying in Sint-Joris-Weert in 1808 would link the Huldenberg family to the village where our Joannes lived.
+
+**Next step:** read the church marriage of Van Der Zande × Verhulst (1808) in the Sint-Joris-Weert parish register (DGS 8190980). Church marriages often name witnesses, and the bride's father might be one of them. Also look for her death or her children's baptisms, which may give her age or parents.
