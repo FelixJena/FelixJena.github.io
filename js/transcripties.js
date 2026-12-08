@@ -645,6 +645,24 @@
             vertaling: "Op 27 september 1796 werden na de gewone afkondigingen voor mij, pastoor van de parochiekerk van Sint-Pieter in de stad Halen, in het huwelijk verbonden Reinerus Rulens, geboren in Gorsem (?) en wonend in […], en Isabella Vlayen, geboren en wonend in Halen. Getuigen zijn Arnoldus Rulens en Joannes Franciscus Vlayen. Bruid en bruidegom tekenen, en ook de getuigen. Dat getuig ik, P. J. vander Smissen, eigen pastoor in Halen.",
             noot: "Huwelijksregister 1779 en volgende, blz. 226, beeld 790 op FamilySearch. 7bris is september. Het onderste deel van de bladzijde is vaag; de handtekeningen zijn niet zeker te lezen. Isabella is een vorm van Elisabeth. Welke Isabella dit was, weten we niet. Getuige Joannes Franciscus Vlayen was vermoedelijk Franciscus (1753), de man van Anna Maria Roeckx."
         },
+        "3:1:3Q9M-CSYT-F3RB-9": {
+            kop: "Huwelijk Petrus Vlayen en Anna Elisabetha Vleeminx, Zelk 25 april 1775",
+            taal: "Latijn",
+            tekst: [
+                "Ao 1775 die 25 aprilis factis tribus proclamationibus ordinariis contraxerunt matrimonium Petrus Vlayen et Anna Elisabetha Vleeminx (?) coram me Antonio Stockmans, deservitore parochiae Zelleck, tanquam parocho proprio, praesentibus testibus Henrico van Nerum et Joanne Custermans."
+            ],
+            vertaling: "In het jaar 1775, op 25 april, sloten na de drie gewone afkondigingen Petrus Vlayen en Anna Elisabetha Vleeminx (?) het huwelijk voor mij, Antonius Stockmans, bedienaar van de parochie Zelk, als hun eigen pastoor, in aanwezigheid van de getuigen Henricus van Nerum en Joannes Custermans.",
+            noot: "Parochieregisters Zelk (Halen), huwelijksregister Zelk, blz. 19, akte 15, beeld 841 op FamilySearch. De familienaam van de bruid is niet zeker te lezen. De klapper van Halen schrijft Vleminx en noemt dit het tweede huwelijk van Petrus. Zijn eerste vrouw, Barbara Van der Meulen, was volgens de klapper op 10 februari 1775 begraven."
+        },
+        "3:1:3Q9M-CSYT-F3TM-6": {
+            kop: "Doop Anna Maria, Zelk 10 juni 1778",
+            taal: "Latijn",
+            tekst: [
+                "Anno Domini 1778 die 10 mensis junii baptisata est Anna Maria Vlayen, fil[ia] legit[ima] Petri et Annae [doorgehaald: Margaritae] Elisabethae van Blerccom conjugum. Susceperunt Henricus Lambrechts et Anna Maria Verchoven (?)."
+            ],
+            vertaling: "In het jaar des Heren 1778, op 10 juni, werd gedoopt Anna Maria Vlayen, wettige dochter van Petrus en Anna Elisabetha van Blerccom, echtelieden. Peter en meter: Henricus Lambrechts en Anna Maria Verchoven (?).",
+            noot: "Parochieregisters Zelk (Halen), doopregister Zelk, akte 91, beeld 836 op FamilySearch. De pastoor schreef eerst Margarita als tweede voornaam van de moeder en streepte dat door. In de klapper van Halen staat deze doop als “Vlayen Anna Maria · Petrus · Van Blerccom Elisabeth · 10 juny 1778 · 13”. De naam van de meter is niet zeker te lezen."
+        },
         "3:1:3Q9M-CS1Y-KCSK-Q": {
             kop: "Huwelijksklapper Halen, Vlaen – Vlayen",
             taal: "Nederlands (klapper)",
