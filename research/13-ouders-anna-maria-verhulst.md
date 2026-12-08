@@ -53,16 +53,26 @@ Alphabetical marriage index of Duisburg, DGS 8413809, image 65, [3:1:3Q9M-CS1W-M
 | Neerijse baptisms, DGS 8300725 images 270–274 | Mar 1754 – Mar 1756 | no Verhulst / Verhelst |
 | Sint-Joris-Weert parish registers, DGS 8190980 | own registers start 1797 (baptism book 1797–1805 from image 346); the note on its first page says earlier baptisms are in the register kept by the (civil) secretary | marriage not found |
 | Open Archives (Demogen, civil marriages Vlaams-Brabant from 1792) | Verhulst/Verhelst × Coekelbergh/Coeckelbergh, all spellings | only the 1877 marriage of the grandson |
+| Vossem baptism index 1587–1792, DGS 7943807 image 36 | all years | only Ver Elst Joannes Baptista 24 May 1762, Antoon 31 Mar 1764, Maria Catharina 5 Apr 1767; Ver Hulst only 1594–1689 |
+| Vossem baptisms (tabular extract), DGS 8413839 images 29–31 | Jan 1752 – 1758 | no Verhelst / Verhulst |
 | Open Archives, Bertem 29 Jun 1796, bride "Marie Coekelberg" | — | groom André Van Bever; not ours |
 | Open Archives, Leuven 1 Dec 1797, bride "Jeanne Coekelberghs" | — | groom Lambrechts, bride born Leuven 1772, father Michel; not ours |
 
 ## C. Leads
 
 - **LEAD: the marriage was probably clandestine.** It falls in 1796–1798, the years of the French occupation when many priests worked in secret. Such marriages were sometimes revalidated or noted later. Check the Sint-Joris-Weert civil register (film 004714843, from 1797) and the Duisburg/Tervuren civil registers 1797–1798.
-- **LEAD: Joannes Baptista Verhelst "ex Vossem".** He married Catharina Mommaert "ex Duysborg" at Duisburg on 1 Feb 1794, witnessed by Michael Verhelst (DGS 8413807, image 158). This could be the same man in a first marriage, which would explain a link with Duisburg. It is not proven: no death of a Catharina Mommaert, wife of Verhelst, has been found yet. Check the Vossem baptisms around 1754–1755 and the Duisburg deaths 1794–1797.
+- ~~LEAD: Joannes Baptista Verhelst "ex Vossem"~~ **Ruled out (8 Dec 2026), see E.**
 - **LEAD:** the Coekelbergh family in Duisburg (Joannes Baptista Coekelbergh × Barbara Van Wesel) can be extended from the same film (DGS 8413809).
 
 ## D. Changes made
 
 - `felixjena.html`, section "De bruid": the parents' origin, a transcription of the three records (1769, 1798, 1828) with FamilySearch links, and the probable maternal grandparents marked as "waarschijnlijk".
 - `js/familie-data.js`: Joannes Baptista Verhulst (1030) and Joanna Maria Coekelbergh (1031) added as parents of Anna Maria Verhulst (1016). These lines went in with commit 3514f65. The Coekelbergh × Van Wesel grandparents are **not** in the tree, because the link is only LIKELY.
+
+## E. The Vossem lead, checked (8 Dec 2026): NOT our Joannes. CONFIRMED
+
+- **Baptism, Vossem, 24 May 1762:** "joannes Baptista", parents **Michael Verelst** and **Maria Anna De Wit**, godparents Joannes De Wit and Catharina Verelst. Source: tabular extract of the Vossem baptisms, DGS 8413839, image 34, [3:1:3Q9M-CS1W-S9ZR-X](https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS1W-S9ZR-X). He is the only Joannes Baptista Ver Elst/Verhelst in the Vossem index (DGS 7943807, image 36). His father Michael explains the witness "Michael Verhelst" at the 1794 Duisburg marriage.
+- **He stayed in Vossem with Catharina Mommaert(s).** The marriage of their son Franciscus Verelst (34, born and living in Vossem), Sterrebeek, 22 Feb 1832 ([Open Archives](https://www.openarchieven.nl/abl:cb23f1d7-cae4-26aa-1800-cbbc10534f96)), says the father **Joannes Baptista Verelst died in Vossem on 30 Jan 1812** and the mother **Catharina Mommaerts died in Vossem on 20 Jun 1827**. The 1794 marriage itself is indexed too ([Open Archives](https://www.openarchieven.nl/abl:ac40e78c-6f58-af05-1c07-3b9ea2cf087f)).
+- **Conclusion:** our Joannes Verhulst died in 1834 in Sint-Joris-Weert as widower of Coekelbergh, so he is a different man. There is also no Verhelst/Verhulst baptism in Vossem from Jan 1752 to 1758.
+- **Side note:** Coekelberghs also appear in Vossem as godparents: Anna Coeckelbergs (9 Oct 1754) and Thomas Coeckelbergh (24 May 1762).
+- **Still open:** where Joannes Verhulst (born c. 1755) came from. Next places to try: Huldenberg, Ottenburg, Loonbeek, Bertem and Leefdaal, and the Leuven parishes.
