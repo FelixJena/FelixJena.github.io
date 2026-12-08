@@ -528,9 +528,10 @@
 
     // Families voor de keuzelijst. Stamvaders (personen zonder ouders) die buiten het bloed van Felix
     // gemeenschappelijke nakomelingen hebben, horen bij dezelfde familie (bv. Putseys en Verstappen).
-    // Families die ook samen horen hoewel ze pas in het bloed van Felix samenkomen (stamvader-ids):
-    // Putseys (en Verstappen) en Vonckx (en Delvoie, Vanderveeren) komen samen bij Karine Verstappen.
-    // (volgorde = volgorde van de namen in de keuzelijst)
+    // Families die ook samen horen hoewel ze pas in het bloed van Felix samenkomen. Per groep enkele
+    // personen (ids): elke familie waarin die personen voorkomen wordt samengevoegd, zodat het blijft
+    // werken als er later voorouders bijkomen. Putseys (en Verstappen) en Vonckx (en Delvoie,
+    // Vanderveeren) komen samen bij Karine Verstappen. Hun namen komen in deze volgorde in de keuzelijst.
     var FAMILIES_SAMEN = [[7300, 7159, 7203, 7144]];
     var ovFamilies = null;
     function ovFamilieLijst() {
@@ -556,9 +557,14 @@
         }
         var voorrang = [];   // namen van de handmatig samengevoegde families komen eerst in het label
         FAMILIES_SAMEN.forEach(function (ids) {
-            var idx = ids.map(function (id) { return wortels.findIndex(function (w) { return w.p.id === id; }); })
-                .filter(function (i) { return i >= 0; });
-            idx.forEach(function (i) { baas[vind(i)] = vind(idx[0]); voorrang.push(wortels[i].p.naam); });
+            var idx = [];
+            ids.forEach(function (id) {
+                wortels.forEach(function (w, i) {
+                    if (w.p.id !== STAMVADER && w.nak.has(id) && idx.indexOf(i) < 0) idx.push(i);
+                });
+                if (byId.has(id) && voorrang.indexOf(byId.get(id).naam) < 0) voorrang.push(byId.get(id).naam);
+            });
+            idx.forEach(function (i) { baas[vind(i)] = vind(idx[0]); });
         });
         var perGroep = new Map();
         wortels.forEach(function (w, i) { push(perGroep, vind(i), w); });
