@@ -652,7 +652,7 @@
                 "Ao 1775 die 25 aprilis factis tribus proclamationibus ordinariis contraxerunt matrimonium Petrus Vlayen et Anna Elisabetha Vleeminx (?) coram me Antonio Stockmans, deservitore parochiae Zelleck, tanquam parocho proprio, praesentibus testibus Henrico van Nerum et Joanne Custermans."
             ],
             vertaling: "In het jaar 1775, op 25 april, sloten na de drie gewone afkondigingen Petrus Vlayen en Anna Elisabetha Vleeminx (?) het huwelijk voor mij, Antonius Stockmans, bedienaar van de parochie Zelk, als hun eigen pastoor, in aanwezigheid van de getuigen Henricus van Nerum en Joannes Custermans.",
-            noot: "Parochieregisters Zelk (Halen), huwelijksregister Zelk, blz. 19, akte 15, beeld 841 op FamilySearch. De familienaam van de bruid is niet zeker te lezen. De klapper van Halen schrijft Vleminx en noemt dit het tweede huwelijk van Petrus. Zijn eerste vrouw, Barbara Van der Meulen, was volgens de klapper op 10 februari 1775 begraven."
+            noot: "Parochieregisters Zelk (Halen), huwelijksregister Zelk, blz. 19, akte 15, beeld 841 op FamilySearch. De familienaam van de bruid is niet zeker te lezen. De klapper van Halen schrijft Vleminx en noemt dit het tweede huwelijk van Petrus. Zijn eerste vrouw, Barbara Van der Meulen, was op 10 februari 1775 in Zelk begraven. Anna Elisabetha zelf stierf al op 29 juli 1775."
         },
         "3:1:3Q9M-CSYT-F3TM-6": {
             kop: "Doop Anna Maria, Zelk 10 juni 1778",
@@ -661,7 +661,25 @@
                 "Anno Domini 1778 die 10 mensis junii baptisata est Anna Maria Vlayen, fil[ia] legit[ima] Petri et Annae [doorgehaald: Margaritae] Elisabethae van Blerccom conjugum. Susceperunt Henricus Lambrechts et Anna Maria Verchoven (?)."
             ],
             vertaling: "In het jaar des Heren 1778, op 10 juni, werd gedoopt Anna Maria Vlayen, wettige dochter van Petrus en Anna Elisabetha van Blerccom, echtelieden. Peter en meter: Henricus Lambrechts en Anna Maria Verchoven (?).",
-            noot: "Parochieregisters Zelk (Halen), doopregister Zelk, akte 91, beeld 836 op FamilySearch. De pastoor schreef eerst Margarita als tweede voornaam van de moeder en streepte dat door. In de klapper van Halen staat deze doop als “Vlayen Anna Maria · Petrus · Van Blerccom Elisabeth · 10 juny 1778 · 13”. De naam van de meter is niet zeker te lezen."
+            noot: "Parochieregisters Zelk (Halen), doopregister Zelk, akte 91, beeld 836 op FamilySearch. De pastoor schreef eerst Margarita als tweede voornaam van de moeder en streepte dat door. In de klapper van Halen staat deze doop als “Vlayen Anna Maria · Petrus · Van Blerccom Elisabeth · 10 juny 1778 · 13”. De naam van de meter is niet zeker te lezen. Anna Elisabetha Vleeminx, met wie Petrus in 1775 trouwde, was in juli 1775 gestorven; deze Anna Elisabetha van Blerccom was dus vermoedelijk zijn derde vrouw."
+        },
+        "3:1:3Q9M-CSYT-F3RB-R": {
+            kop: "Begrafenissen Barbara Vermeulen en Anna Elisabetha Vleminx, Zelk 10 februari en 29 juli 1775",
+            taal: "Latijn",
+            tekst: [
+                "Ao 1775 die decima februarii obiit Barbara Vermeulen ex H[…]len (?), uxor Petri Vlayen, sepulta in coemiterio. — Ao 1775 die vigesima nona julii obiit Anna Elisabetha Vleminx, uxor Petri Vlayen, sepulta in coemiterio."
+            ],
+            vertaling: "In het jaar 1775, op 10 februari, overleed Barbara Vermeulen uit H…len (?), vrouw van Petrus Vlayen; ze werd op het kerkhof begraven. — In het jaar 1775, op 29 juli, overleed Anna Elisabetha Vleminx, vrouw van Petrus Vlayen; ze werd op het kerkhof begraven.",
+            noot: "Parochieregisters Zelk (Halen), begraafregister blad 25, akten 43 en 44, beeld 849 op FamilySearch. Onder de eerste akte is een herhaalde regel doorgestreept. Waar Barbara vandaan kwam, is niet zeker te lezen; misschien Halen. Anna Elisabetha Vleminx stierf drie maanden na haar huwelijk met Petrus. De Anna Elisabetha van Blerccom die in 1778 de moeder van Anna Maria was, was dus een andere vrouw, vermoedelijk de derde vrouw van Petrus. Dat huwelijk staat niet in het huwelijksregister van Zelk (1775–1778) en niet in de klapper van Halen."
+        },
+        "3:1:3Q9M-CSYT-F3RV-X": {
+            kop: "Begrafenis Petrus Vlayen, Zelk 18 juni 1783",
+            taal: "Latijn",
+            tekst: [
+                "Die decima septima junii anni 1783 circa horam septimam vespertinam, extremis Sanctae Matris Ecclesiae Sacramentis munitus, obiit Petrus Vlayen, incola de Honsum (?) sub Zelck; die vero decima octava ejusdem mensis et anni sepultus est in coemeterio. Quod attestor A. Bernardin."
+            ],
+            vertaling: "Op 17 juni 1783, rond zeven uur ’s avonds, overleed Petrus Vlayen, inwoner van Honsem (?) onder Zelk, voorzien van de laatste sacramenten van de Heilige Moeder de Kerk. De volgende dag, 18 juni, werd hij op het kerkhof begraven. Dat getuig ik, A. Bernardin.",
+            noot: "Parochieregisters Zelk (Halen), begraafregister 1779 en volgende, beeld 905 op FamilySearch. De akte noemt geen vrouw en geen leeftijd. Honsem is een gehucht van Zelk; de plaatsnaam is niet zeker te lezen. De klapper van Halen heeft een Petrus Vlaeyen met “15 juni 1780”. In het begraafregister van Halen staat in juni 1780 geen Petrus, en in Zelk ontbreken de begrafenissen van januari tot september 1780; misschien is het deze akte, verkeerd overgenomen. Dat dit Petrus (1717) is, is waarschijnlijk maar niet bewezen: hij woonde in Zelk en is de enige Petrus Vlayen die we daar kennen."
         },
         "3:1:3Q9M-CS1Y-KCSK-Q": {
             kop: "Huwelijksklapper Halen, Vlaen – Vlayen",
