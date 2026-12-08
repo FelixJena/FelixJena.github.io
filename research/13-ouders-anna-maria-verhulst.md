@@ -55,6 +55,9 @@ Alphabetical marriage index of Duisburg, DGS 8413809, image 65, [3:1:3Q9M-CS1W-M
 | Open Archives (Demogen, civil marriages Vlaams-Brabant from 1792) | Verhulst/Verhelst × Coekelbergh/Coeckelbergh, all spellings | only the 1877 marriage of the grandson |
 | Vossem baptism index 1587–1792, DGS 7943807 image 36 | all years | only Ver Elst Joannes Baptista 24 May 1762, Antoon 31 Mar 1764, Maria Catharina 5 Apr 1767; Ver Hulst only 1594–1689 |
 | Vossem baptisms (tabular extract), DGS 8413839 images 29–31 | Jan 1752 – 1758 | no Verhelst / Verhulst |
+| Huldenberg baptism index 1663–1802, DGS 7943791 image 62 | all years | only one Verhulst: Maria Anna, 30 Dec 1782 (see F) |
+| Huldenberg marriage index, DGS 7943791 images 87–88 | 1663–1802 | no Verhulst / Verhelst (Ver… goes from Verhest 1686 to Vermeeren) |
+| Bertem baptism index 1598–1796, DGS 8412389 images 82–83 | all years | no Verelst / Verhelst; one Verhulst, Henricus, 169x (mother Joanna Strobants) |
 | Open Archives, Bertem 29 Jun 1796, bride "Marie Coekelberg" | — | groom André Van Bever; not ours |
 | Open Archives, Leuven 1 Dec 1797, bride "Jeanne Coekelberghs" | — | groom Lambrechts, bride born Leuven 1772, father Michel; not ours |
 
@@ -75,4 +78,22 @@ Alphabetical marriage index of Duisburg, DGS 8413809, image 65, [3:1:3Q9M-CS1W-M
 - **He stayed in Vossem with Catharina Mommaert(s).** The marriage of their son Franciscus Verelst (34, born and living in Vossem), Sterrebeek, 22 Feb 1832 ([Open Archives](https://www.openarchieven.nl/abl:cb23f1d7-cae4-26aa-1800-cbbc10534f96)), says the father **Joannes Baptista Verelst died in Vossem on 30 Jan 1812** and the mother **Catharina Mommaerts died in Vossem on 20 Jun 1827**. The 1794 marriage itself is indexed too ([Open Archives](https://www.openarchieven.nl/abl:ac40e78c-6f58-af05-1c07-3b9ea2cf087f)).
 - **Conclusion:** our Joannes Verhulst died in 1834 in Sint-Joris-Weert as widower of Coekelbergh, so he is a different man. There is also no Verhelst/Verhulst baptism in Vossem from Jan 1752 to 1758.
 - **Side note:** Coekelberghs also appear in Vossem as godparents: Anna Coeckelbergs (9 Oct 1754) and Thomas Coeckelbergh (24 May 1762).
-- **Still open:** where Joannes Verhulst (born c. 1755) came from. Next places to try: Huldenberg, Ottenburg, Loonbeek, Bertem and Leefdaal, and the Leuven parishes.
+- **Still open:** where Joannes Verhulst (born c. 1755) came from. Next places to try: Huldenberg, Ottenburg, Loonbeek, Bertem and Leefdaal, and the Leuven parishes. Huldenberg and Bertem: see F.
+
+## F. Huldenberg and Bertem, checked (8 Dec 2026)
+
+- **No baptism of a Joannes Verhulst/Verhelst around 1755 in either parish.**
+  - Huldenberg: the 19th-century baptism index (DGS 7943791, image 62) has only one Verhulst.
+  - Bertem: the baptism index (DGS 8412389, images 82–83) has no Verelst or Verhelst at all, and only one Verhulst, from the 1690s.
+- **No Verhulst marriage in Huldenberg** (marriage index, same film, images 87–88).
+- **LEAD: a Jan Verhulst lived in Huldenberg in 1782.** Huldenberg, 30 Dec 1782, no. 2279 in the index:
+  > Hac die trigesima Decembris 1782 baptizata est Maria Anna Verhulst nata in Huldenbergh vigesima nona Decembris hora sexta vespertina, filia legitima joannis verhulst et Mariae Annae Bruessel[…] hujus Parochiae incolarum. Susceptores fuerunt Gerardus van Heesberghen et Barbara de Bie ambo incolae de Dieghem.
+
+  - Source: DGS 8412840, images 514–515, [3:1:3Q9M-CS17-4JZX](https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS17-4JZX) and [3:1:3Q9M-CS17-4JCS](https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS17-4JCS).
+  - The father signed himself "jan verhulst". The mother's surname is hard to read; the index gives roughly "Bru…mans".
+  - This Jan could be our Joannes in a first marriage: same name, the right age, and living next door to Neerijse/Sint-Joris-Weert. If so, he was widowed before about 1797.
+  - Unproven: he was not baptised in Huldenberg either, and nothing yet links him to Coekelbergh.
+- **Next steps:**
+  - Look in the Huldenberg burials 1783–1797 for Maria Anna Bru…mans (or Verhulst), using the death index on DGS 7943791 from image 90.
+  - Find where Jan Verhulst × Maria Anna Bru…mans married, around 1780–1782.
+  - Not checked: the Bertem marriage index (same film) and the parishes of Ottenburg, Loonbeek, Leefdaal and Leuven.
