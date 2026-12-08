@@ -63,7 +63,7 @@ Alphabetical marriage index of Duisburg, DGS 8413809, image 65, [3:1:3Q9M-CS1W-M
 
 ## C. Leads
 
-- **LEAD: the marriage was probably clandestine.** It falls in 1796–1798, the years of the French occupation when many priests worked in secret. Such marriages were sometimes revalidated or noted later. Check the Sint-Joris-Weert civil register (film 004714843, from 1797) and the Duisburg/Tervuren civil registers 1797–1798.
+- **LEAD: the marriage was probably clandestine.** It falls in 1796–1798, the years of the French occupation when many priests worked in secret. Such marriages were sometimes revalidated or noted later. Sint-Joris-Weert civil register checked (see I): no result. Still to check: the Duisburg/Tervuren civil registers 1797–1798.
 - ~~LEAD: Joannes Baptista Verhelst "ex Vossem"~~ **Ruled out (8 Dec 2026), see E.**
 - **LEAD:** the Coekelbergh family in Duisburg (Joannes Baptista Coekelbergh × Barbara Van Wesel) can be extended from the same film (DGS 8413809).
 
@@ -145,3 +145,18 @@ Alphabetical marriage index of Duisburg, DGS 8413809, image 65, [3:1:3Q9M-CS1W-M
 - The origin of our Joannes Verhulst is still OPEN.
 - Nothing is added to the tree or the site, because none of these links is LIKELY.
 - If a later record (for example a civil death or marriage record giving his parents' names) names Thomas Verhulst × Barbara Sluys, this family becomes the answer.
+
+## I. Sint-Joris-Weert civil registers (8 Dec 2026)
+
+**Result:** nothing new about Joannes's origin. The civil registers of Sint-Joris-Weert before 1900 are not originals. The originals were lost, and the registers were **rebuilt in 1922–1923 from the parish registers**. Each record says "Oorsprong der inlichtingen: Kerkregister" and "De tegenwoordige akt is in dubbel hersteld". So they cannot hold more than the parish registers we already read.
+
+**Source:** catalog [koha:243402](https://www.familysearch.org/en/search/catalog/koha:243402) "Registers van de Burgerlijke Stand, 1797–1914", DGS 4714843. This film holds births 1871–1914, marriages 1797–1914 and deaths 1816–1914; births 1797–1870 are on DGS 4546574. The marriage volume's title page (image 217) says it covers the years 1796 up to 1900, rebuilt and signed in Leuven in 1923.
+
+| Record | Image | Result |
+|---|---|---|
+| Death no. 3, 24 Feb 1834 | 495, [3:1:9392-C9SB-6](https://www.familysearch.org/ark:/61903/3:1:9392-C9SB-6) | "Verhulst, Joannes Baptistus, weduwenaar van Coeckelberg, Joanna", aged 79. **Birthplace left blank, no parents.** Source given: Kerkregister. |
+| Marriages Dec 1797 – 1799 | 219–221 | **No Verhulst × Coekelbergh.** The register starts with no. 1, Henricus Jonckx (Dec 1797), and no. 2 (Dec 1797). 1798 has only three marriages: Joannes Michiels × Catharina Wouters (Jan), Henricus Peeters × Maria Anna Wouters (Feb), and Joannes Baptistus Clabots × Anna Maria De Fraye (18 Jun). 1799 opens with Henricus Hendrickx × Joanna Maria Adriana Folie (Aug). |
+
+**What this means:**
+- The civil registers of Sint-Joris-Weert cannot answer the question, so the "civil record giving his parents" hoped for in H does not exist here.
+- Still possible: a civil marriage of Joannes Verhulst × Joanna Maria Coekelbergh in Duisburg or Tervuren (1797–1798), or a civil register elsewhere if the couple lived somewhere else first.
