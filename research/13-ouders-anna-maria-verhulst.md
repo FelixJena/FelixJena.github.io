@@ -117,3 +117,31 @@ Alphabetical marriage index of Duisburg, DGS 8413809, image 65, [3:1:3Q9M-CS1W-M
 **Next steps:**
 - Read the 1772 Diegem marriage (Jean Verhulst × Marie Kricks) in the register itself, for the groom's origin. It is on the same film, after image 130.
 - Find the baptisms of further children of Jan × Brusselmans after 1782 in the neighbouring parishes (Neerijse, Loonbeek, Ottenburg, Tervuren).
+
+## H. The 1772 Diegem marriage, read (8 Dec 2026)
+
+**Result:** the groom of 1772 was born in Diegem in 1748, seven years too early for our Joannes. LEAD, weak.
+
+- **Marriage, Diegem, betrothal 1 Jan 1772, wedding 15 Jan 1772.** DGS 8441002, image 461, [3:1:3Q9M-C3MQ-M58S](https://www.familysearch.org/ark:/61903/3:1:3Q9M-C3MQ-M58S):
+  > 1 januarii contraxerunt sponsalia Joannes Verhulst et Maria Anna Krix coram testibus Thoma Verhulst patre sponsi, et Nicolao Krix fratre sponsae et Guilielmo Vermeren coadjutore. Et 15ta ejusdem juncti sunt matrimonio coram eisdem testibus et R. Domino Guil. Vermeren coadjutore assistente.
+- **The groom's baptism, Diegem, 25 Jan 1748.** Same film, image 328, [3:1:3Q9M-C3MQ-M5BX](https://www.familysearch.org/ark:/61903/3:1:3Q9M-C3MQ-M5BX):
+  > baptizatus est Joannes Verhulst filius legitimus Thomae et Barbarae Sluys conjugum, quem susceperunt Joannes Baptista De Smet et Antonia Verdaij.
+
+  - He is the only Jean Verhulst in the Diegem baptism index for 1727–1768 (images 43, 47 and 51).
+  - His brothers were Pierre (born 1738 and 1743; one married Anne Doulder in 1758 and died in 1781) and Guillaume (born 1741, married Catherine Plasqui in 1764).
+  - Their parents Thomas Verhulst × Barbara Sluys married in Diegem in 1735.
+- **Diegem burial index c. 1751–1784**, images 110 and 112 ([3:1:3Q9M-C3MQ-MRQZ](https://www.familysearch.org/ark:/61903/3:1:3Q9M-C3MQ-MRQZ), [3:1:3Q9M-C3MQ-MRCN](https://www.familysearch.org/ark:/61903/3:1:3Q9M-C3MQ-MRCN)):
+  - There is no burial of Maria Anna Krix/Kricks, under either her own name or as wife of Verhulst.
+  - Verhulst burials 1767–1781: Catherine, Guillaume, a daughter, Philibert, Catherine, and Pierre (husband of Anne Doulder, 1781).
+  - Kricks: only Guillaume, 1779.
+
+**What this means:**
+- **Diegem Jean = Huldenberg Jan (1782)?** Possible. The 1782 godparents came from Diegem, and both wives were called Maria Anna. But it is unproven:
+  - the 1782 mother is clearly "Bruesselmans", not Krix;
+  - no death of Krix has been found.
+- **Diegem Jean = our Joannes († Sint-Joris-Weert 1834)?** Doubtful. Born in January 1748, he would have been 86 in February 1834, not 79. A seven-year error in an age at death happens, but it is not common.
+
+**Status:**
+- The origin of our Joannes Verhulst is still OPEN.
+- Nothing is added to the tree or the site, because none of these links is LIKELY.
+- If a later record (for example a civil death or marriage record giving his parents' names) names Thomas Verhulst × Barbara Sluys, this family becomes the answer.
