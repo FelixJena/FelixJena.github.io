@@ -1,0 +1,68 @@
+# 13. The parents of Anna Maria Verhulst
+
+Research round of 8 December 2026. Question: who were the parents of Anna Maria Verhulst, wife of Felix Jena, and where did they come from?
+
+**Labels:** CONFIRMED = record clearly matches · LIKELY = probable, reason given · LEAD = worth checking, unverified.
+All FamilySearch images below were opened and read by hand. Image numbers are as shown in the FamilySearch viewer. **Do not publish FamilySearch images on the site** (link to the record instead).
+
+---
+
+## Summary
+
+- **Parents: Joannes (Baptista) Verhulst and Joanna Maria Coekelbergh. CONFIRMED.** The 1877 marriage act of her son Jan Baptist Jena (Oud-Heverlee, 3 May 1877, act no. 2, AGATHA HUBRA_00238534_0, [Open Archives](https://www.openarchieven.nl/abl:90480d03-efb3-87ed-1819-c6c2c8ce729f)) names as grandparents of the groom *Joannes Verhulst* (d. Sint-Joris-Weert, 25 Feb 1834 per the index; the parish register says 24 Feb) and *Joanna Maria Coekelberghs* (d. Sint-Joris-Weert, 22 Aug 1828). This holds whichever sister (Maria 1798 or Anna Maria 1802) married Felix: both are daughters of this couple.
+- **The mother came from Duisburg (near Tervuren). CONFIRMED.** Her death entry and her daughter's baptism both say "ex Duysborg".
+- **The mother is probably Maria Catharina Coekelbergh, baptized Duisburg 15 Jul 1769, daughter of Joannes Baptista Coekelbergh and Barbara Van Wesel. LIKELY, not proven.**
+- **The father's origin and the parents' marriage were not found.** No Verhulst baptism in Neerijse 1754–1756; no Verhulst marriage in Neerijse 1794–1798, Duisburg 1731–1796 or Sint-Joris-Weert.
+
+## A. Findings
+
+### A1. Death of the mother, Sint-Joris-Weert, 22 Aug 1828: CONFIRMED
+Parish register Sint-Joris-Weert, DGS 8190980, image 54 (left page), [3:1:3Q9M-CSL6-H3CR-P](https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSL6-H3CR-P):
+> 22 Augusti septimâ matutinâ munita Ecclesiae Sacramentis, obiit Maria Coeckelberg ex Duysborg, aetatis sexaginta annorum, uxor Joannis Verhulst ex Weert.
+
+So she was born about 1768 and came from Duisburg.
+
+### A2. Baptism of Maria Verhulst, Sint-Joris-Weert, 9 Jul 1798: CONFIRMED
+DGS 8190980, image 347, [3:1:3Q9M-CSL6-H3H5-D](https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSL6-H3H5-D):
+> nona julii circa 2am mat. nata et eodem die baptizata est maria filia leg. joannis verhulst et mariae koekelberghs ex duysbourgh quam suscepit in adhibitione ceremoniarum franciscus van den plas custos nomine joannis koekelberghs habitans in duysbourgh
+
+The godfather was **Joannes Koekelberghs, living in Duisburg** (the sexton stood in for him). He was probably the mother's father or brother.
+
+### A3. Baptism of Maria Catharina Coekelbergh, Duisburg, 15 Jul 1769: record CONFIRMED, identity LIKELY
+Parish register Duisburg (catalog koha:174521), DGS 8413809, image 135, page headed 1769, [3:1:3Q9M-CS1W-MSN2-N](https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS1W-MSN2-N). The book is a table (date and name | parents | godparents):
+> 15 julii · Maria Catt. Coekelbergh · f.l. Joa. Bapt. et Barbarae van Wesel · S: Joannes van Wesel et Maria Coekelbergh
+
+Why LIKELY: the place (Duisburg) and the age (60 in Aug 1828, so born about 1768, and ages were often rounded) fit, and her father was a Joannes, like the 1798 godfather. Why not CONFIRMED: other Coekelbergh girls were baptized in Duisburg in these years. The alphabetical baptism index (DGS 8413809, image 11) lists Maria Christina 7 Jan 1766, Magdalena 28 Nov 1768, Maria Catharina 15 Jul 1769 and Maria Elisabeth 7 Oct 1771, from more than one couple. The 1828 death entry names no parents.
+
+Note: an earlier working note gave the ARK of this baptism as 3Q9M-CS1W-MSN1-C. That image (viewer image 141) is a 1775 page; the correct one is MSN2-N.
+
+### A4. Marriage of her probable parents, Duisburg, 24 Jul 1768: CONFIRMED in the index
+Alphabetical marriage index of Duisburg, DGS 8413809, image 65, [3:1:3Q9M-CS1W-MSVS-2](https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS1W-MSVS-2): "Van Wesel Barbara & Coeckelbergh Joannes Baptista, 24 Juli 1768". The marriage entry itself was not read.
+
+### A5. Death of the father, Sint-Joris-Weert, 24 Feb 1834: CONFIRMED (already on the site)
+"obiit Joannes Baptista Verhulst ex Weert Sancti Georgii, annos habens septuaginta et novem, viduus Joannae Cockelberg" ([3:1:3Q9M-CSL6-H3CT-G](https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSL6-H3CT-G)). So he was born about 1754–1755.
+
+## B. Negative searches (so they need not be repeated)
+
+| Source | Range | Result |
+|---|---|---|
+| Duisburg baptism index, DGS 8413809 | 1731–1793 | no Verhulst (index runs Verheyden → Vervoort) |
+| Duisburg marriage index, DGS 8413809 image 65 | 1731–1793 | no Verhulst |
+| Duisburg marriages, DGS 8413807 images 156–162 | 1793 – Nov 1796 | no Verhulst × Coekelbergh. The book ends with a note that from November 1796 marriages were held under another priest; no later marriage book on this film |
+| Neerijse marriages (Sint-Joris-Weert belonged to Neerijse), DGS 8301768 images 97–105 and 312–321 | 1794 – early 1799 | no Verhulst |
+| Neerijse baptisms, DGS 8300725 images 270–274 | Mar 1754 – Mar 1756 | no Verhulst / Verhelst |
+| Sint-Joris-Weert parish registers, DGS 8190980 | own registers start 1797 (baptism book 1797–1805 from image 346); the note on its first page says earlier baptisms are in the register kept by the (civil) secretary | marriage not found |
+| Open Archives (Demogen, civil marriages Vlaams-Brabant from 1792) | Verhulst/Verhelst × Coekelbergh/Coeckelbergh, all spellings | only the 1877 marriage of the grandson |
+| Open Archives, Bertem 29 Jun 1796, bride "Marie Coekelberg" | — | groom André Van Bever; not ours |
+| Open Archives, Leuven 1 Dec 1797, bride "Jeanne Coekelberghs" | — | groom Lambrechts, bride born Leuven 1772, father Michel; not ours |
+
+## C. Leads
+
+- **LEAD: the marriage was probably clandestine.** It falls in 1796–1798, the years of the French occupation when many priests worked in secret. Such marriages were sometimes revalidated or noted later. Check the Sint-Joris-Weert civil register (film 004714843, from 1797) and the Duisburg/Tervuren civil registers 1797–1798.
+- **LEAD: Joannes Baptista Verhelst "ex Vossem".** He married Catharina Mommaert "ex Duysborg" at Duisburg on 1 Feb 1794, witnessed by Michael Verhelst (DGS 8413807, image 158). This could be the same man in a first marriage, which would explain a link with Duisburg. It is not proven: no death of a Catharina Mommaert, wife of Verhelst, has been found yet. Check the Vossem baptisms around 1754–1755 and the Duisburg deaths 1794–1797.
+- **LEAD:** the Coekelbergh family in Duisburg (Joannes Baptista Coekelbergh × Barbara Van Wesel) can be extended from the same film (DGS 8413809).
+
+## D. Changes made
+
+- `felixjena.html`, section "De bruid": the parents' origin, a transcription of the three records (1769, 1798, 1828) with FamilySearch links, and the probable maternal grandparents marked as "waarschijnlijk".
+- `js/familie-data.js`: Joannes Baptista Verhulst (1030) and Joanna Maria Coekelbergh (1031) added as parents of Anna Maria Verhulst (1016). These lines went in with commit 3514f65. The Coekelbergh × Van Wesel grandparents are **not** in the tree, because the link is only LIKELY.
