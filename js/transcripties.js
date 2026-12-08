@@ -473,6 +473,42 @@
             ],
             noot: "Klapper (alfabetische tafel) van het doopregister, in de 19de eeuw opgemaakt. Per regel: kind · vader · moeder · datum van de akte · blad in het boek. Alleen de regels met de familienaam Vlaen/Vlaeyen/Vlayen zijn uitgeschreven; „ (idem) is aangevuld. De datum is de doopdatum zoals de klapper hem geeft; de akte zelf kan afwijken. Bij Petrus (1716) staat in de klapper geen maand; de doopakte zelf geeft 9 mei 1716."
         },
+        "3:1:3Q9M-CSYT-F3RZ-L": {
+            kop: "Huwelijk Henricus Vlaeijen en Maria Catharina Vreven, Halen 17 mei 1763",
+            taal: "Latijn",
+            tekst: [
+                "17 maij factis tribus proclamationibus matrimonio juncti sunt Henricus Vlaeijen et Maria Catharina Vreven coram me C. Van Stalle, pastore Halensi, praesentibus testibus Francisco Vreven et Francisco Van Ham."
+            ],
+            vertaling: "17 mei. Na drie afkondigingen werden in het huwelijk verbonden Henricus Vlaeijen en Maria Catharina Vreven, voor mij, C. Van Stalle, pastoor van Halen, in aanwezigheid van de getuigen Franciscus Vreven en Franciscus Van Ham.",
+            noot: "Huwelijksregister 1745–1778, blad 63. Alleen deze akte is uitgeschreven. De ouders worden niet genoemd."
+        },
+        "3:1:3Q9M-CSYT-F3RZ-D": {
+            kop: "Huwelijk Henricus Vlayen en Maria Catharina Goffins, Halen 18 februari 1776",
+            taal: "Latijn",
+            tekst: [
+                "18 feb. factis tribus proclamationibus ordinariis matrimonio juncti sunt Henricus Vlayen et Maria Catharina Goffins ex M[…]vele (?), testibus Francisco Vlayen et Antonio Clement, coram Petro Josepho van Bever, coadjutore Halensi, ex speciali mea commissione, quod attestor P. J. vander Smissen, proprius parochus utriusque."
+            ],
+            vertaling: "18 februari. Na de drie gewone afkondigingen werden in het huwelijk verbonden Henricus Vlayen en Maria Catharina Goffins uit M…vele (?), met als getuigen Franciscus Vlayen en Antonius Clement, voor Petrus Josephus van Bever, onderpastoor van Halen, in mijn bijzondere opdracht. Dat getuig ik, P. J. vander Smissen, eigen pastoor van beiden.",
+            noot: "Huwelijksregister 1745–1778, blad 77. Alleen deze akte is uitgeschreven. Linkerbladzijde. De herkomst van de bruid is niet zeker te lezen. Onder de akte staat een visitatienota van de aartspriester, 23 april 1778."
+        },
+        "3:1:3Q9M-CSYT-F3RZ-7": {
+            kop: "Huwelijk Guilielmus Botten en Anna Gertrudis Vlayen, Halen 2 augustus 1777",
+            taal: "Latijn",
+            tekst: [
+                "2 Augusti factis tribus proclamationibus ordinariis matrimonio juncti sunt Guilielmus Botten et Anna Gertrudis Vlayen, coram testibus Georgio Bernardo Neutiens et Waltero Bernardo Liessens et me Petro Jacobo van der Smissen, proprio parocho utriusque."
+            ],
+            vertaling: "2 augustus. Na de drie gewone afkondigingen werden in het huwelijk verbonden Guilielmus Botten en Anna Gertrudis Vlayen, voor de getuigen Georgius Bernardus Neutiens en Walterus Bernardus Liessens en voor mij, Petrus Jacobus van der Smissen, eigen pastoor van beiden.",
+            noot: "Huwelijksregister 1745–1778, blad 80. Alleen deze akte is uitgeschreven. Onderaan de rechterbladzijde. De getuige Neutiens wijst naar Anna Gertrudis (1744), dochter van Jan Vlayen en Catharina Neutjens."
+        },
+        "3:1:3Q9M-CSYT-F3RZ-W": {
+            kop: "Huwelijk Christianus Vaes en Maria Catharina Vlaeyen, Halen 29 september 1778",
+            taal: "Latijn",
+            tekst: [
+                "29 7bris factis tribus proclamationibus ordinariis et habita dispensatione in 2do gradu aequali lineae collateralis, quoque in 4to gradu lineae collateralis aequali consanguinitatis, matrimonio juncti sunt Christianus Vaes ex Mu[…]cum (?) et Maria Catharina Vlaeyen, testibus Francisco Vlaeyen et Joanne Vaes, coram me Petro Jacobo vander Smissen, proprio parocho sponsae."
+            ],
+            vertaling: "29 september. Na de drie gewone afkondigingen, en na dispensatie voor bloedverwantschap in de tweede gelijke graad van de zijlijn en ook in de vierde gelijke graad van de zijlijn, werden in het huwelijk verbonden Christianus Vaes uit Mu…cum (?) en Maria Catharina Vlaeyen, met als getuigen Franciscus Vlaeyen en Joannes Vaes, voor mij, Petrus Jacobus vander Smissen, eigen pastoor van de bruid.",
+            noot: "Huwelijksregister 1745–1778, blad 84. Alleen deze akte is uitgeschreven. 7bris is september. De tweede graad in de zijlijn betekent dat bruid en bruidegom volle neef en nicht waren. De herkomst van de bruidegom is niet zeker te lezen."
+        },
         "3:1:3Q9M-CS1Y-KCSK-Q": {
             kop: "Huwelijksklapper Halen, Vlaen – Vlayen",
             taal: "Nederlands (klapper)",
