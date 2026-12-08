@@ -87,13 +87,33 @@ Alphabetical marriage index of Duisburg, DGS 8413809, image 65, [3:1:3Q9M-CS1W-M
   - Bertem: the baptism index (DGS 8412389, images 82–83) has no Verelst or Verhelst at all, and only one Verhulst, from the 1690s.
 - **No Verhulst marriage in Huldenberg** (marriage index, same film, images 87–88).
 - **LEAD: a Jan Verhulst lived in Huldenberg in 1782.** Huldenberg, 30 Dec 1782, no. 2279 in the index:
-  > Hac die trigesima Decembris 1782 baptizata est Maria Anna Verhulst nata in Huldenbergh vigesima nona Decembris hora sexta vespertina, filia legitima joannis verhulst et Mariae Annae Bruessel[…] hujus Parochiae incolarum. Susceptores fuerunt Gerardus van Heesberghen et Barbara de Bie ambo incolae de Dieghem.
+  > Hac die trigesima Decembris 1782 baptizata est Maria Anna Verhulst nata in Huldenbergh vigesima nona Decembris hora sexta vespertina, filia legitima joannis verhulst et Mariae Annae Bruesselmans hujus Parochiae incolarum. Susceptores fuerunt Gerardus van Heesberghen et Barbara de Bie ambo incolae de Dieghem.
 
   - Source: DGS 8412840, images 514–515, [3:1:3Q9M-CS17-4JZX](https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS17-4JZX) and [3:1:3Q9M-CS17-4JCS](https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS17-4JCS).
-  - The father signed himself "jan verhulst". The mother's surname is hard to read; the index gives roughly "Bru…mans".
+  - The father signed himself "jan verhulst". On a closer look the mother is **Maria Anna Brusselmans** ("Bruesselmans").
   - This Jan could be our Joannes in a first marriage: same name, the right age, and living next door to Neerijse/Sint-Joris-Weert. If so, he was widowed before about 1797.
   - Unproven: he was not baptised in Huldenberg either, and nothing yet links him to Coekelbergh.
 - **Next steps:**
   - Look in the Huldenberg burials 1783–1797 for Maria Anna Bru…mans (or Verhulst), using the death index on DGS 7943791 from image 90.
   - Find where Jan Verhulst × Maria Anna Bru…mans married, around 1780–1782.
   - Not checked: the Bertem marriage index (same film) and the parishes of Ottenburg, Loonbeek, Leefdaal and Leuven.
+
+## G. Following the Huldenberg Jan Verhulst (8 Dec 2026)
+
+**Result:** the lead is still open. The family is not found again after 1782, and nothing links Jan to Coekelbergh.
+
+| Source | Result |
+|---|---|
+| Huldenberg death index 1663–1802, DGS 7943791 images 93 and 123 ([3:1:3Q9M-CSZV-6SKP-4](https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSZV-6SKP-4), [3:1:3Q9M-CSZV-6SKT-P](https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSZV-6SKT-P)) | **no Verhulst death at all**, so neither Jan, his wife nor the child Maria Anna died in Huldenberg. Only one Brusselmans: Pierre, 27 Dec 1753. The family probably left after 1782. |
+| Diegem (home of both godparents), marriage index 1700s, DGS 8441002 image 75 ([3:1:3Q9M-C3MQ-MPFG](https://www.familysearch.org/ark:/61903/3:1:3Q9M-C3MQ-MPFG)) | Verhulst grooms: Thomas × Barbe Sluys 1735, Henri × Marie Broos 1750, Pierre × Anne Doulder 1758 |
+| Diegem marriage index c. 1760–1796, same film image 79 ([3:1:3Q9M-C3MQ-MPN5](https://www.familysearch.org/ark:/61903/3:1:3Q9M-C3MQ-MPN5)) | Verhulst grooms: Guillaume × Catherine Plasqui 1764, **Jean × Marie Kricks 1772**, Gilles × Charlotte Vanvarenbergh 1792. **No Verhulst × Brusselmans.** |
+| Diegem baptism index c. 1750–1768, same film image 51 ([3:1:3Q9M-C3MQ-MPXC](https://www.familysearch.org/ark:/61903/3:1:3Q9M-C3MQ-MPXC)) | Verhulst children: Guillaume 1751, Henri 1751, Anne Marie 1754, Catherine 1757, Barbe 1759, Catherine 1760, (Catherine) 1762, Anne 1763. **No Jean.** |
+| FamilySearch indexed records (father Verhulst × mother Brusselmans; Verhulst in Huldenberg) and Open Archives (Verhulst & Brusselmans) | nothing for this couple |
+
+**Remarks:**
+- Diegem had a Verhulst family, and both godparents of 1782 lived there. So Jan Verhulst probably had ties to Diegem, but he was not baptised there between 1750 and 1768.
+- The Jean Verhulst who married Marie Kricks in Diegem in 1772 could be the same Jan, with Brusselmans as a second wife. That would make Coekelbergh a third marriage. Not checked.
+
+**Next steps:**
+- Read the 1772 Diegem marriage (Jean Verhulst × Marie Kricks) in the register itself, for the groom's origin. It is on the same film, after image 130.
+- Find the baptisms of further children of Jan × Brusselmans after 1782 in the neighbouring parishes (Neerijse, Loonbeek, Ottenburg, Tervuren).
