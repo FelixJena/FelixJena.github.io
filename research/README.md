@@ -13,6 +13,7 @@ Research round of December 2026. Nothing here is on the website yet. Review firs
 | [4-protestanten-sint-joris-weert.md](4-protestanten-sint-joris-weert.md) | The Protestant community of Sint-Joris-Weert |
 | [5-oorlogsslachtoffers.md](5-oorlogsslachtoffers.md) | War victims 1914 and 1940 |
 | [11-jos-verstappen.md](11-jos-verstappen.md) | Is the Bertem Verstappen family related to Jos Verstappen? |
+| [12-huwelijksdispensaties.md](12-huwelijksdispensaties.md) | Marriages that may have needed a church dispensation |
 
 ---
 
