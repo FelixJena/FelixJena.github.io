@@ -600,6 +600,51 @@
             vertaling: "29 april. Door mij, pastoor van Sint-Pieter in de stad Halen, werd gedoopt Joannes, dezelfde dag om drie uur ’s middags in Halen geboren, zoon van Franciscus Vlayen, die afwezig was, en Anna Maria Loyckx, echtelieden en inwoners van Halen. Peter en meter zijn Antonius Clemens en Maria Josepha Coomans (?), inwoners van Halen. Dat getuig ik, P. J. vander Smissen, pastoor.",
             noot: "Doopregister 1779 en volgende, beeld 411 op FamilySearch. In de huwelijksklapper heet de moeder Roeckx. De peter Clemens wijst naar het gezin van Franciscus Vlayen en Elisabeth Clemens. Alleen deze akte is uitgeschreven."
         },
+        "3:1:3Q9M-CSYT-F3T6-X": {
+            kop: "Huwelijk Franciscus Vlayen en Anna Maria Roeckx, Halen 9 mei 1779",
+            taal: "Latijn",
+            tekst: [
+                "9 maji factis tribus proclamationibus ordinariis coram me pastore ecclesiae S. Petri in Halen matrimonio juncti sunt Franciscus Vlayen et Anna Maria Roeckx, actualiter habitantes Halenis, sponsa nata et in Wommersom (?), sponsus vero Halenis. Testes sunt Antonius Clement et Henricus Vlayen. Attestantur contrahentes, et haec est ++ eorum signatura non valentium scribere. Attestantur testes: Antonius Clemens, et haec est + signatura Henrici Vlayen non valentis scribere. Testor P. J. vander Smissen, proprius parochus utriusque."
+            ],
+            vertaling: "9 mei. Na de drie gewone afkondigingen werden voor mij, pastoor van de kerk van Sint-Pieter in Halen, in het huwelijk verbonden Franciscus Vlayen en Anna Maria Roeckx, die nu in Halen wonen; de bruid is geboren in Wommersom (?), de bruidegom in Halen. Getuigen zijn Antonius Clement en Henricus Vlayen. Bruid en bruidegom bevestigen dit met een kruisje, want ze kunnen niet schrijven. De getuigen bevestigen het: Antonius Clemens tekent, Henricus Vlayen zet een kruisje. Dat getuig ik, P. J. vander Smissen, eigen pastoor van beiden.",
+            noot: "Huwelijksregister 1779 en volgende, blz. 166, beeld 730 op FamilySearch. In de doopakte van hun zoon Joannes (1780) heet de bruid Loyckx. Antonius Clemens was ook peter van die zoon. Getuige Henricus Vlayen was vermoedelijk de broer van de bruidegom (1744), die in 1776 zelf met Antonius Clement als getuige was getrouwd. De geboorteplaats van de bruid is niet zeker te lezen."
+        },
+        "3:1:3Q9M-CSYT-F3T6-Q": {
+            kop: "Huwelijk Gerardus Grommen en Elisabeth Vlayen, Halen 4 mei 1780",
+            taal: "Latijn",
+            tekst: [
+                "4 maji factis tribus proclamationibus ordinariis matrimonio juncti sunt coram me pastore ecclesiae S. Petri oppidi Halenensis Gerardus Grommen, natus et habitans in W[…] (?), et Elizabetha Vlayen, nata et habitans Halenis. Testes sunt Hubertus Brans et Adrianus Vlayen, habitantes Halenis. Attestantur contrahentes, et ++ haec est eorum signatura non valentium scribere. Attestantur testes: Hubertus Brans, et + haec signatura Adriani Vlayen non valentis scribere. Testor P. J. vander Smissen, proprius parochus sponsae."
+            ],
+            vertaling: "4 mei. Na de drie gewone afkondigingen werden voor mij, pastoor van de kerk van Sint-Pieter in de stad Halen, in het huwelijk verbonden Gerardus Grommen, geboren en wonend in W… (?), en Elisabeth Vlayen, geboren en wonend in Halen. Getuigen zijn Hubertus Brans en Adrianus Vlayen, inwoners van Halen. Bruid en bruidegom bevestigen dit met een kruisje, want ze kunnen niet schrijven. De getuigen bevestigen het: Hubertus Brans tekent, Adrianus Vlayen zet een kruisje. Dat getuig ik, P. J. vander Smissen, eigen pastoor van de bruid.",
+            noot: "Huwelijksregister 1779 en volgende, blz. 169, beeld 733 op FamilySearch. Twee dagen later werd hun zoon Adrianus geboren, met Adrianus Vlayen als peter. Gerardus Grommen was in 1791 op zijn beurt getuige bij het huwelijk van Adrianus. De woonplaats van de bruidegom is niet zeker te lezen."
+        },
+        "3:1:3Q9M-CSYT-F3TD-Z": {
+            kop: "Huwelijk Michael Rutten en Elisabeth Vlayen, Halen 5 juni 1781",
+            taal: "Latijn",
+            tekst: [
+                "5 junii factis tribus proclamationibus ordinariis matrimonio juncti sunt coram me Petro Jacobo vander Smissen, pastore ecclesiae S. Petri oppidi Halenensis, Michael Rutten, natus et habitans in parochia S. Sulpitii Diesthemii, et Elizabetha Vlayen, nata et habitans Halenis. Testes sunt Joannes Jacobus Rutten, habitans Diesthemii in parochia S. Sulpitii, et Franciscus Vlayen, habitans Halenis. Attestantur contrahentes, et ++ est eorum signatura non valentium scribere. Attestantur testes, et ++ est eorum signatura non valentium scribere. Testor et ego P. J. vander Smissen, proprius parochus sponsae."
+            ],
+            vertaling: "5 juni. Na de drie gewone afkondigingen werden voor mij, Petrus Jacobus vander Smissen, pastoor van de kerk van Sint-Pieter in de stad Halen, in het huwelijk verbonden Michael Rutten, geboren en wonend in de Sint-Sulpitiusparochie in Diest, en Elisabeth Vlayen, geboren en wonend in Halen. Getuigen zijn Joannes Jacobus Rutten, wonend in Diest in de Sint-Sulpitiusparochie, en Franciscus Vlayen, wonend in Halen. Bruid, bruidegom en getuigen bevestigen dit met een kruisje, want ze kunnen niet schrijven. Dat getuig ik, P. J. vander Smissen, eigen pastoor van de bruid.",
+            noot: "Huwelijksregister 1779 en volgende, blz. 172, beeld 736 op FamilySearch. Diesthemium is Diest. Deze Elisabeth is niet dezelfde als de vrouw van Gerardus Grommen, want die leefde in 1791 nog. Getuige Franciscus Vlayen wijst naar het gezin van Franciscus Vlayen en Elisabeth Clemens; vermoedelijk was de bruid hun dochter Maria Elisabeth (1746)."
+        },
+        "3:1:3Q9M-CSYT-F3TD-G": {
+            kop: "Huwelijk Adrianus Vlayen en Catharina Janssens, Halen 14 juni 1791",
+            taal: "Latijn",
+            tekst: [
+                "14 junii factis tribus proclamationibus ordinariis matrimonio juncti sunt Adrianus Vlayen et Catharina Janssens, nati et habitantes Halenenses, coram me pastore ecclesiae parochialis S. Petri oppidi Halenensis. Testes sunt Joannes Janssens et Gerardus Grommen. Attestantur contrahentes et testes, et ++++ est eorum signatura non valentium scribere. Testor et ego P. J. vander Smissen, proprius parochus utriusque."
+            ],
+            vertaling: "14 juni. Na de drie gewone afkondigingen werden in het huwelijk verbonden Adrianus Vlayen en Catharina Janssens, geboren en wonend in Halen, voor mij, pastoor van de parochiekerk van Sint-Pieter in de stad Halen. Getuigen zijn Joannes Janssens en Gerardus Grommen. Bruid, bruidegom en getuigen bevestigen dit met een kruisje, want ze kunnen niet schrijven. Dat getuig ik, P. J. vander Smissen, eigen pastoor van beiden.",
+            noot: "Huwelijksregister 1779 en volgende, blz. 209, beeld 773 op FamilySearch. Getuige Gerardus Grommen was de man van Elisabeth Vlayen; in 1780 was Adrianus peter van hun zoon. Zo wordt waarschijnlijker dat Adrianus en Elisabeth broer en zus waren, kinderen van Petrus Vlaeyen en Elisabeth Saels."
+        },
+        "3:1:3Q9M-CSYT-F3T7-H": {
+            kop: "Huwelijk Reinerus Rulens en Isabella Vlayen, Halen 27 september 1796",
+            taal: "Latijn",
+            tekst: [
+                "Vigesima septima 7bris anni millesimi septingentesimi nonagesimi sexti, factis proclamationibus ordinariis, matrimonio juncti sunt coram me pastore ecclesiae parochialis S. Petri oppidi Halenensis Reinerus Rulens, natus in Gorsem (?), habitans vero […], et Isabella Vlayen, nata et habitans Halenis. Testes sunt Arnoldus Rulens et Joannes Franciscus Vlayen. Testantur contrahentes: Renerius Rulens, Isabella Vlayen (?). Attestantur testes: Ar. Rulens, J. F. Vlaeyen (?). Testor et ego P. J. vander Smissen, Halenis proprius parochus."
+            ],
+            vertaling: "Op 27 september 1796 werden na de gewone afkondigingen voor mij, pastoor van de parochiekerk van Sint-Pieter in de stad Halen, in het huwelijk verbonden Reinerus Rulens, geboren in Gorsem (?) en wonend in […], en Isabella Vlayen, geboren en wonend in Halen. Getuigen zijn Arnoldus Rulens en Joannes Franciscus Vlayen. Bruid en bruidegom tekenen, en ook de getuigen. Dat getuig ik, P. J. vander Smissen, eigen pastoor in Halen.",
+            noot: "Huwelijksregister 1779 en volgende, blz. 226, beeld 790 op FamilySearch. 7bris is september. Het onderste deel van de bladzijde is vaag; de handtekeningen zijn niet zeker te lezen. Isabella is een vorm van Elisabeth. Welke Isabella dit was, weten we niet. Getuige Joannes Franciscus Vlayen was vermoedelijk Franciscus (1753), de man van Anna Maria Roeckx."
+        },
         "3:1:3Q9M-CS1Y-KCSK-Q": {
             kop: "Huwelijksklapper Halen, Vlaen – Vlayen",
             taal: "Nederlands (klapper)",
